@@ -9,7 +9,8 @@ stalker-discord-auth-browser-btn = Discord Server
 
 stalker-discord-auth-dlink = Discord
 
-stalker-discord-auth-link = https://discord.gg/wHudFdvpNQ
+# #Cythisiax Changed - Fallout14 Discord
+stalker-discord-auth-link = https://discord.gg/EHykVE7vDN
 
 stalker-discord-auth-quit-btn = Exit
 
@@ -21,6 +22,7 @@ stalker-discord-auth-text = Authorize
 
 stalker-discord-auth-title = Authorization
 
-stalker-discord-info = Warning, if you are a sponsor and skip authorization, you will not receive sponsor items.
+# #Cythisiax Changed - no sponsors on Fallout14, it takes no donations
+stalker-discord-info = Warning, if you skip authorization, your Discord roles won't carry over in game.
                                You can scan the QR code using your phone
                                or click the "Authorize" button to go to the browser

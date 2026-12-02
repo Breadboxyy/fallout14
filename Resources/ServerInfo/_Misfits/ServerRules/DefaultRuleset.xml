@@ -5,10 +5,10 @@
         [bold][color=#39ff14]SERVER RULES[/color][/bold]
       </Box>
       <Box Orientation="Horizontal" HorizontalAlignment="Center">
-        [color=#1a8a00]The live rules are maintained on the Misfits wiki.[/color]
+        [color=#1a8a00]The live rules are kept on the Fallout14 wiki.[/color]
       </Box>
       <Box Orientation="Horizontal" HorizontalAlignment="Center" Margin="10">
-        [textlink="VIEW LIVE SERVER RULES" link="https://wiki.misfitsystems.net/index.php/Rules"]
+        [textlink="VIEW LIVE SERVER RULES" link="https://wiki.fallout14.com/Rules"]
       </Box>
     </Box>
   </ColorBox>

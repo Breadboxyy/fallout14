@@ -1,7 +1,7 @@
 <Document>
 # Crafting
 
-[textlink="View Full Wiki Page" link="https://wiki.misfitsystems.net/index.php/Crafting"/]
+[textlink="View Full Wiki Page" link="https://wiki.fallout14.com/Crafting"/]
 
 ## Crafting
 
@@ -12,17 +12,17 @@
 <Table Columns="2">
   <Box>[bold]Category[/bold]</Box>
   <Box>[bold]Description[/bold]</Box>
-  <Box>[textlink="[bold]Bartending[/bold]" link="https://wiki.misfitsystems.net/index.php/Bartending"/]</Box>
+  <Box>[textlink="[bold]Bartending[/bold]" link="https://wiki.fallout14.com/Bartending"/]</Box>
   <Box>All drink reagents: water, teas, Nuka-Cola, alcohol, and other consumable liquids.</Box>
-  <Box>[textlink="[bold]Botany[/bold]" link="https://wiki.misfitsystems.net/index.php/Botany"/]</Box>
+  <Box>[textlink="[bold]Botany[/bold]" link="https://wiki.fallout14.com/Botany"/]</Box>
   <Box>Growing plants in soil beds and hydroponic planters. Seed traits and farming lifecycle.</Box>
-  <Box>[textlink="[bold]Cooking[/bold]" link="https://wiki.misfitsystems.net/index.php/Cooking"/]</Box>
+  <Box>[textlink="[bold]Cooking[/bold]" link="https://wiki.fallout14.com/Cooking"/]</Box>
   <Box>Preparing raw ingredients into cooked meals, soups, baked goods, and pre-war finds.</Box>
-  <Box>[textlink="[bold]Blueprints[/bold]" link="https://wiki.misfitsystems.net/index.php/Crafting_System"/]</Box>
+  <Box>[textlink="[bold]Blueprints[/bold]" link="https://wiki.fallout14.com/Crafting_System"/]</Box>
   <Box>Workbench-based blueprint crafting for weapons, armor, and faction gear.</Box>
-  <Box>[textlink="[bold]Materials[/bold]" link="https://wiki.misfitsystems.net/index.php/Materials"/]</Box>
+  <Box>[textlink="[bold]Materials[/bold]" link="https://wiki.fallout14.com/Materials"/]</Box>
   <Box>Raw materials: ores, metals, hides, wood, plastic, and other crafting inputs.</Box>
-  <Box>[textlink="[bold]Medicine[/bold]" link="https://wiki.misfitsystems.net/index.php/Medicine_Crafting"/]</Box>
+  <Box>[textlink="[bold]Medicine[/bold]" link="https://wiki.fallout14.com/Medicine_Crafting"/]</Box>
   <Box>Medical supplies, chems, stimpaks, and healing compounds.</Box>
 </Table>
 

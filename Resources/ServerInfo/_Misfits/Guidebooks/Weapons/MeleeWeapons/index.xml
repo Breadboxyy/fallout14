@@ -1,7 +1,7 @@
 <Document>
 # Melee Weapons
 
-[textlink="View Full Wiki Page" link="https://wiki.misfitsystems.net/index.php/Melee%20Weapons"/]
+[textlink="View Full Wiki Page" link="https://wiki.fallout14.com/Melee%20Weapons"/]
 
 ## Melee Weapons
 
@@ -12,9 +12,9 @@
 <Table Columns="2">
   <Box>[bold]Category[/bold]</Box>
   <Box>[bold]Description[/bold]</Box>
-  <Box>[textlink="[bold]One-Handed[/bold]" link="https://wiki.misfitsystems.net/index.php/One-Handed_Melee"/]</Box>
+  <Box>[textlink="[bold]One-Handed[/bold]" link="https://wiki.fallout14.com/One-Handed_Melee"/]</Box>
   <Box>Knives, hatchets, batons, and short blades. Quick to swing and easy to carry alongside a firearm.</Box>
-  <Box>[textlink="[bold]Two-Handed[/bold]" link="https://wiki.misfitsystems.net/index.php/Two-Handed_Melee"/]</Box>
+  <Box>[textlink="[bold]Two-Handed[/bold]" link="https://wiki.fallout14.com/Two-Handed_Melee"/]</Box>
   <Box>Spears, sledgehammers, greatswords, and long blades. Slower but hit harder.</Box>
 </Table>
 

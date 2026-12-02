@@ -14,7 +14,7 @@ public sealed class DiscordAuthManager
     public string AuthLink = default!;
     public string ErrorMessage = default!;
     public Texture? QrCodeTexture;
-    public const string DiscordServerLink = "https://discord.gg/wHudFdvpNQ";
+    public const string DiscordServerLink = "https://discord.gg/EHykVE7vDN"; // #Cythisiax Changed - Fallout14 Discord
 
     public void Initialize()
     {

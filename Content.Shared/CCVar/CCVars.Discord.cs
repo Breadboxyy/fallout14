@@ -72,7 +72,7 @@ public sealed partial class CCVars
 
     // #Misfits Add - Player-initiated Discord linking for existing accounts.
     public static readonly CVarDef<string> MisfitsDiscordLinkApiUrl =
-        CVarDef.Create("misfits.discord_link_api_url", "https://oauth.misfitsystems.net", CVar.SERVERONLY);
+        CVarDef.Create("misfits.discord_link_api_url", "https://oauth.fallout14.com", CVar.SERVERONLY); // #Cythisiax Changed - Fallout14 default
 
     public static readonly CVarDef<string> MisfitsDiscordLinkApiKey =
         CVarDef.Create("misfits.discord_link_api_key", "", CVar.SERVERONLY | CVar.CONFIDENTIAL);
