@@ -1,1 +1,7 @@
-[]
+[
+  { "role": "1577526481825955853", "title": "CEO", "color": "#fff46b", "priority": 170, "tier": 0 },
+  { "role": "1577526482971009215", "title": "COO", "color": "#8799ae", "priority": 160, "tier": 0 },
+  { "role": "1577526486800400505", "title": "Chief Engineer", "color": "#ffec6f", "priority": 140, "tier": 0 },
+  { "role": "1577526487953842277", "title": "Chief Architect", "color": "#9e69ff", "priority": 130, "tier": 0 },
+  { "role": "1577526500796670033", "title": "Engineer", "color": "#d67b7b", "priority": 70, "tier": 0 }
+]
