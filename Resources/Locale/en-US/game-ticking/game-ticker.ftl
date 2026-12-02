@@ -12,18 +12,13 @@ game-ticker-player-join-game-message = Welcome to Fallout 14! If this is your fi
 game-ticker-get-info-text = Hi and welcome to [color=white]Fallout 14![/color]
                             The current round is: [color=white]#{$roundId}[/color]
                             The current player count is: [color=white]{$playerCount}[/color]
-                            The current map is: [color=white]{$mapName}[/color] by [color=white]{$mapAuthor}[/color]
-                            The current game mode is: [color=white]{$gmTitle}[/color]
-                            >[color=yellow]{$desc}[/color]
+# #Cythisiax Removed - map, map author and game mode lines, the map is never picked yet in lobby and the mode name means nothing to players
 game-ticker-get-info-preround-text = Hi and welcome to [color=white]Fallout 14![/color]
                             The current round is: [color=white]#{$roundId}[/color]
                             The current player count is: [color=white]{$playerCount}[/color] ([color=white]{$readyCount}[/color] {$readyCount ->
                                 [one] is
                                 *[other] are
                             } ready)
-                            The current map is: [color=white]{$mapName}[/color] by [color=white]{$mapAuthor}[/color]
-                            The current game mode is: [color=white]{$gmTitle}[/color]
-                            >[color=yellow]{$desc}[/color]
 game-ticker-no-map-selected = [color=yellow]Map not yet selected![/color]
 game-ticker-unknown-map-author = Unknown
 game-ticker-player-no-jobs-available-when-joining = When attempting to join to the game, no jobs were available.
