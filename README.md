@@ -8,6 +8,23 @@ This repo is the game code. It started from the
 [Nuclear 14](https://github.com/Vault-Overseers/nuclear-14), and is built on the
 [RobustToolbox](https://github.com/space-wizards/RobustToolbox) engine.
 
+## Fan project, non-profit
+
+Fallout 14 is an unofficial, non-profit fan project. It is not affiliated with, endorsed by, or connected to
+Bethesda Softworks, ZeniMax Media or Microsoft. Fallout and the related names, logos and marks are trademarks of
+Bethesda Softworks LLC, and all rights to them stay with their owners.
+
+We don't make money from it in any way:
+
+- The game is free to play, and always will be.
+- We don't accept donations, run a Patreon, or take payment of any kind.
+- There are no paid perks, ranks, items or cosmetics, in game or on the Discord.
+- We don't sell merchandise.
+
+Everything here is made by volunteers in their own time. If you hold rights to something in this repo and want it
+changed or removed, contact us however suits you best: on the Discord, through an issue on this repo, or any
+other way you prefer. We'll deal with it quickly.
+
 ## Links
 
 - Play: `ss14://play.fallout14.com` (paste it into the Space Station 14 launcher's direct connect)
