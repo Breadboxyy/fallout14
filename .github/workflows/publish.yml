@@ -2,55 +2,50 @@ name: Publish
 concurrency:
   group: publish
 
-
 on:
   workflow_dispatch:
+
+# #Cythisiax Changed - GitHub doesn't build anything here anymore. The client build is over a gigabyte and the cdn sits
+# behind Cloudflare, which turns down uploads over 100 MB. So this asks our own server (host.fallout14.com) to build the
+# branch you picked and publish it to the cdn there, then waits and shows that build's log. The cdn tells the watchdog,
+# and the watchdog stages the new build (Deploy Published Build / Restart Server in game puts it live).
+# Needs the repo secret PUBLISH_HOOK_TOKEN, the same value as PUBLISH_HOOK_TOKEN in the server's .env.
+env:
+  HOOK_URL: https://host.fallout14.com/hook/publish
+
 jobs:
-  build:
+  publish:
     runs-on: ubuntu-latest
+    timeout-minutes: 120
 
     steps:
-    - uses: actions/checkout@v3.6.0
-      with:
-        submodules: 'recursive'
-
-    - name: Setup .NET Core
-      uses: actions/setup-dotnet@v3.2.0
-      with:
-        dotnet-version: 10.0.x
-
-    - name: Get Engine Tag
-      run: |
-        cd RobustToolbox
-        git fetch --tags
-
-    - name: Install dependencies
-      run: dotnet restore
-
-    - name: Build Packaging
-      run: dotnet build Content.Packaging --configuration Release --no-restore /m
-
-    - name: Package server
-      run: dotnet run --project Content.Packaging server --platform win-x64 --platform linux-x64 --platform osx-x64 --platform linux-arm64 --config-file /Resources/ConfigPresets/MNW14/mnw.toml
-
-    - name: Package client
-      run: dotnet run --project Content.Packaging client --no-wipe-release
-
-    - name: Publish version
-      run: Tools/publish_multi_request.py
+    - name: Start the build on the Fallout14 server
       env:
-        PUBLISH_TOKEN: ${{ secrets.PUBLISH_TOKEN }}
-        ROBUST_CDN_URL: ${{ secrets.ROBUST_CDN_URL }}
-        GITHUB_REPOSITORY: ${{ vars.GITHUB_REPOSITORY }}
+        HOOK_TOKEN: ${{ secrets.PUBLISH_HOOK_TOKEN }}
+        BRANCH: ${{ github.ref_name }}
+      run: |
+        code=$(curl -sS -o resp.json -w '%{http_code}' -X POST -H "Authorization: Bearer $HOOK_TOKEN" "$HOOK_URL?branch=$BRANCH")
+        cat resp.json; echo
+        if [ "$code" != 200 ]; then echo "::error::the server answered $code"; exit 1; fi
+        echo "building $BRANCH on the Fallout14 server"
 
-
-    # - name: Publish changelog (Discord)
-    #   run: Tools/actions_changelogs_since_last_run.py
-    #   env:
-    #     GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-    #     DISCORD_WEBHOOK_URL: ${{ secrets.CHANGELOG_DISCORD_WEBHOOK }}
-
-    #- name: Publish changelog (RSS)
-    #  run: Tools/actions_changelog_rss.py
-    #  env:
-    #    CHANGELOG_RSS_KEY: ${{ secrets.CHANGELOG_RSS_KEY }}
+    - name: Wait for build and publish
+      env:
+        HOOK_TOKEN: ${{ secrets.PUBLISH_HOOK_TOKEN }}
+      run: |
+        sleep 15
+        while true; do
+          if curl -sSf -H "Authorization: Bearer $HOOK_TOKEN" "$HOOK_URL/status" -o status.json; then
+            state=$(jq -r .state status.json)
+            if [ "$state" != running ] && [ "$state" != created ]; then break; fi
+            echo "$(date -u +%H:%M:%S) still building: $(jq -r .log status.json | tail -n 1)"
+          else
+            echo "$(date -u +%H:%M:%S) couldn't reach the server, trying again"
+          fi
+          sleep 30
+        done
+        echo "---- last lines of the build log ----"
+        jq -r .log status.json
+        exit_code=$(jq -r .exitCode status.json)
+        if [ "$exit_code" != 0 ]; then echo "::error::build failed (exit code $exit_code), the full log is on the Console tab of host.fallout14.com"; exit 1; fi
+        echo "published. The watchdog has the new build, use Deploy Published Build or Restart Server in game to put it live."
