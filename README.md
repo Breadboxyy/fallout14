@@ -59,7 +59,7 @@ If you'd rather work in an IDE, open `SpaceStation14.slnx` in Rider or Visual St
 - `Resources/Textures`: sprites
 - `Resources/Maps`: maps
 - `_Misfits`, `_Nuclear14` and the other underscore folders: code and content from each fork we build on. Keep new work in folders
-  like these so merging from upstream stays painless.
+  like these so merging from upstream stays painless. All future specific fallout14 content will go into an `_f14` relevant folder.
 
 ## License
 
