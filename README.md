@@ -1,7 +1,7 @@
 # Fallout 14
 
 Fallout 14 is a Fallout roleplay server for [Space Station 14](https://spacestation14.com). Medium roleplay,
-English, set in the Fallout setting of 2296. Factions, crafting and a caps economy.
+English, set in the Fallout setting of 2296.
 
 This repo is the game code. It started from the
 [Misfits: Nuclear Wasteland](https://github.com/Misfit-Sanctuary/nuclear-14) codebase, which itself comes from
