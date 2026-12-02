@@ -48,7 +48,8 @@ namespace Content.Client.Credits
             TabContainer.SetTabTitle(LicensesTab, Loc.GetString("credits-window-licenses-tab"));
 
             PopulateContributors(Ss14ContributorsContainer);
-            PopulatePatrons(PatronsContainer);
+            // #Cythisiax Removed - Fallout 14 has no Patreon, so the patrons tab is taken out instead of filled
+            PatronsTab.Orphan();
             PopulateLicenses(LicensesContainer);
         }
 

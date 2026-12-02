@@ -881,15 +881,5 @@ loadout-name-MisfitsLoadoutBoSMidwestCommanderPowerArmor = BoS Commander Power A
 loadout-name-MisfitsLoadoutFollowerResponderDuster = Follower Responder Duster
 loadout-name-MisfitsLoadoutEnclaveReformerHellfirePowerArmor = Hellfire Power Armor
 
-# #Cythisiax Add - Patreon supporter loadout names/category
-loadout-category-Patreon = Patreon
-loadout-name-LoadoutPatreonSilverUniformVaultJumpsuit = vault jumpsuit (Patreon)
-loadout-name-LoadoutPatreonGoldCombatBoots = combat boots (Patreon)
-loadout-name-LoadoutPatreonNuclearPistol10mm = 10mm pistol (Patreon)
-loadout-name-LoadoutPatreonBondholderHat = bondholder hat (Patreon)
-loadout-name-LoadoutPatreonEquityPartnerHat = equity partner hat (Patreon)
-loadout-name-LoadoutPatreonVentureCapitalistHat = venture capitalist hat (Patreon)
-loadout-name-LoadoutPatreonShareholderHat = shareholder hat (Patreon)
-loadout-name-LoadoutPatreonPrincipalShareholderHat = principal shareholder hat (Patreon)
 loadout-name-MisfitsLoadoutUniformHospitaller = Hospitaller habit
 loadout-name-MisfitsNeckHospitallerShemagh = Hospitaller shemagh
