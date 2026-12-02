@@ -1,7 +1,10 @@
 [
-  { "role": "1577526481825955853", "title": "CEO", "color": "#fff46b", "priority": 170, "tier": 0 },
-  { "role": "1577526482971009215", "title": "COO", "color": "#8799ae", "priority": 160, "tier": 0 },
-  { "role": "1577526486800400505", "title": "Chief Engineer", "color": "#ffec6f", "priority": 140, "tier": 0 },
-  { "role": "1577526487953842277", "title": "Chief Architect", "color": "#9e69ff", "priority": 130, "tier": 0 },
-  { "role": "1577526500796670033", "title": "Engineer", "color": "#d67b7b", "priority": 70, "tier": 0 }
+  { "role": "1577529604237697049", "title": "Host", "color": "#f0e6a0", "priority": 80, "tier": 0 },
+  { "role": "1522993016380588062", "title": "Head Adm.", "color": "#2ecc71", "priority": 70, "tier": 0 },
+  { "role": "1522118659080720384", "title": "Senior Adm.", "color": "#1f8b4c", "priority": 60, "tier": 0 },
+  { "role": "1522242182814109817", "title": "Admin II", "color": "#1f8b4c", "priority": 50, "tier": 0 },
+  { "role": "1522991533337346129", "title": "Admin I", "color": "#1f8b4c", "priority": 40, "tier": 0 },
+  { "role": "1522991571564367993", "title": "Support", "color": "#206694", "priority": 30, "tier": 0 },
+  { "role": "1577532182367305758", "title": "Maintainer", "color": "#d67b7b", "priority": 20, "tier": 0 },
+  { "role": "1577532183780925470", "title": "Mapper", "color": "#9e69ff", "priority": 10, "tier": 0 }
 ]
