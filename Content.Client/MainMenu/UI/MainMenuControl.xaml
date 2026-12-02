@@ -12,6 +12,10 @@
                   SeparationOverride="3">
         <TextureRect Name="Logo"
                      Stretch="KeepCentered"/>
+        <!-- #Cythisiax Changed - boxed the inputs and buttons so the wider Fallout 14 logo doesn't stretch them -->
+        <BoxContainer Orientation="Vertical"
+                      HorizontalAlignment="Center"
+                      SeparationOverride="3">
         <GridContainer Columns="2">
             <Label Text="{Loc 'main-menu-username-label'}" />
             <LineEdit Name="UsernameBox"
@@ -48,5 +52,6 @@
         <clog:ChangelogButton
             Name="ChangelogButton"
             Access="Public"/>
+        </BoxContainer>
     </BoxContainer>
 </Control>

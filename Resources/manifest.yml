@@ -1,6 +1,7 @@
-defaultWindowTitle: "Misfits: Nuclear Wasteland"
-windowIconSet: /Textures/Logo/Misfits/icon
-splashLogo: /Textures/Logo/MisfitsNuclearWasteland.png
+# #Cythisiax Changed - window title, taskbar icon set and splash logo now use the Fallout 14 branding instead of Misfits
+defaultWindowTitle: "Fallout 14"
+windowIconSet: /Textures/Logo/Fallout14/icon
+splashLogo: /Textures/Logo/Fallout14/Fallout14.png
 # #Misfits Removed - WebView module marked insecure on official Robust CDN; all versions deprecated by space-wizards
 # modules:
 #   - "Robust.Client.WebView"

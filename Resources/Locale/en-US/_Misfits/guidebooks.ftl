@@ -1,6 +1,7 @@
 # Misfits Change — Guidebook locale overrides
 guide-entry-rules = Server Rules
-guide-entry-nuclear14 = Misfits: Nuclear Wasteland
+# #Cythisiax Changed - Fallout 14 branding
+guide-entry-nuclear14 = Fallout 14
 
 # #Misfits Add — Locale keys for Misfits guidebook pages
 guide-entry-misfits-factionwar = Faction War

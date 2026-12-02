@@ -22,3 +22,9 @@
   license: "CC-BY-NC-SA-3.0"
   copyright: "Drawn by Ubaser"
   source: "https://github.com/space-wizards/space-station-14/blob/master/Resources/Textures/Parallaxes/core_planet.png"
+
+# #Cythisiax Added - TODO: frame sequences extracted with ffmpeg in fallout14-old (commit 58f3c306e); original footage source and license not recorded there. Confirm before publishing.
+- files: ["brotherhood/*.jpg", "vetranger/*.jpg"]
+  license: "TODO-CONFIRM"
+  copyright: "Fallout 14 loading screen video frames, author/source unknown (copied from github.com/fallout14/fallout14-old @ ec559ab)"
+  source: "https://github.com/fallout14/fallout14-old"
