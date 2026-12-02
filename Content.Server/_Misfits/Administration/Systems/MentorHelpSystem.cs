@@ -914,7 +914,8 @@ public sealed partial class MentorHelpSystem : SharedMentorHelpSystem
                     Color = color,
                     Footer = new WebhookEmbedFooter
                     {
-                        Text = $"{serverName} ({round})",
+                        // #Cythisiax Changed - marks it as mentor help, ahelps share the Discord channel
+                        Text = $"Mentor help · {serverName} ({round})",
                         IconUrl = string.IsNullOrWhiteSpace(_footerIconUrl) ? null : _footerIconUrl,
                     },
                 },

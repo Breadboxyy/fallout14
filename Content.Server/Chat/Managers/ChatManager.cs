@@ -200,6 +200,27 @@ namespace Content.Server.Chat.Managers
             _adminLogger.Add(LogType.Chat, LogImpact.Low, $"Hook OOC from {sender}: {message}");
         }
 
+        // #Cythisiax Added - admin chat typed in Discord's #ingame-admin, sent by Codsworth through the server API.
+        // Goes to every online admin with admin chat. Not passed back to the Discord relay, it's already there.
+        public void SendHookAdmin(string sender, string message)
+        {
+            var clients = _adminManager.ActiveAdmins
+                .Where(p => _adminManager.GetAdminData(p)?.HasFlag(AdminFlags.Adminchat) == true)
+                .Select(p => p.Channel);
+            var wrappedMessage = Loc.GetString("chat-manager-send-hook-admin-wrap-message",
+                ("adminChannelName", Loc.GetString("chat-manager-admin-channel-name")),
+                ("senderName", sender), ("message", FormattedMessage.EscapeText(message)));
+
+            foreach (var client in clients)
+            {
+                ChatMessageToOne(ChatChannel.AdminChat, message, wrappedMessage, default, false, client,
+                    audioPath: _netConfigManager.GetClientCVar(client, CCVars.AdminChatSoundPath),
+                    audioVolume: _netConfigManager.GetClientCVar(client, CCVars.AdminChatSoundVolume));
+            }
+
+            _adminLogger.Add(LogType.Chat, $"Hook admin chat from {sender}: {message}");
+        }
+
         #endregion
 
         #region Public OOC Chat API

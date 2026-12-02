@@ -99,7 +99,9 @@ public sealed partial class ServerApi : IPostInjectInit
         RegisterActorHandler(HttpMethod.Post, "/admin/actions/set_motd", ActionForceMotd);
         RegisterActorHandler(HttpMethod.Patch, "/admin/actions/panic_bunker", ActionPanicPunker);
 
-        //RegisterHandler(HttpMethod.Post, "/admin/actions/send_bwoink", ActionSendBwoink); // Frontier - Discord Ahelp Reply
+        // #Cythisiax Fixed - turned back on, Codsworth sends staff replies from the Discord ahelp threads through it
+        RegisterHandler(HttpMethod.Post, "/admin/actions/send_bwoink", ActionSendBwoink); // Frontier - Discord Ahelp Reply
+        RegisterDiscordRelayHandlers(); // #Cythisiax Added - OOC and admin chat from Discord, see ServerApi.DiscordRelay.cs
     }
 
 
@@ -648,7 +650,12 @@ public sealed partial class ServerApi : IPostInjectInit
         await RunOnMainThread(async () =>
     {
         // Player not online or wrong Guid
-        if (!_playerManager.TryGetSessionById(new NetUserId(body.Guid), out var player))
+        // #Cythisiax Changed - Discord only shows the ahelp's player name, not their Guid, so a name works too
+        ICommonSession? player = null;
+        var found = body.Guid != Guid.Empty
+            ? _playerManager.TryGetSessionById(new NetUserId(body.Guid), out player)
+            : !string.IsNullOrWhiteSpace(body.PlayerName) && _playerManager.TryGetSessionByUsername(body.PlayerName, out player);
+        if (!found || player == null)
         {
             await RespondError(
                 context,
@@ -837,8 +844,7 @@ public sealed partial class ServerApi : IPostInjectInit
         var authScheme = authHeaderValue[..spaceIndex];
 
         var authValue = authHeaderValue[spaceIndex..].Trim();
-        _sawmill.Info(authScheme.Normalize());
-        _sawmill.Info(authValue.Normalize());
+        // #Cythisiax Removed - these two lines wrote the caller's API token into the server log on every request
         if (authScheme != SS14TokenScheme)
         {
             await RespondBadRequest(context, "Invalid Authorization scheme");
@@ -969,7 +975,8 @@ public sealed partial class ServerApi : IPostInjectInit
     {
         public required string Text { get; init; }
         public required string Username { get; init; }
-        public required Guid Guid { get; init; }
+        public Guid Guid { get; init; } // #Cythisiax Changed - optional now, PlayerName can be sent instead
+        public string? PlayerName { get; init; } // #Cythisiax Added - the player's username, used when Guid is empty
         public bool UserOnly { get; init; }
         public required bool WebhookUpdate { get; init; }
         public required string RoleName { get; init; }

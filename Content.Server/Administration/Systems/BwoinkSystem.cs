@@ -1196,7 +1196,9 @@ namespace Content.Server.Administration.Systems
                         Color = color,
                         Footer = new WebhookEmbedFooter
                         {
-                            Text = $"{serverName} ({round})",
+                            // #Cythisiax Changed - "Ahelp ·" in front, mentor help shares the Discord channel and
+                            // Codsworth only opens reply threads on ahelps
+                            Text = $"Ahelp · {serverName} ({round})",
                             IconUrl = string.IsNullOrWhiteSpace(_footerIconUrl) ? null : _footerIconUrl
                         },
                     },

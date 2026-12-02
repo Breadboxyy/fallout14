@@ -55,6 +55,8 @@ chat-manager-send-admin-chat-wrap-message = {$adminChannelName}: {$playerName}: 
 chat-manager-send-admin-announcement-wrap-message = [bold]{$adminChannelName}: {$message}[/bold]
 
 chat-manager-send-hook-ooc-wrap-message = OOC: (D){$senderName}: {$message}
+# #Cythisiax Added - admin chat typed in the Discord #ingame-admin channel, relayed by Codsworth
+chat-manager-send-hook-admin-wrap-message = {$adminChannelName}: (D){$senderName}: {$message}
 
 chat-manager-dead-channel-name = DEAD
 chat-manager-admin-channel-name = ADMIN
