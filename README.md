@@ -1,93 +1,67 @@
-Here is the translation with the original Markdown formatting preserved:
+# Fallout 14
 
-# Nuclear 14 / Misfits: Nuclear Wasteland
+Fallout 14 is a Fallout roleplay server for [Space Station 14](https://spacestation14.com). Medium roleplay,
+English, set in the Fallout setting of 2296. Factions, crafting and a caps economy.
 
-**Misfits: Nuclear Wasteland** is a english fork of the first Russian-language adaptation of the original **Nuclear 14** fork, created by Peptide90 in 2022 with contributions from the community. The project combines the best Fallout-themed developments with the capabilities of the Space Station 14 engine.
-
-## About the Project
-
-Nuclear 14 is the first Fallout fork for Space Station 14, utilizing:
-
-* Assets from various Fallout13 (F13/SS13) builds. Desert Rose 2, Lone Star, etc.
-* Unique materials created by the community
-* A highly modular system from the upstream Einstein Engines repository
-
-The theme and locations differ from classic F13, offering players a new experience. The codebase is licensed under AGPLv3, which allows for free use and development of the project.
-
-## Features of the Russian Version
-
-Misfits: Nuclear Wasteland adds:
-
-* Full interface and content localization to English.
-* Regular updates and support
-
-To participate in development, join our [Discord](https://discord.gg/yXsJnq3FbU).
+This repo is the game code. It started from the
+[Misfits: Nuclear Wasteland](https://github.com/Misfit-Sanctuary/nuclear-14) codebase, which itself comes from
+[Nuclear 14](https://github.com/Vault-Overseers/nuclear-14), and is built on the
+[RobustToolbox](https://github.com/space-wizards/RobustToolbox) engine.
 
 ## Links
 
-* [Discord](https://discord.gg/yXsJnq3FbU) (official community)
-* Game servers: via launcher (`tbd`) or in Discord
+- Play: `ss14://play.fallout14.com` (paste it into the Space Station 14 launcher's direct connect)
+- Discord: https://discord.gg/EHykVE7vDN
+- Wiki: https://wiki.fallout14.com
+- Website: https://www.fallout14.com
 
-## Building
+Bug reports and suggestions go in the Discord. Pull requests are welcome, talk to us in the Discord first if it's
+anything big.
 
-### Requirements
+## Building it yourself
 
-* Git
-* .NET SDK 10.0.101
+You need:
 
-### Windows
+- [Git](https://git-scm.com)
+- [.NET SDK 10](https://dotnet.microsoft.com/download)
 
-1. Clone the repository:
 ```sh
-git clone https://github.com/Misfit-Sanctuary/nuclear-14.git
-
-```
-
-
-2. Initialize submodules:
-```sh
+git clone https://github.com/fallout14/fallout14.git
+cd fallout14
 git submodule update --init --recursive
-
 ```
 
+Then build and start a local server and client.
 
-3. Build the project:
-```sh
-Scripts/bat/buildAllDebug.bat
+Windows:
 
+```bat
+Scripts\bat\buildAllDebug.bat
+Scripts\bat\runQuickAll.bat
 ```
 
-
-4. Run client and server:
-```sh
-Scripts/bat/runQuickAll.bat
-
-```
-
-
-5. Connect to localhost via the client
-
-### Linux
-
-Similar to Windows, but use the `.sh` scripts:
+Linux:
 
 ```sh
 Scripts/sh/buildAllDebug.sh
 Scripts/sh/runQuickAll.sh
-
 ```
 
-### MacOS
+The client connects to your local server on its own. macOS should work like Linux but nobody has tested it.
 
-Theoretically similar to Linux, but has not been tested
+If you'd rather work in an IDE, open `SpaceStation14.slnx` in Rider or Visual Studio, build, and run
+`Content.Server` and then `Content.Client`.
+
+## Where things are
+
+- `Content.Server`, `Content.Client`, `Content.Shared`: the game code
+- `Resources/Prototypes`: entities, items, recipes, jobs and the rest of the game data
+- `Resources/Textures`: sprites
+- `Resources/Maps`: maps
+- `_Misfits`, `_Nuclear14` and the other underscore folders: code and content from each fork we build on. Keep new work in folders
+  like these so merging from upstream stays painless.
 
 ## License
 
-Detailed information about code and asset licensing is available in [LEGAL.md](https://www.google.com/search?q=./LEGAL.md). Key provisions:
-
-* Code: AGPLv3
-* Assets: individual licenses (check meta.json)
-* Copyright compliance is mandatory
-
----
-
+Code is AGPLv3 unless a file says otherwise, some of it is MIT from upstream. Assets carry their own licenses,
+check the `meta.json` next to them. Details are in [LEGAL.md](LEGAL.md).
