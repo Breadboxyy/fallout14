@@ -4,8 +4,10 @@ on:
   pull_request_target:
     types: [closed]
 
+# #Cythisiax Changed - falls back to the workflow's own token, fallout14/fallout14 has no BOT_TOKEN secret.
+# The branch, git name and message come from the CHANGELOG_* repo variables.
 env:
-  GITHUB_TOKEN: ${{ secrets.BOT_TOKEN }}
+  GITHUB_TOKEN: ${{ secrets.BOT_TOKEN || github.token }}
   CHANGELOG_DIR: Resources/Changelog/Changelog.yml
   PR_NUMBER: ${{ github.event.number }}
 
@@ -15,11 +17,12 @@ jobs:
     if: github.event.pull_request.merged == true
     permissions:
       contents: write
+      pull-requests: read # #Cythisiax Added - changelog.js reads the PR body with the workflow token
     steps:
     - name: Checkout Master
       uses: actions/checkout@v3
       with:
-        token: ${{ secrets.BOT_TOKEN }}
+        token: ${{ secrets.BOT_TOKEN || github.token }}
         ref: ${{ vars.CHANGELOG_BRANCH }}
 
     - name: Setup Git

@@ -1,9 +1,9 @@
 name: Discord Changelog
 
+# #Cythisiax Changed - no daily run. The Fallout14 server's builder posts new changelog entries to #changelog after
+# every publish (builder/post-changelog.py in the server folder), so this is only a manual fallback now.
 on:
   workflow_dispatch:
-  schedule:
-  - cron: '0 6 * * *'
 
 jobs:
   publish_changelog:
