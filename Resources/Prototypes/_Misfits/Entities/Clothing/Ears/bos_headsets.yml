@@ -8,8 +8,10 @@
   - type: ContainerFill
     containers:
       key_slots:
-      - EncryptionKeyBrotherhoodOfSteelUR
+      - EncryptionKeyBrotherhoodOfSteel  # #Cythisiax Changed - back to the regular key, UR keys removed
       - EncryptionKeyWastelandGlobal
+  - type: EncryptionKeyHolder # #Cythisiax Changed - keys locked in again, like before the UR keys
+    keysUnlocked: false
   - type: Sprite
     sprite: _Misfits/Clothing/Ears/Headsets/bos.rsi
   - type: Clothing
@@ -23,8 +25,10 @@
   - type: ContainerFill
     containers:
       key_slots:
-      - EncryptionKeyBrotherhoodOfSteelUR
+      - EncryptionKeyBrotherhoodOfSteel  # #Cythisiax Changed - back to the regular key, UR keys removed
       - EncryptionKeyWastelandGlobal
+  - type: EncryptionKeyHolder # #Cythisiax Changed - keys locked in again, like before the UR keys
+    keysUnlocked: false
   # Keep light-capable state names while applying the new BoS sprite set.
   - type: Sprite
     sprite: _Misfits/Clothing/Ears/Headsets/boslight.rsi

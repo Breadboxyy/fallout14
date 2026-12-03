@@ -35,6 +35,7 @@ using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Explosion.Components;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Inventory;
+using Content.Shared.Radio.Components; // #Cythisiax Added - keys stay with the old headset
 using Content.Shared.Roles;
 using Content.Shared.Storage;
 using Content.Shared.Storage.EntitySystems;
@@ -284,6 +285,11 @@ public sealed class LoadoutKitSystem : EntitySystem
             {
                 // power armor helmets and the like belong to the old piece and go with it
                 if (HasComp<AttachedClothingComponent>(inside))
+                    continue;
+
+                // #Cythisiax Fixed - encryption keys stay in the old headset and go with it. The new headset comes
+                // with its own faction keys, and the unremovable (UR) ones ended up stuck in the player's hand.
+                if (container.ID == EncryptionKeyHolderComponent.KeyContainerName || HasComp<EncryptionKeyComponent>(inside))
                     continue;
 
                 if (!_container.Remove(inside, container, force: true))

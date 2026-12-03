@@ -107,8 +107,11 @@ public sealed class LoadoutKitPrototypeTest
                 if (!slotIds.Contains(entry.Slot))
                     problems.Add($"{where}: slot {entry.Slot} isn't one of this kit's slots ({string.Join(", ", slotIds)})");
 
-                if (!protos.HasIndex<EntityPrototype>(entry.Id))
+                if (!protos.TryIndex<EntityPrototype>(entry.Id, out var entity))
                     problems.Add($"{where}: isn't an entity");
+                // #Cythisiax Added - keys come in the faction's headset, they're never a loadout pick
+                else if (entity.Components.ContainsKey("EncryptionKey"))
+                    problems.Add($"{where}: is an encryption key, keys come in the faction's headset and can't be a loadout pick");
 
                 if (entry.Tier < 1)
                     problems.Add($"{where}: tier {entry.Tier}, tiers start at 1");

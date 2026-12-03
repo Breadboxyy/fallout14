@@ -15,7 +15,7 @@
   - type: ContainerFill
     containers:
       key_slots:
-      - EncryptionKeyCommonUR
+      - EncryptionKeyCommon  # #Cythisiax Changed - back to the regular key, UR keys removed
       - EncryptionKeyWastelandGlobal
   - type: EncryptionKeyHolder
     keySlots: 4
@@ -38,7 +38,7 @@
   - type: ContainerFill
     containers:
       key_slots:
-      - EncryptionKeyStationMasterUR
+      - EncryptionKeyStationMaster  # #Cythisiax Changed - back to the regular key, UR keys removed
       - EncryptionKeyWastelandGlobal
   - type: Sprite
     sprite: Clothing/Ears/Headsets/centcom.rsi
@@ -54,7 +54,7 @@
   - type: ContainerFill
     containers:
       key_slots:
-      - EncryptionKeyStationMasterUR
+      - EncryptionKeyStationMaster  # #Cythisiax Changed - back to the regular key, UR keys removed
       - EncryptionKeyWastelandGlobal
   - type: Sprite
     sprite: Clothing/Ears/Headsets/command.rsi
@@ -70,7 +70,9 @@
   - type: ContainerFill
     containers:
       key_slots:
-      - EncryptionKeyVaultUR
+      - EncryptionKeyVault  # #Cythisiax Changed - back to the regular key, UR keys removed
+  - type: EncryptionKeyHolder # #Cythisiax Changed - keys locked in again, like before the UR keys
+    keysUnlocked: false
   - type: Sprite
     sprite: _Misfits/Clothing/Ears/Headsets/vault.rsi
   - type: Clothing
@@ -85,9 +87,11 @@
   - type: ContainerFill
     containers:
       key_slots:
-      - EncryptionKeyMedicalUR
-      - EncryptionKeyCommonUR
+      - EncryptionKeyMedical  # #Cythisiax Changed - back to the regular key, UR keys removed
+      - EncryptionKeyCommon  # #Cythisiax Changed - back to the regular key, UR keys removed
       - EncryptionKeyWastelandGlobal
+  - type: EncryptionKeyHolder # #Cythisiax Changed - keys locked in again, like before the UR keys
+    keysUnlocked: false
   - type: Sprite
     sprite: Clothing/Ears/Headsets/medical.rsi
   - type: Clothing
@@ -102,9 +106,11 @@
   - type: ContainerFill
     containers:
       key_slots:
-      - EncryptionKeySecurityUR
-      - EncryptionKeyCommonUR
+      - EncryptionKeySecurity  # #Cythisiax Changed - back to the regular key, UR keys removed
+      - EncryptionKeyCommon  # #Cythisiax Changed - back to the regular key, UR keys removed
       - EncryptionKeyWastelandGlobal
+  - type: EncryptionKeyHolder # #Cythisiax Changed - keys locked in again, like before the UR keys
+    keysUnlocked: false
   - type: Sprite
     sprite: Clothing/Ears/Headsets/security.rsi
   - type: Clothing
@@ -119,9 +125,11 @@
   - type: ContainerFill
     containers:
       key_slots:
-      - EncryptionKeyEngineeringUR
-      - EncryptionKeyCommonUR
+      - EncryptionKeyEngineering  # #Cythisiax Changed - back to the regular key, UR keys removed
+      - EncryptionKeyCommon  # #Cythisiax Changed - back to the regular key, UR keys removed
       - EncryptionKeyWastelandGlobal
+  - type: EncryptionKeyHolder # #Cythisiax Changed - keys locked in again, like before the UR keys
+    keysUnlocked: false
   - type: Sprite
     sprite: Clothing/Ears/Headsets/engineering.rsi
   - type: Clothing
@@ -136,9 +144,11 @@
   - type: ContainerFill
     containers:
       key_slots:
-      - EncryptionKeyScienceUR
-      - EncryptionKeyCommonUR
+      - EncryptionKeyScience  # #Cythisiax Changed - back to the regular key, UR keys removed
+      - EncryptionKeyCommon  # #Cythisiax Changed - back to the regular key, UR keys removed
       - EncryptionKeyWastelandGlobal
+  - type: EncryptionKeyHolder # #Cythisiax Changed - keys locked in again, like before the UR keys
+    keysUnlocked: false
   - type: Sprite
     sprite: Clothing/Ears/Headsets/science.rsi
   - type: Clothing
@@ -186,8 +196,10 @@
   - type: ContainerFill
     containers:
       key_slots:
-      - EncryptionKeyEnclaveUR
+      - EncryptionKeyEnclave  # #Cythisiax Changed - back to the regular key, UR keys removed
       - EncryptionKeyWastelandGlobal
+  - type: EncryptionKeyHolder # #Cythisiax Changed - keys locked in again, like before the UR keys
+    keysUnlocked: false
   - type: Sprite
     sprite: _Misfits/Clothing/Ears/Headsets/enclave_headset.rsi
   - type: Clothing
@@ -202,8 +214,10 @@
   - type: ContainerFill
     containers:
       key_slots:
-      - EncryptionKeyNCRUR
+      - EncryptionKeyNCR  # #Cythisiax Changed - back to the regular key, UR keys removed
       - EncryptionKeyWastelandGlobal
+  - type: EncryptionKeyHolder # #Cythisiax Changed - keys locked in again, like before the UR keys
+    keysUnlocked: false
   - type: Sprite
     sprite: _Misfits/Clothing/Ears/Headsets/ncr.rsi
   - type: Clothing
@@ -218,9 +232,11 @@
   - type: ContainerFill
     containers:
       key_slots:
-      - EncryptionKeyNCRUR
-      - EncryptionKeyOSIUR
+      - EncryptionKeyNCR  # #Cythisiax Changed - back to the regular key, UR keys removed
+      - EncryptionKeyOSI  # #Cythisiax Changed - back to the regular key, UR keys removed
       - EncryptionKeyWastelandGlobal
+  - type: EncryptionKeyHolder # #Cythisiax Changed - keys locked in again, like before the UR keys
+    keysUnlocked: false
 
 - type: entity
   parent: N14ClothingHeadsetNCR
@@ -232,9 +248,11 @@
     containers:
       key_slots:
       # #Misfits Removed - NCRA channel dropped; Rangers only carry Ranger field encryption
-      #- EncryptionKeyNCRUR
-      - EncryptionKeyNCRRangersUR
+      #- EncryptionKeyNCR # #Cythisiax Changed - UR keys removed
+      - EncryptionKeyNCRRangers  # #Cythisiax Changed - back to the regular key, UR keys removed
       - EncryptionKeyWastelandGlobal
+  - type: EncryptionKeyHolder # #Cythisiax Changed - keys locked in again, like before the UR keys
+    keysUnlocked: false
 
 - type: entity
   parent: N14ClothingHeadsetNCR
@@ -245,8 +263,8 @@
   - type: ContainerFill
     containers:
       key_slots:
-      - EncryptionKeyNCRMasterUR
-      - EncryptionKeyNCRCommandUR # #Misfits Add - command net
+      - EncryptionKeyNCRMaster  # #Cythisiax Changed - back to the regular key, UR keys removed
+      - EncryptionKeyNCRCommand # #Misfits Add - command net # #Cythisiax Changed - back to the regular key, UR keys removed
       - EncryptionKeyWastelandGlobal
 
 - type: entity
@@ -258,8 +276,8 @@
   - type: ContainerFill
     containers:
       key_slots:
-      - EncryptionKeyNCRUR
-      - EncryptionKeyNCRCommandUR
+      - EncryptionKeyNCR  # #Cythisiax Changed - back to the regular key, UR keys removed
+      - EncryptionKeyNCRCommand  # #Cythisiax Changed - back to the regular key, UR keys removed
       - EncryptionKeyWastelandGlobal
 
 - type: entity
@@ -271,8 +289,8 @@
   - type: ContainerFill
     containers:
       key_slots:
-      - EncryptionKeyNCRRangersUR
-      - EncryptionKeyNCRCommandUR
+      - EncryptionKeyNCRRangers  # #Cythisiax Changed - back to the regular key, UR keys removed
+      - EncryptionKeyNCRCommand  # #Cythisiax Changed - back to the regular key, UR keys removed
       - EncryptionKeyWastelandGlobal
 
 # #Misfits Change - Legion headset
@@ -285,8 +303,10 @@
   - type: ContainerFill
     containers:
       key_slots:
-      - EncryptionKeyLegionUR
+      - EncryptionKeyLegion  # #Cythisiax Changed - back to the regular key, UR keys removed
       - EncryptionKeyWastelandGlobal
+  - type: EncryptionKeyHolder # #Cythisiax Changed - keys locked in again, like before the UR keys
+    keysUnlocked: false
   - type: Sprite
     sprite: _Misfits/Clothing/Ears/Headsets/legion.rsi
   - type: Clothing
@@ -305,8 +325,10 @@
   - type: ContainerFill
     containers:
       key_slots:
-      - EncryptionKeyFollowersUR
+      - EncryptionKeyFollowers  # #Cythisiax Changed - back to the regular key, UR keys removed
       - EncryptionKeyWastelandGlobal
+  - type: EncryptionKeyHolder # #Cythisiax Changed - keys locked in again, like before the UR keys
+    keysUnlocked: false
   - type: Sprite
     sprite: _Misfits/Clothing/Ears/Headsets/followerslight.rsi
     layers:
