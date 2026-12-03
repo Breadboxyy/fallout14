@@ -1,58 +1,78 @@
 name: PR Changelogs
 concurrency: commit_action
+# #Cythisiax Changed - was pull_request_target (closed). GitHub now blocks pull_request_target on public repos by
+# default, so every run failed to start and no :cl: entry ever reached Changelog.yml. A merged PR is a push to master,
+# so this runs on that push instead and asks GitHub which PR the commit came from. Pushes made with the workflow's
+# own token don't start workflows, so the changelog commit below doesn't loop back into this.
 on:
-  pull_request_target:
-    types: [closed]
+  push:
+    branches: [master]
 
 # #Cythisiax Changed - falls back to the workflow's own token, fallout14/fallout14 has no BOT_TOKEN secret.
 # The branch, git name and message come from the CHANGELOG_* repo variables.
 env:
   GITHUB_TOKEN: ${{ secrets.BOT_TOKEN || github.token }}
   CHANGELOG_DIR: Resources/Changelog/Changelog.yml
-  PR_NUMBER: ${{ github.event.number }}
 
 jobs:
   changelog:
     runs-on: ubuntu-latest
-    if: github.event.pull_request.merged == true
+    if: "!startsWith(github.event.head_commit.message, vars.CHANGELOG_MESSAGE)"
     permissions:
       contents: write
       pull-requests: read # #Cythisiax Added - changelog.js reads the PR body with the workflow token
     steps:
+    # #Cythisiax Added - the PR this push came from. Direct pushes with no PR have nothing to read, so they stop here.
+    - name: Find the merged PR
+      id: pr
+      run: |
+        number=$(gh api "repos/${{ github.repository }}/commits/${{ github.sha }}/pulls" --jq '[.[] | select(.merged_at != null)][0].number // empty')
+        echo "number=$number" >> "$GITHUB_OUTPUT"
+        if [ -z "$number" ]; then echo "No merged PR for this push, no changelog to write."; else echo "PR #$number"; fi
+      shell: bash
+
     - name: Checkout Master
+      if: steps.pr.outputs.number != ''
       uses: actions/checkout@v3
       with:
         token: ${{ secrets.BOT_TOKEN || github.token }}
         ref: ${{ vars.CHANGELOG_BRANCH }}
 
     - name: Setup Git
+      if: steps.pr.outputs.number != ''
       run: |
         git config --global user.name "${{ vars.CHANGELOG_USER }}"
         git config --global user.email "${{ vars.CHANGELOG_EMAIL }}"
       shell: bash
 
     - name: Setup Node
+      if: steps.pr.outputs.number != ''
       uses: actions/setup-node@v3
       with:
         node-version: 18.x
 
     - name: Install Dependencies
+      if: steps.pr.outputs.number != ''
       run: |
         cd "Tools/changelogs"
         npm install
       shell: bash
 
     - name: Generate Changelog
+      if: steps.pr.outputs.number != ''
+      env:
+        PR_NUMBER: ${{ steps.pr.outputs.number }}
       run: |
         cd "Tools/changelogs"
         node changelog.js
       shell: bash
 
     - name: Commit Changelog
+      if: steps.pr.outputs.number != ''
       run: |
         git pull origin master
         git add *.yml
-        git commit -m "${{ vars.CHANGELOG_MESSAGE }} (#${{ env.PR_NUMBER }})"
+        git commit -m "${{ vars.CHANGELOG_MESSAGE }} (#${{ steps.pr.outputs.number }})"
         git push
       shell: bash
       continue-on-error: true

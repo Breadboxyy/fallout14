@@ -22,7 +22,7 @@ async function main() {
     const { merged_at, body, user } = pr.data;
 
     // Remove comments from the body
-    commentlessBody = body.replace(CommentRegex, '');
+    commentlessBody = (body || '').replace(CommentRegex, ''); // #Cythisiax Fixed - a PR with an empty description has a null body
 
     // Get author
     const headerMatch = HeaderRegex.exec(commentlessBody);
