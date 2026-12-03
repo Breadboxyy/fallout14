@@ -166,6 +166,26 @@
     - { id: N14ClothingOuterBrotherhoodFieldScribeCoat, slot: Armor, tier: 1 }
     - { id: N14ClothingOuterBrotherhoodMedicalScribeRobes, slot: Armor, tier: 1 }
     - { id: N14ClothingOuterBrotherhoodWashingtonScribe, slot: Armor, tier: 1 }
+  # #Cythisiax Fixed - the Brotherhood uniform variants. They were only on the normal loadout list, where a
+  # uniform never replaces the one the role spawns in, so players couldn't get them. Same jobs as those loadouts.
+  - name: Uniform variants
+    jobs: [BoSInitiate, BoSMidSquire, BoSKnight, BoSLancerKnight, BoSMidKnight, BoSHeadKnight, BoSPaladin, BoSMidPaladin, BoSMidPaladinCommander, BoSHonorGuard, BoSScribe, BoSMidScribe, BoSWestScribe, BoSArchivist, BoSOffDuty, BoSWestElderCommander]
+    entries:
+    - { id: N14ClothingUniformBosRecon, slot: Uniform, tier: 1 }
+    - { id: N14ClothingUniformJumpsuitBOSBlack, slot: Uniform, tier: 1 }
+    - { id: N14ClothingUniformJumpsuitBOSGreen, slot: Uniform, tier: 1 }
+    - { id: N14ClothingUniformJumpsuitBOSRed, slot: Uniform, tier: 1 }
+    - { id: N14ClothingUniformJumpsuitBOSSilver, slot: Uniform, tier: 1 }
+    - { id: N14ClothingUniformJumpsuitBOSScribe, slot: Uniform, tier: 1 }
+    - { id: N14ClothingUniformJumpsuitBOSWashingtonFieldScribe, slot: Uniform, tier: 1 }
+    - { id: N14ClothingUniformJumpskirtBOSBlack, slot: Uniform, tier: 1 }
+    - { id: N14ClothingUniformJumpskirtBOSGold, slot: Uniform, tier: 1 }
+    - { id: N14ClothingUniformJumpskirtBOSSilver, slot: Uniform, tier: 1 }
+    - { id: M14ClothingUniformBrotherhoodParade, slot: Uniform, tier: 1 }
+    - { id: M14ClothingUniformBrotherhoodCasual, slot: Uniform, tier: 1 }
+    - { id: M14ClothingUniformBrotherhoodBlackPantsUndersuit, slot: Uniform, tier: 1, jobs: [BoSPaladin, BoSMidPaladin, BoSMidPaladinCommander, BoSHonorGuard, BoSWestElderCommander] }
+    - { id: M14ClothingUniformBrotherhoodBlackUndersuit, slot: Uniform, tier: 1, jobs: [BoSPaladin, BoSMidPaladin, BoSMidPaladinCommander, BoSHonorGuard, BoSWestElderCommander] }
+    - { id: M14ClothingUniformBrotherhoodElderScribe, slot: Uniform, tier: 1, jobs: [BoSWestElderCommander] }
   - name: Off duty
     jobs: [BoSOffDuty, BoSWestElderCommander]
     entries:

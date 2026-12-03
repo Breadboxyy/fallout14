@@ -1041,8 +1041,9 @@ public sealed class LoadoutSheet : BoxContainer
 
     #region Loadout list
 
-    // Works out which slot each normal loadout goes in. Guns and melee go in the hands, big ones as the
-    // primary and small ones as the secondary. Clothing goes where it's worn, everything else in misc.
+    // Works out which slot each normal loadout goes in. Guns and melee from the Weapons category go in the hands,
+    // big ones as the primary and small ones as the secondary. Clothing goes where it's worn, everything else in misc.
+    // #Cythisiax Edited - weapon slots go by the loadout's category now, see below
     private void CollectLoadouts()
     {
         var miscSlot = _layout.Slots.FirstOrDefault(s => s.Column == LoadoutKitColumn.Misc)?.Id;
@@ -1057,7 +1058,14 @@ public sealed class LoadoutSheet : BoxContainer
                 continue;
 
             string? slot = null;
-            if (item.TryComp<GunComponent>(out _, _factory) || item.TryComp<MeleeWeaponComponent>(out _, _factory))
+            // #Cythisiax Fixed - the loadout's own category decides first. Only Weapons loadouts go in the weapon
+            // slots, so a lighter or a guitar (anything that can hit) labelled Items never takes a weapon's spot.
+            // Loadouts with a vague category (Roles, Uncategorized) still go by what the item is, lighters excluded,
+            // they count as melee weapons (1 heat when lit).
+            var isWeapon = item.TryComp<GunComponent>(out _, _factory) || item.TryComp<MeleeWeaponComponent>(out _, _factory);
+            var weaponSlot = isWeapon && (proto.Category.Id == WeaponsCategory
+                || VagueCategories.Contains(proto.Category.Id) && !IsLighter(item));
+            if (weaponSlot)
             {
                 var big = item.TryComp<ItemComponent>(out var itemComp, _factory)
                     && _prototypes.TryIndex(itemComp.Size, out var size)
@@ -1084,6 +1092,25 @@ public sealed class LoadoutSheet : BoxContainer
         }
 
         _loadouts.Sort((a, b) => string.Compare(LoadoutName(a.Proto), LoadoutName(b.Proto), StringComparison.CurrentCultureIgnoreCase));
+    }
+
+    // #Cythisiax Added - loadout categories for the slot sorting. Weapons go in the hands, the vague ones
+    // say nothing about the item so it's judged by what it is
+    private const string WeaponsCategory = "Weapons";
+    private static readonly string[] VagueCategories = { "Roles", "Uncategorized", "Species" };
+
+    // #Cythisiax Added - lighters and anything built on one, the Flippo and engraved Flippo included
+    private static readonly string[] LighterBases = { "Lighter", "FlippoLighter" };
+
+    private bool IsLighter(EntityPrototype item)
+    {
+        foreach (var proto in _prototypes.EnumerateParents<EntityPrototype>(item.ID, true))
+        {
+            if (LighterBases.Contains(proto.ID))
+                return true;
+        }
+
+        return false;
     }
 
     private int LoadoutCost(string id)

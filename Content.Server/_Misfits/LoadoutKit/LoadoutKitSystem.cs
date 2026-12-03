@@ -203,8 +203,63 @@ public sealed class LoadoutKitSystem : EntitySystem
         if (item != LoadoutKitPick.Empty && !_proto.HasIndex<EntityPrototype>(item))
             return;
 
+        // #Cythisiax Edited - the swap itself moved to SwapWornWith so normal loadout clothing can use it too
+        EntityUid? replacement = item == LoadoutKitPick.Empty ? null : Spawn(item, _transform.GetMapCoordinates(mob));
+        if (!SwapWornWith(mob, equipSlot, replacement) && replacement != null)
+            Stash(mob, replacement.Value);
+    }
+
+    // #Cythisiax Added - Puts a normal loadout clothing pick from the Loadout sheet on in place of what the role
+    // wears there, the same way faction gear goes on, so nothing in the old piece is lost and the rank pin stays.
+    // Only the worn spots the Loadout sheet has. False when it can't go on anywhere, the caller stashes it then.
+    public bool WearInstead(EntityUid mob, EntityUid item)
+    {
+        if (!TryComp<ClothingComponent>(item, out var clothing)
+            || !_inventory.TryGetSlots(mob, out var slots))
+            return false;
+
+        var sheetSlots = SheetEquipSlots();
+        foreach (var def in slots)
+        {
+            if (!sheetSlots.Contains(def.Name)
+                || (clothing.Slots & def.SlotFlags) == 0
+                || !WearerCanUse(mob, def.Name)
+                || !_inventory.CanEquip(mob, item, def.Name, out _))
+                continue;
+
+            if (SwapWornWith(mob, def.Name, item))
+                return true;
+        }
+
+        return false;
+    }
+
+    // #Cythisiax Added - the worn spots on the Loadout sheet, read off the default layout
+    private HashSet<string> SheetEquipSlots()
+    {
+        var result = new HashSet<string>();
+        foreach (var layout in _proto.EnumeratePrototypes<LoadoutKitPrototype>())
+        {
+            if (!layout.Default)
+                continue;
+
+            foreach (var slot in layout.Slots)
+            {
+                if (slot.EquipSlot is { } equip)
+                    result.Add(equip);
+            }
+        }
+
+        return result;
+    }
+
+    // #Cythisiax Added - Swaps what's worn in this spot for the replacement, null takes it off. Whatever hung off
+    // the old piece goes back on, what was inside it moves over. False when nothing changed, the old piece
+    // stays on then and the replacement is left where it was.
+    private bool SwapWornWith(EntityUid mob, string equipSlot, EntityUid? replacement)
+    {
         if (!_inventory.TryGetSlots(mob, out var slots))
-            return;
+            return false;
 
         // what comes off along with it, worn in spots that need this one
         var hanging = new List<(string Slot, EntityUid Item)>();
@@ -218,41 +273,36 @@ public sealed class LoadoutKitSystem : EntitySystem
         if (_inventory.TryGetSlotEntity(mob, equipSlot, out var current))
         {
             // Nothing on the neck never takes the rank pin off
-            if (item == LoadoutKitPick.Empty && IsRankPin(current.Value))
-                return;
+            if (replacement == null && IsRankPin(current.Value))
+                return false;
 
             if (!_inventory.TryUnequip(mob, equipSlot, out old, silent: true, force: true))
-                return;
+                return false;
         }
 
-        EntityUid? replacement = null;
-        if (item != LoadoutKitPick.Empty)
+        if (replacement != null && !_inventory.TryEquip(mob, replacement.Value, equipSlot, silent: true))
         {
-            replacement = Spawn(item, _transform.GetMapCoordinates(mob));
-            if (!_inventory.TryEquip(mob, replacement.Value, equipSlot, silent: true))
-            {
-                if (old != null)
-                    _inventory.TryEquip(mob, old.Value, equipSlot, silent: true, force: true);
-                PutBack(mob, hanging);
-                Stash(mob, replacement.Value);
-                return;
-            }
+            if (old != null)
+                _inventory.TryEquip(mob, old.Value, equipSlot, silent: true, force: true);
+            PutBack(mob, hanging);
+            return false;
         }
 
         PutBack(mob, hanging);
 
         if (old == null)
-            return;
+            return true;
 
         // a rank pin that was on the neck goes onto their armor or uniform instead
         if (IsRankPin(old.Value))
         {
             _rank.WearPin(mob, old.Value);
-            return;
+            return true;
         }
 
         MoveContents(mob, old.Value, replacement);
         Del(old.Value);
+        return true;
     }
 
     private bool IsRankPin(EntityUid item)

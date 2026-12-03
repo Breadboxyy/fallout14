@@ -44,6 +44,7 @@ public sealed class LoadoutSystem : EntitySystem
     [Dependency] private readonly SharedJobSystem _job = default!;
     [Dependency] private readonly SharedTransformSystem _xform = default!;
     [Dependency] private readonly SharedHandsSystem _hands = default!; // #Misfits Fix - hand fallback for failed loadout equips
+    [Dependency] private readonly Content.Server._Misfits.LoadoutKit.LoadoutKitSystem _loadoutKit = default!; // #Cythisiax Added - sheet clothing picks replace the role's piece
 
     private ISawmill _sawmill = default!;
 
@@ -118,6 +119,22 @@ public sealed class LoadoutSystem : EntitySystem
         //                 || !_storage.Insert(item.Value, loadout, out _, playSound: false))
         //             && deleteFailed)
         //             EntityManager.QueueDeleteEntity(loadout);
+        // #Cythisiax Added - Clothing picked for this role on the Loadout sheet is worn in place of the role's own
+        // piece, like faction gear, instead of going in the bag because the spot was taken. What was inside the
+        // old piece moves over and rank pins stay. Old shared picks from before the sheet (no role on them) keep
+        // the old behaviour, so nobody's armor turns into a hat they picked long ago.
+        foreach (var (item, pref, _) in allLoadouts)
+        {
+            if (pref.Job == null
+                || !failedLoadouts.Contains(item)
+                || !Exists(item) || Deleted(item)
+                || !HasComp<ClothingComponent>(item))
+                continue;
+
+            if (_loadoutKit.WearInstead(uid, item))
+                failedLoadouts.Remove(item);
+        }
+
         foreach (var loadout in failedLoadouts)
         {
             if (!Exists(loadout) || Deleted(loadout))

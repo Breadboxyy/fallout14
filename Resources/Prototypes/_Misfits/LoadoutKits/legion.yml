@@ -33,6 +33,8 @@
     jobs: [CaesarLegionLegionnaireRecruit, CaesarLegionLegionnaireWarrior, CaesarLegionLegionnaireVeteran, CaesarLegionVexillarius, CaesarLegionForgemaster, CaesarLegionDean, CaesarLegionPrimeDecanus, CaesarLegionVeteranDecanus, CaesarLegionOptio, CaesarLegionCenturion, CaesarLegionLegate, CaesarLegionExplorer, CaesarLegionHoundmaster, CaesarLegionSpeculatore, CaesarLegionFrumentarii, CaesarLegionAuxilia, CaesarLegionTempleGuard, CaesarLegionAcolyteOfMars, CaesarLegionPriestessOfMars]
     entries:
     - { id: N14ClothingUniformJumpsuitLegionnaire, slot: Uniform, tier: 1 }
+    # #Cythisiax Fixed - the legionnaire tunic variant, it was only a loadout pick that never replaced the role's uniform
+    - { id: N14ClothingUniformJumpsuitLegionnaireOther, slot: Uniform, tier: 1 }
     - { id: N14ClothingHeadsetLegion, slot: Radio, tier: 1 }
     - { id: N14ClothingBackpackMilitary, slot: Backpack, tier: 1 }
     - { id: N14ClothingHandsGlovesTribal, slot: Gloves, tier: 1 }
@@ -71,6 +73,8 @@
     - { id: N14TribalBigClubDecorated, slot: Primary, tier: 3 }
     - { id: N14WeaponRevolver45-70Hunter, slot: Secondary, tier: 3 }
     - { id: N14Gladius, slot: Secondary, tier: 3 }
+    # #Cythisiax Fixed - the old Veteran berserker and Decanus crusher kits paired this club with a gun, as a primary both can't be taken
+    - { id: N14TribalBigClubDecorated, slot: Secondary, tier: 3 }
     - { id: N14ClothingHandsPowerFistGoliath, slot: Gloves, tier: 3 }
     - { id: N14ClothingHeadHatBaseballHelmet, slot: Helmet, tier: 3 }
     - { id: N14ClothingOuterLegionnaireVeteranArmor, slot: Armor, tier: 3 }
@@ -89,9 +93,11 @@
     - { id: N14ClothingBootsCombatFilled, slot: Boots, tier: 4 }
     - { id: N14LegionnaireShield, slot: Misc, tier: 4 }
     - { id: BoxHandcuff, slot: Misc, tier: 4 }
+    # #Cythisiax Fixed - the old Decanus hunter kit came with the Pipe 50 and a Grease Gun, as a primary it competed with the Pipe 50
+    - { id: N14WeaponSMGGreaseGun, slot: Secondary, tier: 4 }
     - { id: N14WeaponM60GPMG, slot: Primary, tier: 5 }
     - { id: N14WeaponShotgunNeostead, slot: Primary, tier: 5 }
-    - { id: N14WeaponSMGPPSh41, slot: Primary, tier: 5 }
+    - { id: N14WeaponSMGPPSh41, slot: Secondary, tier: 5 } # #Cythisiax Fixed - was a primary, the old sharpshooter kit gave it with the Pipe 50
     - { id: N14WeaponUSHMG, slot: Primary, tier: 5 }
     - { id: N14CeremonialSword, slot: Secondary, tier: 5 }
     - { id: N14ClothingHeadHatDeanPrimeHelmet, slot: Helmet, tier: 5 }
@@ -124,6 +130,8 @@
     - { id: N14WeaponRifle762Marksman, slot: Primary, tier: 8 }
     - { id: N14WeaponRifleM1GarandRepublicsDemise, slot: Primary, tier: 8 }
     - { id: N14WeaponThermospear, slot: Primary, tier: 8 }
+    # #Cythisiax Fixed - the old Centurion vanquisher kit had the thermospear and the 5.56 carbine together
+    - { id: N14WeaponThermospear, slot: Secondary, tier: 8 }
     - { id: N14WeaponRifle556Carbine, slot: Primary, tier: 8 }
     - { id: ClothingNeckBlackScarf, slot: Neck, tier: 8 }
     - { id: N14ClothingHandsGlovesCenturion, slot: Gloves, tier: 8 }
@@ -156,6 +164,12 @@
     - { id: N14ClothingHeadHatLegionHood, slot: Helmet, tier: 1 }
     - { id: N14ClothingOuterLegionnaireVexillariusArmor, slot: Armor, tier: 1 }
     - { id: N14ClothingNeckCloakLegionWhite, slot: Neck, tier: 1 }
+    # #Cythisiax Fixed - from the old Vexillarius kits, the herald's SKS, the standard bearer's sword and shield
+    # and the skirmisher's pilum next to the SMG, none of them could be picked
+    - { id: N14WeaponRifleSKS, slot: Primary, tier: 1 }
+    - { id: N14CeremonialSword, slot: Secondary, tier: 1 }
+    - { id: N14PilumSpear, slot: Secondary, tier: 1 }
+    - { id: N14LegionnaireShield, slot: Misc, tier: 1 }
   # the scouts, Speculatores and Frumentarii can take Explorer gear
   - name: Explorers
     jobs: [CaesarLegionExplorer, CaesarLegionSpeculatore, CaesarLegionFrumentarii, CaesarLegionLegate]
@@ -176,6 +190,9 @@
     - { id: N14ClothingLegionReconArmor, slot: Armor, tier: 1 }
     - { id: N14Whip, slot: Secondary, tier: 1 }
     - { id: GrenadeShrapnel, slot: Misc, tier: 1 }
+    # #Cythisiax Fixed - the old executioner (triaria) kit, shotgun and ceremonial sword, couldn't be picked
+    - { id: N14WeaponShotgunBlowback, slot: Primary, tier: 1 }
+    - { id: N14CeremonialSword, slot: Secondary, tier: 1 }
     # #Cythisiax Added - reconnaissance armor nobody could pick before
     - { id: N14ClothingOuterLegionnaireReconnaissanceArmor, slot: Armor, tier: 1 }
   # the executioner outfit
@@ -213,6 +230,8 @@
     - { id: ClothingBeltMedical, slot: Belt, tier: 1 }
     - { id: N14LegionnaireBuckler, slot: Misc, tier: 1 }
     - { id: N14HandheldHealthAnalyzer, slot: Misc, tier: 1 }
+    # #Cythisiax Fixed - the old Auxilia spearman kit had the pilum with the hunting rifle
+    - { id: N14PilumSpear, slot: Secondary, tier: 1 }
     - { id: N14WastelandPolearm, slot: Primary, tier: 2 }
     - { id: N14WeaponShotgunAuto, slot: Primary, tier: 2 }
     - { id: N14WeaponKebab, slot: Secondary, tier: 2 }
@@ -229,6 +248,8 @@
     - { id: N14WeaponMarsblade, slot: Secondary, tier: 1 }
     - { id: N14PoliceBaton, slot: Secondary, tier: 1 }
     - { id: N14Gladius, slot: Secondary, tier: 1 }
+    # #Cythisiax Fixed - the old zealot kits had the pilum with the SKS or the shotgun
+    - { id: N14PilumSpear, slot: Secondary, tier: 1 }
     - { id: N14ClothingNeckAcolyteCloak, slot: Neck, tier: 1 }
     - { id: N14ClothingOuterMarsCultRobes, slot: Armor, tier: 1 }
     - { id: ClothingBeltMedical, slot: Belt, tier: 1 }
