@@ -10,7 +10,8 @@ stalker-discord-auth-browser-btn = Discord Server
 stalker-discord-auth-dlink = Discord
 
 # #Cythisiax Changed - Fallout14 Discord
-stalker-discord-auth-link = https://discord.gg/EHykVE7vDN
+# #Cythisiax Changed - permanent Fallout14 invite, the old one expired
+stalker-discord-auth-link = https://discord.gg/Fes5n9hUes
 
 stalker-discord-auth-quit-btn = Exit
 

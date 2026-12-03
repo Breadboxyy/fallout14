@@ -28,7 +28,7 @@ other way you prefer. We'll deal with it quickly.
 ## Links
 
 - Play: `ss14://play.fallout14.com` (paste it into the Space Station 14 launcher's direct connect)
-- Discord: https://discord.gg/EHykVE7vDN
+- Discord: https://discord.gg/Fes5n9hUes
 - Wiki: https://wiki.fallout14.com
 - Website: https://www.fallout14.com
 

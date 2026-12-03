@@ -14,7 +14,7 @@ public sealed class DiscordAuthManager
     public string AuthLink = default!;
     public string ErrorMessage = default!;
     public Texture? QrCodeTexture;
-    public const string DiscordServerLink = "https://discord.gg/EHykVE7vDN"; // #Cythisiax Changed - Fallout14 Discord
+    public const string DiscordServerLink = "https://discord.gg/Fes5n9hUes"; // #Cythisiax Changed - Fallout14 Discord, permanent invite (the old one expired)
 
     public void Initialize()
     {
