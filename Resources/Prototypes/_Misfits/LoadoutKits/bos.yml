@@ -103,6 +103,7 @@
     - { id: N14WeaponLaserPistol, slot: Secondary, tier: 1 }
     - { id: N14WeaponPistol12mm, slot: Secondary, tier: 1 }
     - { id: MisfitsPlasmaCutter, slot: Secondary, tier: 3 }
+    - { id: MisfitsPlasmaCutter, slot: Primary, tier: 3, jobs: [BoSMidPaladinCommander, BoSHonorGuard, BoSWestElderCommander] } # #Cythisiax Fixed - the Paladin Slayer kit had it with the laser pistol, both secondaries
     - { id: N14ClothingPaladinBeret, slot: Helmet, tier: 3 }
     - { id: N14ClothingMaskBrotherhoodHeadCover, slot: Mask, tier: 1 }
     - { id: N14ClothingHeadsetBrotherhoodOfSteel, slot: Radio, tier: 1 }

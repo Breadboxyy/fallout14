@@ -51,6 +51,10 @@
     - { id: N14PoliceBaton, slot: Secondary, tier: 1 }
     - { id: N14WeaponLaserdotDesertEagle44, slot: Secondary, tier: 2 }
     - { id: NCRCommissarSabre, slot: Secondary, tier: 2 }
+    # #Cythisiax Fixed - old kits paired these weapons, as the same slot only one could be taken
+    - { id: N14WeaponSMG12mm, slot: Secondary, tier: 1, jobs: [NCRWS] } # grenadier kit, with the grenade rifle
+    - { id: NCRCommissarSabre, slot: Primary, tier: 2, jobs: [NCRExecutiveOfficer, NCRRO, NCRVertibirdPilot] } # commissar kit, with the laser-dot Desert Eagle
+    - { id: N14WastelandFlagSpear, slot: Primary, tier: 1, jobs: [NCRCadet] } # morale kit, with the hatchet or the .45
     - { id: N14ClothingHeadHatNCRBeretRecon, slot: Helmet, tier: 1 }
     - { id: N14ClothingHeadHatNCRHelmetMetalDesert, slot: Helmet, tier: 1 }
     - { id: N14ClothingHeadHatNCRHelmetNoCover, slot: Helmet, tier: 1 }

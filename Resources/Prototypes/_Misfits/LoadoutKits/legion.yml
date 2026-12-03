@@ -153,6 +153,7 @@
     - { id: MisfitsCenturionUnbrokenHelmet, slot: Helmet, tier: 8 }
     - { id: MisfitsCenturionUnbroken, slot: Armor, tier: 8 }
     - { id: N14WeaponRifle762Chinese, slot: Primary, tier: 9 }
+    - { id: N14CeremonialSword, slot: Primary, tier: 9 } # #Cythisiax Fixed - the Legate's imperator kit had it with the .45, both secondaries
     - { id: N14ClothingHeadHatLegateHelmet, slot: Helmet, tier: 9 }
     - { id: N14ClothingOuterLegateArmor, slot: Armor, tier: 9 }
     - { id: N14ClothingHandsGlovesLegate, slot: Gloves, tier: 9 }
@@ -235,6 +236,7 @@
     - { id: N14WastelandPolearm, slot: Primary, tier: 2 }
     - { id: N14WeaponShotgunAuto, slot: Primary, tier: 2 }
     - { id: N14WeaponKebab, slot: Secondary, tier: 2 }
+    - { id: N14WeaponKebab, slot: Primary, tier: 2, jobs: [CaesarLegionTempleGuard] } # #Cythisiax Fixed - the executioner kit had it with the .45, both secondaries
     - { id: N14Gladius, slot: Secondary, tier: 2 }
     - { id: N14ClothingOuterMarsCultRobes, slot: Armor, tier: 2 }
     - { id: N14LegionnaireShield, slot: Misc, tier: 2 }
@@ -246,6 +248,9 @@
     - { id: N14WeaponRifleSKS, slot: Primary, tier: 1 }
     - { id: N14PilumSpear, slot: Primary, tier: 1 }
     - { id: N14WeaponMarsblade, slot: Secondary, tier: 1 }
+    # #Cythisiax Fixed - the healer and purifier kits had a blade with the .45 and no gun, both secondaries
+    - { id: N14WeaponMarsblade, slot: Primary, tier: 1 }
+    - { id: N14Gladius, slot: Primary, tier: 1 }
     - { id: N14PoliceBaton, slot: Secondary, tier: 1 }
     - { id: N14Gladius, slot: Secondary, tier: 1 }
     # #Cythisiax Fixed - the old zealot kits had the pilum with the SKS or the shotgun
@@ -260,6 +265,7 @@
     - { id: BoxHandcuff, slot: Misc, tier: 1 }
     - { id: N14WeaponShotgunNeostead, slot: Primary, tier: 2 }
     - { id: N14CeremonialSword, slot: Secondary, tier: 2 }
+    - { id: N14CeremonialSword, slot: Primary, tier: 2 } # #Cythisiax Fixed - the Priestess healer kit had it with the .45
     - { id: N14Whip, slot: Secondary, tier: 2 }
     - { id: N14PriestessOfMarsRobes, slot: Uniform, tier: 2 }
     - { id: N14ClothingOuterPriestessMarsArmor, slot: Armor, tier: 2 }
