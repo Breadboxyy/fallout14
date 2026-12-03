@@ -149,7 +149,8 @@ public sealed class MenuBackgroundFrames
 #pragma warning restore RA0004
         }
         else
-            _sawmill.Warning($"Failed to decode menu background frame {key.Frame} of clip {key.Theme}: {task.Exception?.GetBaseException().Message}");
+            // #Cythisiax Fixed - the client sandbox blocks Exception.GetBaseException, which stopped the client loading. Just say which picture broke.
+            _sawmill.Warning($"Couldn't load menu background picture {key.Frame} of clip {key.Theme}.");
 
         if (image == null)
         {
