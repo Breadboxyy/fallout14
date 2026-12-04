@@ -157,7 +157,8 @@ public sealed partial class InventoryUIController : UIController, IOnStateEntere
         if (_inventoryHotbar == null)
             return;
 
-        var clothing = clientInv.SlotData.Where(p => !p.Value.HasSlotGroup).ToList();
+        // #Cythisiax Fixed - hidden slots (like the power armor's power systems) don't count anymore, they made the grid 6 wide and scattered the slots for anyone in power armor
+        var clothing = clientInv.SlotData.Where(p => !p.Value.HasSlotGroup && p.Value.ShowInWindow).ToList();
 
         if (_inventoryButton != null)
             _inventoryButton.Visible = clothing.Count != 0;
