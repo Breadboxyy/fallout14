@@ -216,7 +216,11 @@ public sealed partial class NpcFactionSystem : EntitySystem
     private IEnumerable<EntityUid> GetNearbyFactions(EntityUid entity, float range, HashSet<ProtoId<NpcFactionPrototype>> factions)
     {
         var xform = Transform(entity);
-        foreach (var ent in _lookup.GetEntitiesInRange<NpcFactionMemberComponent>(_xform.GetMapCoordinates((entity, xform)), range))
+        // #Cythisiax Changed - only look where living mobs and players can be. Skips things with no solid body
+        // (lights, markers) and stops opening every locker and backpack in range, which was a big part of the AI cost.
+        // This means mobs no longer spot players hiding inside lockers and crates.
+        const LookupFlags mobFlags = LookupFlags.Dynamic | LookupFlags.Static | LookupFlags.Sensors;
+        foreach (var ent in _lookup.GetEntitiesInRange<NpcFactionMemberComponent>(_xform.GetMapCoordinates((entity, xform)), range, mobFlags))
         {
             if (ent.Owner == entity)
                 continue;
@@ -245,12 +249,20 @@ public sealed partial class NpcFactionSystem : EntitySystem
         if (!Resolve(ent, ref ent.Comp, false) || !Resolve(other, ref other.Comp, false))
             return false;
 
-        var intersect = ent.Comp.Factions.Intersect(other.Comp.Factions); // factions which have both ent and other as members
-        foreach (var faction in intersect)
+        // #Cythisiax Changed - same result as before, but without building a throwaway list for every mob it checks
+        var shared = false;
+        foreach (var faction in ent.Comp.Factions)
+        {
+            if (!other.Comp.Factions.Contains(faction))
+                continue;
+
             if (_factions[faction].IsHostileToSelf)
                 return false;
 
-        return intersect.Count() > 0 || ent.Comp.FriendlyFactions.Overlaps(other.Comp.Factions);
+            shared = true;
+        }
+
+        return shared || ent.Comp.FriendlyFactions.Overlaps(other.Comp.Factions);
     }
 
     public bool IsEntityHostile(Entity<NpcFactionMemberComponent?, FactionExceptionComponent?> ent, Entity<NpcFactionMemberComponent?> other)

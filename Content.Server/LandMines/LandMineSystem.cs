@@ -38,7 +38,8 @@ public sealed class LandMineSystem : EntitySystem
     [Dependency] private readonly EntityLookupSystem _lookup = default!;
     [Dependency] private readonly SharedContainerSystem _container = default!;
 
-    private readonly HashSet<EntityUid> _nearbyMines = new();
+    // #Cythisiax Changed - only collect mines, not every entity nearby. The old list held everything and was slow to fill and empty.
+    private readonly HashSet<Entity<LandMineComponent>> _nearbyMines = new();
 
     public override void Initialize()
     {
@@ -279,13 +280,17 @@ public sealed class LandMineSystem : EntitySystem
         if (!args.NewPosition.IsValid(EntityManager))
             return;
 
+        // #Cythisiax Fixed - this runs every physics step for every power armor wearer, so skip turning in place
+        // and only look for mines instead of every entity in range. It was eating most of a ms per tick at 75+ players.
+        if (args.NewPosition == args.OldPosition)
+            return;
+
         _nearbyMines.Clear();
         _lookup.GetEntitiesInRange(args.NewPosition, 0.55f, _nearbyMines);
 
-        foreach (var mine in _nearbyMines)
+        foreach (var (mine, landMine) in _nearbyMines)
         {
-            if (!TryComp<LandMineComponent>(mine, out var landMine) ||
-                !landMine.Armed ||
+            if (!landMine.Armed ||
                 !landMine.HeavyTargetsOnly ||
                 // Held, worn, and stored mines are inside containers. Only loose/anchored mines
                 // physically placed in the world may act as pressure devices.

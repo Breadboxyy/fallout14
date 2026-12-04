@@ -47,9 +47,10 @@ public sealed class PassiveDamageSystem : EntitySystem
             comp.NextDamage = curTime + TimeSpan.FromSeconds(comp.Interval);
 
             // Damage them
+            // #Cythisiax Added - from PR #20 (BluCottonCandy). Skip healing that would heal nothing.
             foreach (var allowedState in comp.AllowedStates)
             {
-                if(allowedState == mobState.CurrentState)
+                if (allowedState == mobState.CurrentState && !_damageable.CanSkipPassiveHealing(uid, comp.Damage, damage))
                     _damageable.TryChangeDamage(uid, comp.Damage, true, false, damage);
             }
         }

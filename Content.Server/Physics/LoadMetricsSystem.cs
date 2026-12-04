@@ -4,6 +4,9 @@ using Content.Server.NPC.HTN;
 using Content.Shared.NPC;
 using Prometheus;
 using Robust.Server.DataMetrics;
+using System.Reflection;
+using Robust.Shared.Physics;
+using Robust.Shared.Physics.Dynamics.Contacts;
 using Robust.Shared.Physics.Systems;
 
 namespace Content.Server.Physics;
@@ -41,15 +44,64 @@ public sealed class LoadMetricsSystem : EntitySystem
         "Awake AI mobs for the most common kinds of mob.",
         "kind");
 
+    // #Cythisiax Added - physics walks every contact (two things touching or close) every step,
+    // even ones where both sides are asleep. These show how big that list is and what's in it.
+    private static readonly Gauge Contacts = Metrics.CreateGauge(
+        "ss14_physics_contacts",
+        "Physics contacts the engine walks every step. busy = at least one side is moving, idle = both asleep or static.",
+        "state");
+
+    private static readonly Gauge ContactsByKind = Metrics.CreateGauge(
+        "ss14_physics_contacts_by_kind",
+        "Which kinds of thing show up in the most physics contacts.",
+        "kind");
+
+    // the engine keeps its contact list private, so we peek at it. Only used for these numbers.
+    private static readonly FieldInfo? ActiveContactsField =
+        typeof(SharedPhysicsSystem).GetField("_activeContacts", BindingFlags.Instance | BindingFlags.NonPublic);
+
     // remembers which names we listed last time so ones that dropped out get cleared
     private readonly HashSet<string> _shownBodyKinds = new();
     private readonly HashSet<string> _shownNpcKinds = new();
+    private readonly HashSet<string> _shownContactKinds = new();
     private readonly Dictionary<string, int> _tally = new();
 
     public override void Initialize()
     {
         base.Initialize();
         _metrics.UpdateMetrics += UpdateLoadMetrics;
+    }
+
+    private void UpdateContactMetrics()
+    {
+        if (ActiveContactsField?.GetValue(_physics) is not LinkedList<Contact> contacts)
+            return;
+
+        var busy = 0;
+        var idle = 0;
+        var touching = 0;
+        _tally.Clear();
+
+        foreach (var contact in contacts)
+        {
+            if (contact.IsTouching)
+                touching++;
+
+            var aActive = contact.BodyA is { Awake: true } a && a.BodyType != BodyType.Static;
+            var bActive = contact.BodyB is { Awake: true } b && b.BodyType != BodyType.Static;
+            if (aActive || bActive)
+                busy++;
+            else
+                idle++;
+
+            Bump(KindOf(contact.EntityA));
+            Bump(KindOf(contact.EntityB));
+        }
+
+        Contacts.WithLabels("busy").Set(busy);
+        Contacts.WithLabels("idle").Set(idle);
+        Contacts.WithLabels("touching").Set(touching);
+        Publish(ContactsByKind, _shownContactKinds);
     }
 
     public override void Shutdown()
@@ -89,10 +141,14 @@ public sealed class LoadMetricsSystem : EntitySystem
         NpcCount.WithLabels("awake").Set(awake);
         NpcCount.WithLabels("asleep").Set(Math.Max(0, total - awake));
         Publish(AwakeNpcsByKind, _shownNpcKinds);
+
+        UpdateContactMetrics(); // #Cythisiax Added
     }
 
     private string KindOf(EntityUid uid)
     {
+        if (!Exists(uid))
+            return "(deleted)";
         return MetaData(uid).EntityPrototype?.ID ?? "(no prototype)";
     }
 
