@@ -257,8 +257,10 @@ public sealed class ThirstSystem : EntitySystem
             }
             case >= ThirstThreshold.Okay:
             {
+                // #Cythisiax Changed - skip the heal when nothing is hurt, it was sending an empty heal through every limb each time.
                 if (component.RecoveryDamage is { } damage &&
-                    !_mobState.IsDead(uid))
+                    !_mobState.IsDead(uid) &&
+                    !_damageable.CanSkipPassiveHealing(uid, damage))
                     _damageable.TryChangeDamage(uid, damage, true, false);
                 break;
             }

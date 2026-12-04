@@ -339,7 +339,9 @@ public sealed class RespiratorSystem : EntitySystem
             _alertsSystem.ClearAlert(ent, comp.Alert);
         }
 
-        _damageableSys.TryChangeDamage(ent, ent.Comp.DamageRecovery);
+        // #Cythisiax Changed - skip the heal when nothing is hurt, it was sending an empty heal through every limb each time.
+        if (!_damageableSys.CanSkipPassiveHealing(ent, ent.Comp.DamageRecovery))
+            _damageableSys.TryChangeDamage(ent, ent.Comp.DamageRecovery);
     }
 
     public void UpdateSaturation(EntityUid uid, float amount,
