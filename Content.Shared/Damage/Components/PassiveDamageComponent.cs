@@ -8,7 +8,8 @@ namespace Content.Shared.Damage.Components;
 /// <summary>
 /// Passively damages the entity on a specified interval.
 /// </summary>
-[RegisterComponent, NetworkedComponent]
+// #Cythisiax Added - from PR #20 (BluCottonCandy). Paused time no longer counts toward the next damage tick.
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentPause]
 public sealed partial class PassiveDamageComponent : Component
 {
     /// <summary>
@@ -36,5 +37,6 @@ public sealed partial class PassiveDamageComponent : Component
     public FixedPoint2 DamageCap = 0;
 
     [DataField("nextDamage", customTypeSerializer: typeof(TimeOffsetSerializer)), ViewVariables(VVAccess.ReadWrite)]
+    [AutoPausedField]
     public TimeSpan NextDamage = TimeSpan.Zero;
 }
