@@ -11,11 +11,12 @@ namespace Content.Server.Physics;
 /// Watches how long each tick takes. If it stays close to the 33 ms limit, it turns one thing down.
 /// If it stays well under for a few minutes, it turns the last thing back up.
 ///
-/// The steps, cheapest to notice first:
+/// The steps, from least to most noticeable, are
 ///   1. physics runs once per tick instead of twice
 ///   2. mob AI re-plans 3 times a second instead of 5
 ///   3. mobs wake at 75% of their normal distance
 ///   4. mob AI re-plans twice a second and mobs wake at 60% distance
+/// Only step 1 is on by default (governor.max_level 1). The mob steps are there if we ever need them.
 ///
 /// Everything goes back to what the config had when the governor is turned off. None of it is saved,
 /// so a restart always starts from the config again.
