@@ -54,6 +54,7 @@ public sealed partial class ProximityNPCSystem : EntitySystem
 
     private float _accumulator;
     private float _checkInterval;
+    private float _wakeRangeScale = 1f; // #Cythisiax Added - set by the load governor
 
     // Work-queue: snapshot of NPCs to check, processed across multiple ticks.
     private readonly List<EntityUid> _pending = new();
@@ -69,6 +70,9 @@ public sealed partial class ProximityNPCSystem : EntitySystem
         base.Initialize();
 
         Subs.CVar(_config, PerformanceCVars.ProximityNPCCheckInterval, v => _checkInterval = v, true);
+        // #Cythisiax Added - lets the load governor shrink wake distance on busy rounds
+        Subs.CVar(_config, Content.Server.Physics.LoadGovernorCVars.NpcWakeRangeScale,
+            v => _wakeRangeScale = Math.Clamp(v, 0.25f, 2f), true);
 
         // Subscribe AFTER HTNSystem so our sleep call overrides HTN's default WakeNPC on map init.
         SubscribeLocalEvent<ProximityNPCComponent, MapInitEvent>(OnMapInit,
@@ -169,7 +173,8 @@ public sealed partial class ProximityNPCSystem : EntitySystem
             //                players and player pets unaffected
 
             var mapPos = _transform.GetMapCoordinates(uid, xform);
-            bool inRange = HasPlayerWithin(mapPos, prox.WakeRange);
+            // #Cythisiax Changed - the load governor can shrink the wake distance when the server is busy
+            bool inRange = HasPlayerWithin(mapPos, prox.WakeRange * _wakeRangeScale);
             bool awake = _npc.IsAwake(uid);
 
             if (awake && !inRange && !HasComp<RecruitedFollowerComponent>(uid))
