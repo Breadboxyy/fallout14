@@ -13481,3 +13481,10 @@ Entries:
   id: 6613
   time: '2026-12-04T07:47:49.0000000+00:00'
   url: https://github.com/fallout14/fallout14/pull/19
+- author: cythisiax
+  changes:
+    - type: Add
+      message: introduce dynamic tick & physics step governor when TPT exceeeds TPS.
+  id: 6614
+  time: '2026-12-04T23:44:17.0000000+00:00'
+  url: https://github.com/fallout14/fallout14/pull/22
