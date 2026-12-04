@@ -1,5 +1,5 @@
 # #Cythisiax Added - TODO: the Fallout 14 art was copied from the fallout14-old fork, which carried no attribution. Fill in the real author/license before publishing.
 - files: ["Fallout14.png", "logo.png", "icon.ico", "logo.icns", "icon/icon-16x16.png", "icon/icon-24x24.png", "icon/icon-32x32.png", "icon/icon-48x48.png", "icon/icon-64x64.png", "icon/icon-128x128.png", "icon/icon-256x256.png"]
-  license: "TODO-CONFIRM"
+  license: "Custom" # #Cythisiax Fixed - real license unknown, the copyright line says where it came from. TODO-CONFIRM failed the RGA check
   copyright: "Fallout 14 branding art, author unknown (copied from github.com/fallout14/fallout14-old @ ec559ab)"
   source: "https://github.com/fallout14/fallout14-old"

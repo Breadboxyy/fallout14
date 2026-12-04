@@ -102,8 +102,17 @@ namespace Content.Server.Database
                 .AsSplitQuery()
                 .SingleOrDefault(h => h.Slot == slot);
 
+            // #Cythisiax Fixed - the old job and loadout rows get deleted and saved first, then the new ones go in.
+            // Doing both in one go let the database try adding a row before the old copy was gone, and the save
+            // failed on "only one high priority job" or "one loadout pick per item per role", losing the edits.
+            await using var transaction = await db.DbContext.Database.BeginTransactionAsync();
+
             if (existingProfile != null)
             {
+                existingProfile.Jobs.Clear();
+                existingProfile.Loadouts.Clear();
+                await db.DbContext.SaveChangesAsync();
+
                 // Update the existing tracked entity in-place so EF Core diffs the changes correctly.
                 ConvertProfiles(humanoid, slot, existingProfile);
             }
@@ -120,6 +129,7 @@ namespace Content.Server.Database
             }
 
             await db.DbContext.SaveChangesAsync();
+            await transaction.CommitAsync(); // #Cythisiax Fixed - see above
         }
 
         private static async Task DeleteCharacterSlot(ServerDbContext db, NetUserId userId, int slot)
@@ -431,7 +441,11 @@ namespace Content.Server.Database
             );
 
             profile.Loadouts.Clear();
+            // #Cythisiax Fixed - the same item picked twice for one role (like two of it in the misc spots) is only
+            // saved once, a second copy broke the whole save
             profile.Loadouts.AddRange(humanoid.LoadoutPreferences
+                .GroupBy(l => (l.LoadoutName, l.Job))
+                .Select(g => g.First())
                 .Select(l => new Loadout(l.LoadoutName, l.CustomName, l.CustomDescription, l.CustomColorTint, l.CustomHeirloom, l.Job))); // #Cythisiax Edited - keep the role
 
             profile.BarkVoice = humanoid.BarkVoice; // Corvax-Fallout-Barks

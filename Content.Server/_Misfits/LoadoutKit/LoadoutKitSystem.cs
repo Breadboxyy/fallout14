@@ -9,7 +9,8 @@
 //  - The primary goes on their suit storage or back, the secondary on their belt, misc in their pockets,
 //    and whatever doesn't fit goes in the bag.
 //  - Picking a primary or secondary takes away the rank weapon kit. They get the ammo from whichever of the
-//    faction's rank kit sets each weapon comes in, their own rank's sets first, in their bag. The first
+//    faction's rank kit sets each weapon comes in, their own rank's sets first, in their bag. Only ammo that
+//    actually fits the weapon, so a kit with two guns doesn't hand over the other gun's ammo too. The first
 //    weapon also brings that set's gauze, stimpak and food, never its armor, clothing or grenades.
 //    Pocket kits that only hold clothing, like the Centurion's armor pick, stay where they are.
 // Factions that hand out gear by rank pin check it against the pin they wear in that role. At spawn a role
@@ -39,6 +40,8 @@ using Content.Shared.Radio.Components; // #Cythisiax Added - keys stay with the 
 using Content.Shared.Roles;
 using Content.Shared.Storage;
 using Content.Shared.Storage.EntitySystems;
+using Content.Shared.Tag; // #Cythisiax Added - ammo fit check
+using Content.Shared.Whitelist; // #Cythisiax Added - ammo fit check
 using Content.Shared.UndecidedLoadout;
 using Content.Shared.Weapons.Melee;
 using Content.Shared.Weapons.Ranged.Components;
@@ -508,14 +511,32 @@ public sealed class LoadoutKitSystem : EntitySystem
                     continue;
             }
 
+            var gotAmmo = false;
             foreach (var entry in kitItems)
             {
                 if (entry.PrototypeId is not { } id || !_proto.TryIndex<EntityPrototype>(id, out var proto)
                     || IsWeapon(proto) || !IsAmmo(proto) && (!first || !own || !IsSupply(proto)))
                     continue;
 
+                // #Cythisiax Fixed - old kits with two guns gave you both guns' ammo, like shotgun mags with
+                // just the T-60 pistol or laser cells with the plasma cutter. Now ammo has to fit the weapon.
+                if (IsAmmo(proto))
+                {
+                    if (!AmmoFits(weapon, proto))
+                        continue;
+
+                    gotAmmo = true;
+                }
+
                 for (var i = 0; i < Math.Max(1, entry.Amount); i++)
                     result.Add(id);
+            }
+
+            // #Cythisiax Added - the kit had nothing that fits it, two spares of what it comes loaded with instead
+            if (!gotAmmo && SpareMagazine(weapon) is { } fallback)
+            {
+                result.Add(fallback);
+                result.Add(fallback);
             }
 
             first = false;
@@ -594,6 +615,76 @@ public sealed class LoadoutKitSystem : EntitySystem
         return !proto.TryComp<ClothingComponent>(out _, _factory)
             && !proto.TryComp<OnUseTimerTriggerComponent>(out _, _factory)
             && !proto.TryComp<ExplosiveComponent>(out _, _factory);
+    }
+
+    // #Cythisiax Added - whether this ammo goes in this weapon. Checks the gun's magazine, chamber and cell
+    // spots, and for a box or magazine also the rounds inside it. Melee weapons take nothing.
+    private bool AmmoFits(string weapon, EntityPrototype ammo)
+    {
+        if (!_proto.TryIndex<EntityPrototype>(weapon, out var gun))
+            return false;
+
+        var accepts = new List<EntityWhitelist>();
+        if (gun.TryComp<ItemSlotsComponent>(out var slots, _factory))
+        {
+            foreach (var slot in slots.Slots.Values)
+            {
+                if (slot.Whitelist != null)
+                    accepts.Add(slot.Whitelist);
+            }
+        }
+
+        if (gun.TryComp<BallisticAmmoProviderComponent>(out var ballistic, _factory) && ballistic.Whitelist != null)
+            accepts.Add(ballistic.Whitelist);
+
+        // revolvers keep their list of rounds and speedloaders here
+        if (gun.TryComp<RevolverAmmoProviderComponent>(out var revolver, _factory) && revolver.Whitelist != null)
+            accepts.Add(revolver.Whitelist);
+
+        if (accepts.Count == 0)
+            return false;
+
+        // the ammo itself, and the rounds it's full of
+        var candidates = new List<EntityPrototype> { ammo };
+        if (ammo.TryComp<BallisticAmmoProviderComponent>(out var holds, _factory)
+            && holds.Proto is { } round
+            && _proto.TryIndex<EntityPrototype>(round, out var roundProto))
+            candidates.Add(roundProto);
+
+        foreach (var candidate in candidates)
+        {
+            foreach (var whitelist in accepts)
+            {
+                if (MatchesWhitelist(whitelist, candidate))
+                    return true;
+            }
+        }
+
+        return false;
+    }
+
+    // a whitelist check that works on a prototype, since the ammo hasn't been spawned yet
+    private bool MatchesWhitelist(EntityWhitelist whitelist, EntityPrototype proto)
+    {
+        var tags = proto.TryComp<TagComponent>(out var tagComp, _factory) ? tagComp.Tags : null;
+        var checks = new List<bool>();
+
+        if (whitelist.Tags is { Count: > 0 } wantTags)
+        {
+            foreach (var tag in wantTags)
+                checks.Add(tags != null && tags.Contains(tag));
+        }
+
+        if (whitelist.Components is { Length: > 0 } wantComps)
+        {
+            foreach (var comp in wantComps)
+                checks.Add(proto.Components.ContainsKey(comp));
+        }
+
+        if (checks.Count == 0)
+            return false;
+
+        return whitelist.RequireAll ? checks.All(c => c) : checks.Any(c => c);
     }
 
     private bool IsAmmo(EntityPrototype proto)

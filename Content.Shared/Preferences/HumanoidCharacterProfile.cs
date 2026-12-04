@@ -701,7 +701,9 @@ public sealed partial class HumanoidCharacterProfile : ICharacterProfile
 
         var loadouts = LoadoutPreferences
             .Where(l => prototypeManager.HasIndex<LoadoutPrototype>(l.LoadoutName))
-            .Distinct()
+            // #Cythisiax Fixed - was .Distinct(), which never caught two copies of the same pick, now one per item per role
+            .GroupBy(l => (l.LoadoutName, l.Job))
+            .Select(g => g.First())
             .ToList();
 
         var special = SpecialProfile.EnsureValid(Special);

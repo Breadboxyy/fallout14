@@ -59,9 +59,12 @@ public sealed partial class HumanoidCharacterProfile
         list.RemoveWhere(l => l.Job == job);
         list.Add(new LoadoutPreference(RoleLoadoutMarker, job: job) { Selected = true });
 
+        // #Cythisiax Fixed - the same item in two spots only gets saved once, two copies made the save fail
+        var added = new HashSet<string>();
         foreach (var pick in picks)
         {
-            if (pick.LoadoutName == RoleLoadoutMarker || IsSupporterLoadout(pick, prototypes))
+            if (pick.LoadoutName == RoleLoadoutMarker || IsSupporterLoadout(pick, prototypes)
+                || !added.Add(pick.LoadoutName))
                 continue;
 
             list.Add(new LoadoutPreference(
