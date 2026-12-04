@@ -29,6 +29,7 @@ using Microsoft.Extensions.ObjectPool;
 using Robust.Server.Containers;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Timing; // #Cythisiax Added - for the per tick enemy list
 using Robust.Shared.Utility;
 using System.Linq;
 
@@ -55,6 +56,14 @@ public sealed class NPCUtilitySystem : EntitySystem
     [Dependency] private readonly ExamineSystemShared _examine = default!;
     [Dependency] private readonly EntityWhitelistSystem _whitelistSystem = default!;
     [Dependency] private readonly WeatherSystem _weather = default!;
+    [Dependency] private readonly IGameTiming _timing = default!; // #Cythisiax Added
+
+    // #Cythisiax Added - each mob's list of nearby enemies, kept for the rest of the tick. A ranged mob looks
+    // for something to shoot, then for something to melee, and both scanned the same area. Now the second one
+    // reuses the first list instead of scanning again.
+    private readonly Dictionary<EntityUid, (float Vision, List<EntityUid> Hostiles)> _hostileCache = new();
+    private readonly Stack<List<EntityUid>> _spareHostileLists = new();
+    private GameTick _hostileCacheTick;
 
     private EntityQuery<PuddleComponent> _puddleQuery;
     private EntityQuery<TransformComponent> _xformQuery;
@@ -451,7 +460,8 @@ public sealed class NPCUtilitySystem : EntitySystem
             }
             case NearbyHostilesQuery:
             {
-                foreach (var ent in _npcFaction.GetNearbyHostiles(owner, vision))
+                // #Cythisiax Changed - reuse this tick's enemy list if this mob already looked
+                foreach (var ent in GetNearbyHostilesThisTick(owner, vision))
                 {
                     if (!CanUseNearbyHostile(owner, ent, blackboard))
                         continue;
@@ -466,6 +476,42 @@ public sealed class NPCUtilitySystem : EntitySystem
             default:
                 throw new NotImplementedException();
         }
+    }
+
+    // #Cythisiax Added - scans for enemies once per mob per tick, any repeat in the same tick gets the saved list
+    private List<EntityUid> GetNearbyHostilesThisTick(EntityUid owner, float vision)
+    {
+        var tick = _timing.CurTick;
+        if (tick != _hostileCacheTick)
+        {
+            foreach (var (_, saved) in _hostileCache)
+            {
+                saved.Hostiles.Clear();
+                _spareHostileLists.Push(saved.Hostiles);
+            }
+
+            _hostileCache.Clear();
+            _hostileCacheTick = tick;
+        }
+
+        List<EntityUid> list;
+        if (_hostileCache.TryGetValue(owner, out var cached))
+        {
+            if (cached.Vision.Equals(vision))
+                return cached.Hostiles;
+
+            // same mob asked with a different range, so start its list over
+            list = cached.Hostiles;
+            list.Clear();
+        }
+        else
+        {
+            list = _spareHostileLists.Count > 0 ? _spareHostileLists.Pop() : new List<EntityUid>();
+        }
+
+        list.AddRange(_npcFaction.GetNearbyHostiles(owner, vision));
+        _hostileCache[owner] = (vision, list);
+        return list;
     }
 
     private bool CanUseNearbyHostile(EntityUid owner, EntityUid target, NPCBlackboard blackboard)
