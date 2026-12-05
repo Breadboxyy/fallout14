@@ -77,6 +77,19 @@ public sealed partial class CCVars
     public static readonly CVarDef<string> MisfitsDiscordLinkApiKey =
         CVarDef.Create("misfits.discord_link_api_key", "", CVar.SERVERONLY | CVar.CONFIDENTIAL);
 
+    // #Cythisiax Added - linking now goes through a short code you give Codsworth in the Discord, these two
+    // web link settings above aren't used anymore. How long a link code stays good for, in minutes
+    public static readonly CVarDef<int> MisfitsDiscordLinkCodeMinutes =
+        CVarDef.Create("misfits.discord_link_code_minutes", 15, CVar.SERVERONLY);
+
+    // #Cythisiax Added - admins have to link their Discord before their admin powers switch on
+    public static readonly CVarDef<bool> MisfitsDiscordLinkRequiredForAdmins =
+        CVarDef.Create("misfits.discord_link_required_for_admins", true, CVar.SERVERONLY);
+
+    // #Cythisiax Added - Discord invite shown to players who still need to link, leave empty to hide it
+    public static readonly CVarDef<string> MisfitsDiscordLinkInvite =
+        CVarDef.Create("misfits.discord_link_invite", "", CVar.SERVERONLY);
+
     /// <summary>
     /// JSON array mapping Discord role IDs to automatic Misfits supporter title/color data.
     /// Highest priority matching role wins.

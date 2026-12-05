@@ -89,6 +89,14 @@ public sealed partial class JobRequirementsManager : ISharedPlaytimeManager
     public bool CheckJobWhitelist(JobPrototype job, [NotNullWhen(false)] out FormattedMessage? reason)
     {
         reason = default;
+
+        // #Cythisiax Added - faction leader jobs need a linked Discord
+        if (job.RequiresDiscordLink && !IoCManager.Resolve<Content.Client._Misfits.DiscordLink.MisfitsDiscordLinkManager>().IsLinked)
+        {
+            reason = FormattedMessage.FromUnformatted(Loc.GetString("discord-link-role-needs-link"));
+            return false;
+        }
+
         if (!_cfg.GetCVar(CCVars.GameRoleWhitelist))
             return true;
 
@@ -104,6 +112,12 @@ public sealed partial class JobRequirementsManager : ISharedPlaytimeManager
     /// <summary>
     ///     Returns true if the player has been job-whitelisted for the given job ID.
     /// </summary>
+    // #Cythisiax Added - lets the Discord link refresh the job list when you link
+    public void RefreshFromDiscordLink()
+    {
+        Updated?.Invoke();
+    }
+
     public bool IsJobWhitelisted(string jobId) // #Misfits Change
     {
         return _jobWhitelists.Contains(jobId);

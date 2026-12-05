@@ -1,5 +1,7 @@
 - type: job
   id: Overseer
+  # #Cythisiax Added - faction leader, needs a linked Discord
+  requiresDiscordLink: true
   name: job-name-overseer
   description: job-description-overseer
   hideWithoutJobWhitelist: false # #Misfits Tweak - no whitelist gate

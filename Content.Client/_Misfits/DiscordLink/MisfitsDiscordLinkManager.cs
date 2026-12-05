@@ -1,6 +1,7 @@
+// #Cythisiax Changed - Link Discord now gives you a short code to type in the Fallout14 Discord (/link CODE)
+// instead of opening a website. The code gets copied for you and the server tells us the moment it's done.
 using System;
-using System.Threading;
-using System.Threading.Tasks;
+using Content.Client.Players.PlayTimeTracking;
 using Content.Shared._Misfits.DiscordLink;
 using Robust.Client.UserInterface;
 using Robust.Shared.Network;
@@ -10,9 +11,7 @@ namespace Content.Client._Misfits.DiscordLink;
 public sealed class MisfitsDiscordLinkManager
 {
     [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly IUriOpener _uri = default!;
-
-    private CancellationTokenSource? _pollCancel;
+    [Dependency] private readonly IClipboardManager _clipboard = default!;
 
     public event Action<bool, string?>? LinkStatusChanged;
 
@@ -43,57 +42,29 @@ public sealed class MisfitsDiscordLinkManager
 
         if (!_net.IsConnected)
         {
-            LinkStatusChanged?.Invoke(false, "Not connected.");
+            LinkStatusChanged?.Invoke(false, Loc.GetString("discord-link-not-connected"));
             return;
         }
 
-        LinkStatusChanged?.Invoke(false, "Opening Discord...");
         _net.ClientSendMessage(new MsgMisfitsDiscordLinkBegin());
     }
 
     private void OnStatus(MsgMisfitsDiscordLinkStatus msg)
     {
+        var changed = IsLinked != msg.IsLinked;
         IsLinked = msg.IsLinked;
-        LinkStatusChanged?.Invoke(IsLinked, string.IsNullOrWhiteSpace(msg.Error) ? null : msg.Error);
 
-        if (IsLinked)
+        // leader jobs unlock or lock with the link, so redraw the job lists
+        if (changed)
+            IoCManager.Resolve<JobRequirementsManager>().RefreshFromDiscordLink();
+
+        if (!IsLinked && !string.IsNullOrWhiteSpace(msg.Link))
         {
-            _pollCancel?.Cancel();
+            _clipboard.SetText($"/link {msg.Link}");
+            LinkStatusChanged?.Invoke(false, Loc.GetString("discord-link-code-button", ("code", msg.Link)));
             return;
         }
 
-        if (!string.IsNullOrWhiteSpace(msg.Link))
-        {
-            _uri.OpenUri(msg.Link);
-            LinkStatusChanged?.Invoke(false, "Waiting for Discord...");
-            StartPolling();
-        }
-    }
-
-    private void StartPolling()
-    {
-        _pollCancel?.Cancel();
-        _pollCancel = new CancellationTokenSource();
-        _ = PollStatus(_pollCancel.Token);
-    }
-
-    private async Task PollStatus(CancellationToken cancel)
-    {
-        for (var i = 0; i < 20; i++)
-        {
-            try
-            {
-                await Task.Delay(TimeSpan.FromSeconds(3), cancel);
-            }
-            catch (TaskCanceledException)
-            {
-                return;
-            }
-
-            if (cancel.IsCancellationRequested || !_net.IsConnected || IsLinked)
-                return;
-
-            _net.ClientSendMessage(new MsgMisfitsDiscordLinkCheck());
-        }
+        LinkStatusChanged?.Invoke(IsLinked, string.IsNullOrWhiteSpace(msg.Error) ? null : msg.Error);
     }
 }

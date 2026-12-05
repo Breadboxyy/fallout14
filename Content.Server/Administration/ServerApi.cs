@@ -103,6 +103,7 @@ public sealed partial class ServerApi : IPostInjectInit
         RegisterHandler(HttpMethod.Post, "/admin/actions/send_bwoink", ActionSendBwoink); // Frontier - Discord Ahelp Reply
         RegisterDiscordRelayHandlers(); // #Cythisiax Added - OOC and admin chat from Discord, see ServerApi.DiscordRelay.cs
         RegisterConsoleHandlers(); // #Cythisiax Added - server console for the host panel, see ServerApi.Console.cs
+        RegisterDiscordLinkHandlers(); // #Cythisiax Added - Codsworth links Discord accounts, see ServerApi.DiscordLink.cs
     }
 
 

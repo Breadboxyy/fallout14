@@ -1,5 +1,7 @@
 - type: job
   id: BoSMidPaladinCommander
+  # #Cythisiax Added - faction leader, needs a linked Discord
+  requiresDiscordLink: true
   tier: BoSPaladins # #Cythisiax Added - tier row in the job lists
   setPreference: true
   hideWithoutJobWhitelist: false # #Misfits Tweak - BoS Heads not whitelisted

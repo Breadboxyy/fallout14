@@ -158,6 +158,10 @@ namespace Content.Shared.Roles
         [DataField]
         public bool Whitelisted;
 
+        // #Cythisiax Added - faction leader jobs, you need your Discord linked to play these
+        [DataField]
+        public bool RequiresDiscordLink;
+
         /// <summary>
         ///     If true, this job is completely hidden from the lobby UI
         ///     unless the player is on the server whitelist.

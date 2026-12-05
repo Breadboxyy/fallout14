@@ -1,5 +1,7 @@
 - type: job
   id: CaesarLegionCenturion
+  # #Cythisiax Added - faction leader, needs a linked Discord
+  requiresDiscordLink: true
   tier: LegionOfficiales # #Cythisiax Added - tier row in the job lists
   setPreference: true
   hideWithoutJobWhitelist: false # #Misfits Tweak - visible in all menus

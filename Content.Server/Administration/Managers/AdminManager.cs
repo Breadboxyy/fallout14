@@ -440,6 +440,14 @@ namespace Content.Server.Administration.Managers
                     return null;
                 }
 
+                // #Cythisiax Added - admin powers stay off until the admin links their Discord, linking turns them on right away
+                if (_cfg.GetCVar(CCVars.MisfitsDiscordLinkRequiredForAdmins)
+                    && string.IsNullOrWhiteSpace(await _dbManager.GetPlayerDiscordIdAsync(session.UserId)))
+                {
+                    _chat.DispatchServerMessage(session, Loc.GetString("discord-link-admin-needs-link"));
+                    return null;
+                }
+
                 var flags = AdminFlags.None;
 
                 if (dbData.AdminRank != null)

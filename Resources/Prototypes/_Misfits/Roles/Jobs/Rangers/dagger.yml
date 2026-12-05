@@ -2,6 +2,8 @@
 
 - type: job
   id: NCRDagger
+  # #Cythisiax Added - faction leader, needs a linked Discord
+  requiresDiscordLink: true
   setPreference: true
   whitelisted: true
   hideWithoutJobWhitelist: true

@@ -4,6 +4,8 @@
 
 - type: job
   id: VaultManagement
+  # #Cythisiax Added - faction leader, needs a linked Discord
+  requiresDiscordLink: true
   setPreference: true
   hideWithoutJobWhitelist: true   # #Misfits Add - admin-only; hidden from job picker without whitelist
   hideIfPlaytimeRequirementsNotMet: false

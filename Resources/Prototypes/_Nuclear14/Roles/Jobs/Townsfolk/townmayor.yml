@@ -1,5 +1,7 @@
 - type: job
   id: TownMayor
+  # #Cythisiax Added - faction leader, needs a linked Discord
+  requiresDiscordLink: true
   setPreference: true
   hideWithoutJobWhitelist: false # #Misfits Tweak - visible in all menus (no whitelist gate)
   hideIfPlaytimeRequirementsNotMet: false # #Misfits Tweak - always visible in selection

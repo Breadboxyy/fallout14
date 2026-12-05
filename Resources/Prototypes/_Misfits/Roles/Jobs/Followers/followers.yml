@@ -18,6 +18,8 @@
 # ─── Follower Director ────────────────────────────────────────────────────────────
 - type: job
   id: FollowerDirector
+  # #Cythisiax Added - faction leader, needs a linked Discord
+  requiresDiscordLink: true
   setPreference: true
   whitelisted: true
   hideWithoutJobWhitelist: true
@@ -88,6 +90,8 @@
 # ─── Follower Head ────────────────────────────────────────────────────────────
 - type: job
   id: FollowerHead
+  # #Cythisiax Added - faction leader, needs a linked Discord
+  requiresDiscordLink: true
   setPreference: true
   jobWhitelistBypassesRoleTimers: true
   weight: 110
