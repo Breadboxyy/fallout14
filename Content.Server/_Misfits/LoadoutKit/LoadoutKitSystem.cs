@@ -31,6 +31,8 @@ using Content.Server.UndecidedLoadout.Components;
 using Content.Shared._Misfits.Clothing.Pins;
 using Content.Shared._Misfits.FactionRank;
 using Content.Shared._Misfits.LoadoutKit;
+using Content.Shared.Actions; // #Cythisiax Added - action buttons stay with the old piece
+using Content.Shared.Chemistry.Components.SolutionManager; // #Cythisiax Added - so do its chemical solutions
 using Content.Shared.Clothing.Components;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Explosion.Components;
@@ -63,6 +65,7 @@ public sealed class LoadoutKitSystem : EntitySystem
     [Dependency] private readonly IComponentFactory _factory = default!;
     [Dependency] private readonly FactionRankSystem _rank = default!;
     [Dependency] private readonly ClothingPinSystem _pins = default!;
+    [Dependency] private readonly SharedActionsSystem _actions = default!; // #Cythisiax Added - to spot action buttons inside items
     [Dependency] private readonly Content.Server.Players.PlayTimeTracking.PlayTimeTrackingManager _playTime = default!; // #Cythisiax Added - gear that needs hours in a role
 
     // more than every slot filled is never a real loadout
@@ -345,6 +348,13 @@ public sealed class LoadoutKitSystem : EntitySystem
                 if (container.ID == EncryptionKeyHolderComponent.KeyContainerName || HasComp<EncryptionKeyComponent>(inside))
                     continue;
 
+                // #Cythisiax Fixed - an item's hidden chemical solutions and action buttons stay with the old piece and
+                // get deleted with it. Pulling them out left them pointing at a deleted item, which spammed the server
+                // log with errors every tick it sent them to a player.
+                if (container.ID == ActionContainerComponent.ContainerId || HasComp<ContainedSolutionComponent>(inside)
+                    || _actions.TryGetActionData(inside, out _, logError: false))
+                    continue;
+
                 if (!_container.Remove(inside, container, force: true))
                     continue;
 
@@ -361,7 +371,8 @@ public sealed class LoadoutKitSystem : EntitySystem
                     }
                 }
 
-                if (to == null || !_storage.Insert(to.Value, inside, out _, playSound: false))
+                // #Cythisiax Fixed - only try the new piece if it can hold things, boots and uniforms can't and it logged an error
+                if (to == null || !HasComp<StorageComponent>(to) || !_storage.Insert(to.Value, inside, out _, playSound: false))
                     Stash(mob, inside);
             }
         }

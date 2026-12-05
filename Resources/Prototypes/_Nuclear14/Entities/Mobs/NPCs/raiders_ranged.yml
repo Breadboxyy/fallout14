@@ -12,7 +12,7 @@
       maxAngle: 36
       angleIncrease: 4
       angleDecay: 4
-      fireRate: 2.0
+      fireRate: 1.6 # #Cythisiax Edited - slowed down, they were shredding people, was 2.0
       soundGunshot:
         collection: N14Pistol10mmGunshot
       useKey: false
@@ -101,7 +101,7 @@
       maxAngle: 20
       angleIncrease: 4
       angleDecay: 4
-      fireRate: 2.5
+      fireRate: 1.9 # #Cythisiax Edited - slowed down, they were shredding people, was 2.5
       soundGunshot:
         collection: N14Pistol9mmGunshot
       useKey: false
@@ -190,7 +190,7 @@
       maxAngle: 34
       angleIncrease: 4
       angleDecay: 4
-      fireRate: 2.25
+      fireRate: 1.75 # #Cythisiax Edited - slowed down, they were shredding people, was 2.25
       soundGunshot:
         collection: N14PistolChineseGunshot
       useKey: false
@@ -279,7 +279,7 @@
       maxAngle: 22  #get it? 22lr
       angleIncrease: 4
       angleDecay: 4
-      fireRate: 3.0
+      fireRate: 2.2 # #Cythisiax Edited - slowed down, they were shredding people, was 3.0
       soundGunshot:
         collection: N14PistolSpyGunshot
       useKey: false
@@ -370,7 +370,7 @@
       maxAngle: 32
       angleIncrease: 2
       angleDecay: 2
-      fireRate: 4.0
+      fireRate: 3.0 # #Cythisiax Edited - slowed down, they were shredding people, was 4.0
       soundGunshot: /Audio/_Nuclear14/Weapons/Guns/Raiders/Firings/Rifle1Fire.ogg
       useKey: false
       selectedMode: FullAuto
@@ -458,7 +458,7 @@
       maxAngle: 36
       angleIncrease: 2
       angleDecay: 2
-      fireRate: 3.0
+      fireRate: 2.6 # #Cythisiax Edited - slowed down, they were shredding people, was 3.0
       soundGunshot: 
         collection: N14ChineseRifleGunshot
       useKey: false
@@ -547,7 +547,7 @@
       maxAngle: 42
       angleIncrease: 8
       angleDecay: 16
-      fireRate: 3.3
+      fireRate: 3.0 # #Cythisiax Edited - slowed down, they were shredding people, was 3.3
       soundGunshot:
         collection: N14Pistol10mmGunshot
       useKey: false
@@ -638,7 +638,7 @@
       maxAngle: 28
       angleIncrease: 4
       angleDecay: 16
-      fireRate: 0.75
+      fireRate: 0.6 # #Cythisiax Edited - slowed down, they were shredding people, was 0.75
       soundGunshot:
         collection: N14SniperHuntingGunshot
       useKey: false
@@ -727,7 +727,7 @@
       maxAngle: 28
       angleIncrease: 4
       angleDecay: 16
-      fireRate: 0.6
+      fireRate: 0.5 # #Cythisiax Edited - slowed down, they were shredding people, was 0.6
       soundGunshot:
         collection: N14SniperHuntingGunshot
       useKey: false
@@ -816,7 +816,7 @@
       maxAngle: 34
       angleIncrease: 4
       angleDecay: 16
-      fireRate: 1.0
+      fireRate: 0.75 # #Cythisiax Edited - slowed down, they were shredding people, was 1.0
       soundGunshot:
         collection: N14MarksmanGunshot
       useKey: false
@@ -907,7 +907,7 @@
       maxAngle: 104
       angleIncrease: 8
       angleDecay: 16
-      fireRate: 3.0
+      fireRate: 1.5 # #Cythisiax Edited - slowed down, they were shredding people, was 3.0
       soundGunshot:
         collection: N14DoubleBarrelShotgunGunshot
       useKey: false
@@ -997,7 +997,7 @@
       maxAngle: 104
       angleIncrease: 8
       angleDecay: 16
-      fireRate: 3.0
+      fireRate: 1.5 # #Cythisiax Edited - slowed down, they were shredding people, was 3.0
       soundGunshot:
         collection: N14DoubleBarrelShotgunGunshot
       useKey: false
@@ -1175,7 +1175,7 @@
       maxAngle: 104
       angleIncrease: 8
       angleDecay: 16
-      fireRate: 3.0
+      fireRate: 2.0 # #Cythisiax Edited - slowed down, they were shredding people, was 3.0
       soundGunshot:
         collection: N14ShotgunGunshot
       useKey: false
@@ -1266,7 +1266,7 @@
       maxAngle: 28
       angleIncrease: 4
       angleDecay: 4
-      fireRate: 2.0
+      fireRate: 1.6 # #Cythisiax Edited - slowed down, they were shredding people, was 2.0
       soundGunshot:
         collection: N14Pistol10mmGunshot
       useKey: false
@@ -1448,7 +1448,7 @@
       maxAngle: 38
       angleIncrease: 4
       angleDecay: 16
-      fireRate: 2.5
+      fireRate: 2.2 # #Cythisiax Edited - slowed down, they were shredding people, was 2.5
       soundGunshot:
         collection: N14RifleR91Gunshot
       useKey: false
@@ -1715,7 +1715,7 @@
       maxAngle: 26
       angleIncrease: 1
       angleDecay: 4
-      fireRate: 4.0
+      fireRate: 3.25 # #Cythisiax Edited - slowed down, they were shredding people, was 4.0
       soundGunshot: /Audio/_Nuclear14/Weapons/Guns/Pistols/N14WeaponPistol12mm/shot1.ogg
       useKey: false
       selectedMode: FullAuto
@@ -1798,7 +1798,7 @@
       maxAngle: 30
       angleIncrease: 4
       angleDecay: 16
-      fireRate: 3.25
+      fireRate: 2.6 # #Cythisiax Edited - slowed down, they were shredding people, was 3.25
       soundGunshot:
         collection: N14Pistol9mmGunshot
       useKey: false
@@ -1887,7 +1887,7 @@
       maxAngle: 28
       angleIncrease: 4
       angleDecay: 16
-      fireRate: 3.0
+      fireRate: 2.5 # #Cythisiax Edited - slowed down, they were shredding people, was 3.0
       soundGunshot:
         collection: N14Pistol9mmGunshot
       useKey: false
@@ -1976,7 +1976,7 @@
       maxAngle: 30
       angleIncrease: 4
       angleDecay: 16
-      fireRate: 2.5
+      fireRate: 2.25 # #Cythisiax Edited - slowed down, they were shredding people, was 2.5
       soundGunshot:
         collection: N1445SMGGunshot
       useKey: false
@@ -2065,7 +2065,7 @@
       maxAngle: 24
       angleIncrease: 4
       angleDecay: 16
-      fireRate: 2.0
+      fireRate: 1.6 # #Cythisiax Edited - slowed down, they were shredding people, was 2.0
       soundGunshot:
         collection: N14PistolColtGunshot
       useKey: false
@@ -2156,7 +2156,7 @@
       maxAngle: 104
       angleIncrease: 8
       angleDecay: 16
-      fireRate: 1.75
+      fireRate: 1.5 # #Cythisiax Edited - slowed down, they were shredding people, was 1.75
       soundGunshot:
         collection: N14RiotShotgunGunshot
       useKey: false
@@ -2247,7 +2247,7 @@
       maxAngle: 46
       angleIncrease: 2
       angleDecay: 4
-      fireRate: 3.5
+      fireRate: 2.4 # #Cythisiax Edited - slowed down, they were shredding people, was 3.5
       soundGunshot:
         collection: N14RifleR91Gunshot
       useKey: false
@@ -2336,7 +2336,7 @@
       maxAngle: 18
       angleIncrease: 2
       angleDecay: 4
-      fireRate: 2.5
+      fireRate: 1.9 # #Cythisiax Edited - slowed down, they were shredding people, was 2.5
       soundGunshot: /Audio/_Nuclear14/Weapons/Guns/Raiders/Firings/RevolverFire.ogg
       useKey: false
       selectedMode: SemiAuto
@@ -2424,7 +2424,7 @@
       maxAngle: 40
       angleIncrease: 2
       angleDecay: 4
-      fireRate: 2.6
+      fireRate: 2.0 # #Cythisiax Edited - slowed down, they were shredding people, was 2.6
       soundGunshot:
         collection: N14AutoRifleGunshot
       useKey: false
@@ -2510,7 +2510,7 @@
       maxAngle: 42
       angleIncrease: 2
       angleDecay: 4
-      fireRate: 2.25
+      fireRate: 1.8 # #Cythisiax Edited - slowed down, they were shredding people, was 2.25
       soundGunshot:
         collection: N14AutoRifleGunshot
       useKey: false
