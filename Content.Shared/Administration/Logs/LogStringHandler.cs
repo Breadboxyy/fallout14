@@ -69,7 +69,7 @@ public ref struct LogStringHandler
     public void AppendFormatted<T>(T value, string? format, [CallerArgumentExpression("value")] string? argument = null)
     {
         AddFormat(format, value, argument);
-        _handler.AppendFormatted(value, format);
+        _handler.AppendFormatted(value, TextFormat(value, format));
     }
 
     public void AppendFormatted<T>(T value, int alignment, [CallerArgumentExpression("value")] string? argument = null)
@@ -81,7 +81,19 @@ public ref struct LogStringHandler
     public void AppendFormatted<T>(T value, int alignment, string? format, [CallerArgumentExpression("value")] string? argument = null)
     {
         AddFormat(format, value, argument);
-        _handler.AppendFormatted(value, alignment, format);
+        _handler.AppendFormatted(value, alignment, TextFormat(value, format));
+    }
+
+    // #Cythisiax Added - in admin logs the bit after the colon is usually a label like "targetPlayerId", not a real
+    // text format. Player ids are Guids and Guids only understand one letter formats, so a label made them crash
+    // and the log line (like viewing someone's ban list) never got written. Labels on Guids now just get skipped
+    // when writing the text, the label still gets saved so the log stays tied to that player.
+    private static string? TextFormat<T>(T value, string? format)
+    {
+        if (value is Guid && format is { Length: > 1 })
+            return null;
+
+        return format;
     }
 
     public void AppendFormatted(ReadOnlySpan<char> value)

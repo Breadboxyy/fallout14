@@ -23,7 +23,7 @@
     jumpsuit: N14ClothingUniformJumpsuitRags
     shoes: N14ClothingShoesRaider
     mask: N14ClothingMaskBrownMask
-    outerClothing: N14ClothingOuterMetalArmor
+    outerClothing: N14ClothingOuterRaiderBadlands # #Cythisiax Edited - regular raiders shouldn't wear armor this heavy, keeping that for the bosses. Was N14ClothingOuterMetalArmor
     belt: M14ClothingBeltRaider10mmPistolRope
     pocket1: N14RaiderStash
 
@@ -570,7 +570,7 @@
     shoes: N14ClothingBootsLeather
     head: N14ClothingTribalRadstagSkull
     mask: N14ClothingMaskPlate
-    outerClothing: N14ClothingOuterCombatRaider
+    outerClothing: N14ClothingOuterRaiderBadlands # #Cythisiax Edited - regular raiders shouldn't wear armor this heavy, keeping that for the bosses. Was N14ClothingOuterCombatRaider
     belt: M14ClothingBeltRaider12gShotgunRope
     pocket1: N14RaiderStash
 

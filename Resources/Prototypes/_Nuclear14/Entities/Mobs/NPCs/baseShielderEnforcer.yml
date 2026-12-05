@@ -15,8 +15,8 @@
     - type: MobThresholds
       thresholds:
         0: Alive
-        160: Critical 
-        260: Dead
+        110: Critical # #Cythisiax Edited - toned shield guys down with the rest, was 160 down and 260 dead
+        180: Dead
     - type: MovementSpeedModifier
       baseWalkSpeed : 3.5
       baseSprintSpeed : 4.5

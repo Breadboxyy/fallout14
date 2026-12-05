@@ -15,8 +15,8 @@
     - type: MobThresholds
       thresholds:
         0: Alive
-        150: Critical 
-        300: Dead
+        100: Critical # #Cythisiax Edited - toned bosses down with the rest, was 150 down and 300 dead
+        200: Dead
     - type: SlowOnDamage
       speedModifierThresholds:
         60: 0.95

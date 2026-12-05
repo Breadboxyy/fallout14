@@ -15,8 +15,8 @@
     - type: MobThresholds
       thresholds:
         0: Alive
-        80: Critical 
-        160: Dead
+        50: Critical # #Cythisiax Edited - raiders were way too tanky, was 80 down and 160 dead
+        100: Dead
     - type: SlowOnDamage
       speedModifierThresholds:
         60: 0.6

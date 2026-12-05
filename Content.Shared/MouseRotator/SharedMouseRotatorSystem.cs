@@ -49,7 +49,9 @@ public abstract class SharedMouseRotatorSystem : EntitySystem
     {
         if (args.SenderSession.AttachedEntity is not { } ent)
         {
-            Log.Error($"User {args.SenderSession.Name} ({args.SenderSession.UserId}) tried setting local rotation directly without a valid mouse rotator component attached!");
+            // #Cythisiax Edited - this happens normally for a split second after leaving combat mode or switching bodies,
+            // the player's game hasn't caught up yet that they can't aim-turn anymore. Not cheating, so it's a quiet note now, not an error.
+            Log.Debug($"User {args.SenderSession.Name} ({args.SenderSession.UserId}) tried setting local rotation directly without a valid mouse rotator component attached!");
             return;
         }
 
@@ -58,7 +60,7 @@ public abstract class SharedMouseRotatorSystem : EntitySystem
 
         if (!TryComp<MouseRotatorComponent>(ent, out var rotator))
         {
-            Log.Error($"User {args.SenderSession.Name} ({args.SenderSession.UserId}) tried setting local rotation directly without a valid mouse rotator component attached!");
+            Log.Debug($"User {args.SenderSession.Name} ({args.SenderSession.UserId}) tried setting local rotation directly without a valid mouse rotator component attached!"); // #Cythisiax Edited - same as above
             return;
         }
 

@@ -1615265,6 +1615265,7 @@ entities:
     - Gun
     - AmmoCounter
     - Execution
+    - GunWieldBonus
   - uid: 173431
     components:
     - type: Transform

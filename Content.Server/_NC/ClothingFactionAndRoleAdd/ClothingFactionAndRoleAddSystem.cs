@@ -16,6 +16,8 @@ public sealed partial class ClothingFactionAndRoleAddSystem : EntitySystem
     [Dependency] private readonly SharedRoleSystem _roles = default!;
     private Dictionary<EntityUid, List<string>> _removedFactions = new();
     private Dictionary<EntityUid, string> _removedJobs = new();
+    // #Cythisiax Added - people this clothing actually changed the job of, so taking it off only undoes what it did
+    private HashSet<EntityUid> _givenJobs = new();
 
     public override void Initialize()
     {
@@ -31,17 +33,18 @@ public sealed partial class ClothingFactionAndRoleAddSystem : EntitySystem
             return;
 
         var mindId = mind.Mind.Value;
-        if (_job.MindTryGetJob(mindId, out _, out JobPrototype? prototype)
-            && !_job.MindHasJobWithId(mindId, component.JobId))
+        // #Cythisiax Fixed - putting on a second piece of the same faction gear (or wearing it with that job already)
+        // tried to hand out the job again and crashed. Now it only swaps the job if you don't have it yet,
+        // remembers your old one the first time, and always clears the current job before giving the new one.
+        if (!_job.MindHasJobWithId(mindId, component.JobId))
         {
-            if (!_removedJobs.ContainsKey(user))
-            {
+            if (_job.MindTryGetJob(mindId, out _, out JobPrototype? prototype) && !_removedJobs.ContainsKey(user))
                 _removedJobs[user] = prototype.ID;
-                _roles.MindTryRemoveRole<JobComponent>(mindId);
-            }
+
+            _roles.MindTryRemoveRole<JobComponent>(mindId);
             _roles.MindAddRole(mindId, new JobComponent { Prototype = component.JobId });
+            _givenJobs.Add(user);
         }
-        else _roles.MindAddRole(mindId, new JobComponent { Prototype = component.JobId });
 
         if (TryComp(user, out NpcFactionMemberComponent? npc) && !_npcFaction.IsMember(user, component.Faction))
         {
@@ -74,7 +77,8 @@ public sealed partial class ClothingFactionAndRoleAddSystem : EntitySystem
             return;
 
         var mindId = mind.Mind.Value;
-        if (_roles.MindTryRemoveRole<JobComponent>(mindId))
+        // #Cythisiax Fixed - only take the job away if this gear gave it, people who already had the job keep it
+        if (_givenJobs.Remove(user) && _roles.MindTryRemoveRole<JobComponent>(mindId))
         {
             if (_removedJobs.TryGetValue(user, out var job))
             {
