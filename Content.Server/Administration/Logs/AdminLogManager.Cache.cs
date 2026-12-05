@@ -17,6 +17,10 @@ public sealed partial class AdminLogManager
     // TODO ADMIN LOGS make this thread safe or remove thread safety from the main partial class
     private readonly Dictionary<int, List<SharedAdminLog>> _roundsLogCache = new(MaxRoundsCached);
 
+    // #Cythisiax Added - logs get written from more than one thread. If an admin searched the logs while a new one
+    // was being added, the list changed size mid copy and the search crashed. Everything touching the cache waits its turn now.
+    private readonly object _cacheLock = new();
+
     private static readonly Gauge CacheRoundCount = Metrics.CreateGauge(
         "admin_logs_cache_round_count",
         "How many rounds are in cache.");
@@ -27,6 +31,12 @@ public sealed partial class AdminLogManager
 
     // TODO ADMIN LOGS cache previous {MaxRoundsCached} rounds on startup
     public void CacheNewRound()
+    {
+        lock (_cacheLock)
+            CacheNewRoundLocked();
+    }
+
+    private void CacheNewRoundLocked()
     {
         List<SharedAdminLog> list;
         var oldestRound = _currentRoundId - MaxRoundsCached;
@@ -56,21 +66,38 @@ public sealed partial class AdminLogManager
     private void CacheLog(SharedAdminLog log)
     {
         // TODO ADMIN LOGS remove redundant data and don't do a dictionary lookup per log
-        var cache = _roundsLogCache[_currentRoundId];
-        cache.Add(log);
-        CacheLogCount.Set(cache.Count);
+        lock (_cacheLock)
+        {
+            var cache = _roundsLogCache[_currentRoundId];
+            cache.Add(log);
+            CacheLogCount.Set(cache.Count);
+        }
     }
 
     private void CacheLogs(IEnumerable<SharedAdminLog> logs)
     {
-        var cache = _roundsLogCache[_currentRoundId];
-        cache.AddRange(logs);
-        CacheLogCount.Set(cache.Count);
+        lock (_cacheLock)
+        {
+            var cache = _roundsLogCache[_currentRoundId];
+            cache.AddRange(logs);
+            CacheLogCount.Set(cache.Count);
+        }
     }
 
-    private bool TryGetCache(int roundId, [NotNullWhen(true)] out List<SharedAdminLog>? cache)
+    private bool TryGetCache(int roundId, [NotNullWhen(true)] out SharedAdminLog[]? cache)
     {
-        return _roundsLogCache.TryGetValue(roundId, out cache);
+        // #Cythisiax Edited - hands back a copy taken while nobody's adding, so searching it can't clash with new logs
+        lock (_cacheLock)
+        {
+            if (!_roundsLogCache.TryGetValue(roundId, out var list))
+            {
+                cache = null;
+                return false;
+            }
+
+            cache = list.ToArray();
+            return true;
+        }
     }
 
     private bool TrySearchCache(LogFilter? filter, [NotNullWhen(true)] out List<SharedAdminLog>? results)

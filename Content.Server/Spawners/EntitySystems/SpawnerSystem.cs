@@ -17,6 +17,8 @@ public sealed class SpawnerSystem : EntitySystem
 
     private const float SpawnBlockRange = 15f;
     private EntityQuery<TransformComponent> _xformQuery;
+    // #Cythisiax Added - spawners that are due this tick, fired after the loop is done
+    private readonly List<(EntityUid Uid, TimedSpawnerComponent Comp)> _due = new();
 
     public override void Initialize()
     {
@@ -42,11 +44,20 @@ public sealed class SpawnerSystem : EntitySystem
             component.TimeElapsed -= intervalsPassed * component.IntervalSeconds;
             intervalsPassed = Math.Min(intervalsPassed, 1);
 
-            for (var i = 0; i < intervalsPassed; i++)
-            {
-                OnTimerFired(uid, component);
-            }
+            // #Cythisiax Fixed - spawning right here broke the loop when the new thing had its own spawner,
+            // the list of spawners changed while it was going through it and the whole update crashed.
+            // Now it just notes who's due and spawns once the loop is finished.
+            if (intervalsPassed > 0)
+                _due.Add((uid, component));
         }
+
+        foreach (var (uid, component) in _due)
+        {
+            if (!Deleted(uid))
+                OnTimerFired(uid, component);
+        }
+
+        _due.Clear();
     }
 
     private void OnTimerFired(EntityUid uid, TimedSpawnerComponent component)

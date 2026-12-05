@@ -220,6 +220,11 @@ public sealed class NPCJukeSystem : EntitySystem
             if (!_npcMeleeQuery.TryGetComponent(uid, out var melee))
                 return;
 
+            // #Cythisiax Fixed - the mob could be in melee mode before it picked anyone, or its target just got deleted,
+            // and then it tried to find where nobody was standing and crashed. No target means nothing to dodge around.
+            if (TerminatingOrDeleted(melee.Target))
+                return;
+
             if (!_melee.TryGetWeapon(uid, out var weaponUid, out var weapon))
                 return;
 
