@@ -13488,3 +13488,24 @@ Entries:
   id: 6614
   time: '2026-12-04T23:44:17.0000000+00:00'
   url: https://github.com/fallout14/fallout14/pull/22
+- author: Cythisiax
+  changes:
+    - type: Tweak
+      message: >-
+        Raiders are less tanky, shoot slower and come in smaller groups at
+        extractors.
+    - type: Fix
+      message: >-
+        Bans now kick the player right away, and admins can open ban lists
+        again.
+    - type: Fix
+      message: Putting on a second piece of faction gear no longer breaks everything
+    - type: Fix
+      message: >-
+        Fixed the biomass reclaimer breaking when two people loaded bodies at
+        once.
+    - type: Fix
+      message: Fixed a pile of server errors that could cause lag spikes.
+  id: 6615
+  time: '2026-12-05T07:34:16.0000000+00:00'
+  url: https://github.com/fallout14/fallout14/pull/26
