@@ -641,6 +641,14 @@ public sealed partial class TraitModifyUnarmed : TraitFunction
     [DataField, AlwaysPushInheritance]
     public float? AttackRateModifier;
 
+    // #Cythisiax Added - how wide the fist swing is in degrees, lets a trait give fists a proper sweep
+    [DataField, AlwaysPushInheritance]
+    public float? SwingAngle;
+
+    // #Cythisiax Added - how many people one wide swing can hit
+    [DataField, AlwaysPushInheritance]
+    public int? MaxTargets;
+
     public override void OnPlayerSpawn(EntityUid uid,
         IComponentFactory factory,
         IEntityManager entityManager,
@@ -672,6 +680,13 @@ public sealed partial class TraitModifyUnarmed : TraitFunction
 
         if (AttackRateModifier != null)
             melee.AttackRate *= AttackRateModifier.Value;
+
+        // #Cythisiax Added - wide swing settings for fist traits like Iron Fist
+        if (SwingAngle != null)
+            melee.Angle = Angle.FromDegrees(SwingAngle.Value);
+
+        if (MaxTargets != null)
+            melee.MaxTargets = MaxTargets.Value;
 
         entityManager.Dirty(uid, melee);
     }

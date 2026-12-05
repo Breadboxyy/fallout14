@@ -172,6 +172,7 @@ trait-name-N14IronFist = Iron Fists
 trait-description-N14IronFist =
     Your knuckles are almost like they're made of iron, no one wants to get punched by you.
     You deal [color=green]+15[/color] [color=yellow]Blunt[/color] damage in unarmed melee combat.
+    Your wide swings sweep a wider arc and can hit [color=green]up to 3[/color] people at once.
 
 trait-name-N14RadClaws = Rad Claws
 trait-description-N14RadClaws =
@@ -224,7 +225,7 @@ trait-description-N14BadReflexes =
 trait-name-N14LightningHands = Lightning Hands
 trait-description-N14LightningHands =
     You are just throwing hands and no one can stop this machine!
-    It takes you [color=green]10% less[/color] time to recover between your unarmed melee hits.
+    It takes you [color=green]25% less[/color] time to recover between your unarmed melee hits.
 
 trait-name-N14Poisoned = Poisoned
 trait-description-N14Poisoned =

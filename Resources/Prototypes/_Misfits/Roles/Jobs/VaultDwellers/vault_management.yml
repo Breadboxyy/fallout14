@@ -49,7 +49,7 @@
     eyes: ClothingEyesGlassesSunglasses
     gloves: N14ClothingHandsGlovesCombat
     id: N14VaultManagementPDA
-    ears: N14ClothingHeadsetVaultDweller
+    ears: N14ClothingHeadsetVaultDwellerCommand # #Cythisiax Fixed - leadership gets command and security radio now
     pocket1: N14WeaponLaserMagnetoPistol
   innerClothingSkirt: N14ClothingUniformJumpsuitVault14
   storage:

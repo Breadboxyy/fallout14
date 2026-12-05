@@ -2,6 +2,8 @@
   id: ClothingEyesGlassesHipsterVault
   category: Accessories
   cost: 2
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
    - !type:CharacterPlaytimeRequirement
       tracker: VaultDweller
@@ -57,6 +59,8 @@
   id: ClothingShoesBootsLaceupVault
   category: Shoes
   cost: 2
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
     - !type:CharacterDepartmentTimeRequirement
       department: Vault 
@@ -75,6 +79,8 @@
   id: ClothingMaskGasMinerVault
   category: Accessories
   cost: 2
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutEyes

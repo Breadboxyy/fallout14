@@ -2,6 +2,8 @@
   id: LoadoutEyesEyepatch
   category: Eyes
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   canBeHeirloom: true
   items:
     - ClothingEyesEyepatch
@@ -60,6 +62,8 @@
   id: LoadoutEyesGlasses3D
   category: Eyes
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingEyesGlasses3D
@@ -107,6 +111,8 @@
   id: LoadoutEyesGlassesJensen
   category: Eyes
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingEyesGlassesJensen
@@ -118,6 +124,8 @@
   id: LoadoutEyesBlindfold
   category: Eyes
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   items:
     - ClothingEyesBlindfold
   requirements:
@@ -139,6 +147,8 @@
   id: LoadoutItemCheapSunglasses
   category: Eyes
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingEyesGlassesCheapSunglasses
@@ -162,6 +172,8 @@
   id: LoadoutEyesGlassesCheapSunglassesBig
   category: Eyes
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingEyesGlassesCheapSunglassesBig
@@ -173,6 +185,8 @@
   id: LoadoutEyesGlassesCheapSunglassesVisor
   category: Eyes
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingEyesGlassesCheapSunglassesVisor
@@ -184,6 +198,8 @@
   id: LoadoutItemSunglasses
   category: Eyes
   cost: 3
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingEyesGlassesSunglasses
@@ -207,6 +223,8 @@
   id: LoadoutEyesGlassesSunglassesBig
   category: Eyes
   cost: 3
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingEyesGlassesSunglassesBig
@@ -218,6 +236,8 @@
   id: LoadoutEyesGlassesSunglassesVisor
   category: Eyes
   cost: 3
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingEyesGlassesSunglassesVisor
@@ -229,6 +249,8 @@
   id: LoadoutItemBlindfoldFake
   category: Eyes
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingEyesBlindfoldFake

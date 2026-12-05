@@ -81,6 +81,8 @@
   id: LoadoutNCRN14ClothingNeckCloakRanger
   category: Roles
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterJobRequirement
@@ -97,6 +99,8 @@
   id: LoadoutNCRhatB
   category: Roles
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterJobRequirement
@@ -112,6 +116,8 @@
   id: LoadoutNCRhatBeret
   category: Roles
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterJobRequirement
@@ -127,6 +133,8 @@
   id: LoadoutNCRuniformV1
   category: Roles
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterJobRequirement
@@ -143,6 +151,8 @@
   id: LoadoutNCRuniformV2
   category: Roles
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterJobRequirement
@@ -159,6 +169,8 @@
   id: LoadoutNCRuniformV3
   category: Roles
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterJobRequirement
@@ -175,6 +187,8 @@
   id: LoadoutNCRgloves
   category: Roles
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterJobRequirement
@@ -229,6 +243,8 @@
   id: LoadoutNCRRangerSequoiaWithBelt #Gun in the belt
   category: Roles
   cost: 5
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterJobRequirement
@@ -248,6 +264,8 @@
   id: LoadoutNCRN14ClothingUniformRangerVeteranRed
   category: Roles
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterJobRequirement
@@ -263,6 +281,8 @@
   id: LoadoutNCRN14ClothingUniformRangerVeteran
   category: Roles
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterJobRequirement
@@ -278,6 +298,8 @@
   id: LoadoutNCRN14ClothingUniformRangerVeteranBlack
   category: Roles
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterJobRequirement
@@ -293,6 +315,8 @@
   id: LoadoutNCRN14ClothingUniformRangerBlue
   category: Roles
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterJobRequirement
@@ -309,6 +333,8 @@
   id: LoadoutNCRN14ClothingUniformRangerModif
   category: Roles
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterJobRequirement
@@ -325,6 +351,8 @@
   id: LoadoutNCRClothingNeckOldMantle
   category: Roles
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterJobRequirement
@@ -356,6 +384,8 @@
   id: LoadoutNCRuniformMaskDesert
   category: Roles
   cost: 2
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterJobRequirement
@@ -420,6 +450,8 @@
   id: LoadoutNCRClothingMaskGasRangerPrice2
   category: Roles
   cost: 2
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterJobRequirement
@@ -562,6 +594,8 @@
   id: LoadoutNCRNeckCloakRangerPoncho
   category: Roles
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterJobRequirement
@@ -577,6 +611,8 @@
   id: LoadoutNCRClothingMaskGasRanger2
   category: Roles
   cost: 2
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterJobRequirement
@@ -594,6 +630,8 @@
   id: LoadoutNCRClothingMaskGasRiot2
   category: Roles
   cost: 2
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterJobRequirement
@@ -610,6 +648,8 @@
   id: LoadoutNCRRangerRoman
   category: Roles
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterJobRequirement

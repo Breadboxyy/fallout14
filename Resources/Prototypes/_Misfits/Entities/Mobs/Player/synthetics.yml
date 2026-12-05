@@ -206,6 +206,8 @@
         - MisfitsRobotNavCard
       key_slots:
         - EncryptionKeyWastelandGlobal
+        # #Cythisiax Fixed - robots could not hear broadcast without the PBS key
+        - EncryptionKeyPBS
   - type: ItemSlots
     slots:
       cell_slot:
@@ -301,6 +303,8 @@
         - MisfitsRobotNavCardRobCo # RobCo Industries Navigation
       key_slots:
         - EncryptionKeyWastelandGlobal
+        # #Cythisiax Fixed - robots could not hear broadcast without the PBS key
+        - EncryptionKeyPBS
   - type: ItemSlots
     slots:
       cell_slot:
@@ -396,6 +400,8 @@
         - MisfitsRobotNavCard # General Atomics Navigation
       key_slots:
         - EncryptionKeyWastelandGlobal
+        # #Cythisiax Fixed - robots could not hear broadcast without the PBS key
+        - EncryptionKeyPBS
   - type: ItemSlots
     slots:
       cell_slot:
@@ -466,6 +472,8 @@
         - MisfitsRobotNavCardRobCo
       key_slots:
         - EncryptionKeyWastelandGlobal
+        # #Cythisiax Fixed - robots could not hear broadcast without the PBS key
+        - EncryptionKeyPBS
 
 - type: entity
   parent: N14PlayerSyntheticProtectron
@@ -501,6 +509,8 @@
         - MisfitsRobotNavCardRobCo
       key_slots:
         - EncryptionKeyWastelandGlobal
+        # #Cythisiax Fixed - robots could not hear broadcast without the PBS key
+        - EncryptionKeyPBS
 
 
 - type: entity
@@ -556,6 +566,8 @@
         - MisfitsRobotNavCardRobCo
       key_slots:
         - EncryptionKeyWastelandGlobal
+        # #Cythisiax Fixed - robots could not hear broadcast without the PBS key
+        - EncryptionKeyPBS
 
 # Tribal Protectron
 - type: entity
@@ -608,6 +620,8 @@
       - MisfitsRobotNavCardTribal # #Misfits Add - Tree TacMap tracks the tribal Protectron card only
       key_slots:
       - EncryptionKeyWastelandGlobal
+      # #Cythisiax Fixed - robots could not hear broadcast without the PBS key
+      - EncryptionKeyPBS
   - type: BorgHands # this one only gets one functioning hand, it is decrepit
     handCount: 1
 
@@ -854,6 +868,8 @@
         - MisfitsRobotNavCardRobCo # RobCo Industries Navigation
       key_slots:
         - EncryptionKeyWastelandGlobal
+        # #Cythisiax Fixed - robots could not hear broadcast without the PBS key
+        - EncryptionKeyPBS
   - type: ItemSlots
     slots:
       cell_slot:
@@ -1006,6 +1022,8 @@
         - MisfitsRobotNavCardRobCo
       key_slots:
         - EncryptionKeyWastelandGlobal
+        # #Cythisiax Fixed - robots could not hear broadcast without the PBS key
+        - EncryptionKeyPBS
   - type: ItemSlots
     slots:
       cell_slot:
@@ -1186,6 +1204,8 @@
         - MisfitsRobotNavCardRobCo
       key_slots:
         - EncryptionKeyWastelandGlobal
+        # #Cythisiax Fixed - robots could not hear broadcast without the PBS key
+        - EncryptionKeyPBS
   - type: ItemSlots
     slots:
       cell_slot:
@@ -1237,3 +1257,5 @@
         - MisfitsRobotNavCardRobCo
       key_slots:
         - EncryptionKeyWastelandGlobal
+        # #Cythisiax Fixed - robots could not hear broadcast without the PBS key
+        - EncryptionKeyPBS

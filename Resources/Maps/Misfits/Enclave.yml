@@ -94965,7 +94965,7 @@ entities:
     - type: Transform
       parent: 2
       pos: 34.75976,-5.5093336
-- proto: N14WeaponTurretRobot
+- proto: N14WeaponTurretEnclaveSecureArea
   entities:
   - uid: 242
     components:

@@ -2,6 +2,8 @@
   id: N14LoadoutUniformJumpsuitDetectiveAltVault
   category: Uniform
   cost: 2
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - N14ClothingUniformJumpsuitDetectiveAlt
@@ -19,6 +21,8 @@
   id: N14LoadoutUniformJumpsuitCheckeredVault
   category: Uniform
   cost: 2
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - N14ClothingUniformJumpsuitCheckered
@@ -36,6 +40,8 @@
   id: N14LoadoutUniformJumpsuitPreWarRelaxedVault
   category: Uniform
   cost: 2
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - N14ClothingUniformJumpsuitPreWarRelaxed
@@ -53,6 +59,8 @@
   id: N14LoadoutUniformJumpsuitPreWarCasualVault
   category: Uniform
   cost: 2
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - N14ClothingUniformJumpsuitPreWarCasual
@@ -70,6 +78,8 @@
   id: N14LoadoutUniformJumpsuitPreWarManagerVault
   category: Uniform
   cost: 2
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - N14ClothingUniformJumpsuitPreWarManager
@@ -88,6 +98,8 @@
   id: N14LoadoutUniformJumpsuitBlueSuitVault
   category: Uniform
   cost: 2
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - N14ClothingUniformJumpsuitBlueSuit
@@ -105,6 +117,8 @@
   id: N14LoadoutUniformJumpsuitPreWarLumberjackVault
   category: Uniform
   cost: 2
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterDepartmentTimeRequirement
@@ -122,6 +136,8 @@
   id: ClothingUniformJumpsuitOliveSweaterVault
   category: Uniform
   cost: 2
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterDepartmentTimeRequirement

@@ -2,6 +2,8 @@
   id: LoadoutClothingOuterNCRPouchedVestDesert
   category: Outer
   cost: 6
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
   - !type:CharacterJobRequirement
@@ -36,6 +38,8 @@
   id: LoadoutClothingOuterNCRVestpaddedWebDesert
   category: Outer
   cost: 6
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
   - !type:CharacterJobRequirement
@@ -70,6 +74,8 @@
   id: LoadoutClothingOuterNCRVeteranArmorDesert
   category: Outer
   cost: 6
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
   - !type:CharacterJobRequirement
@@ -104,6 +110,8 @@
   id: LoadoutClothingOuterNCRCombatVeteranArmorDesert
   category: Outer
   cost: 4
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
   - !type:CharacterJobRequirement
@@ -134,6 +142,8 @@
   id: LoadoutClothingNeckNCRMPCoat
   category: Outer
   cost: 4
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
   - !type:CharacterJobRequirement
@@ -149,6 +159,8 @@
   id: LoadoutClothingNeckNCRMPBeret
   category: Outer
   cost: 2
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
   - !type:CharacterJobRequirement

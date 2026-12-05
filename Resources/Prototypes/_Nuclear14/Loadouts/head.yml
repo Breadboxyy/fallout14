@@ -2,7 +2,15 @@
   id: N14LoadoutHeadHatBaseball
   category: Head
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutHead
     - !type:CharacterJobRequirement # Forge-Change
@@ -18,7 +26,15 @@
   id: N14LoadoutHeadHatTrucker
   category: Head
   cost: 0 # larp item
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutHead
     - !type:CharacterJobRequirement # Forge-Change
@@ -34,7 +50,15 @@
   id: N14LoadoutHeadHatBeanie
   category: Head
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutHead
   items:
@@ -44,7 +68,15 @@
   id: N14LoadoutHeadHatHeadscarf
   category: Head
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutHead
     - !type:CharacterJobRequirement # Forge-Change
@@ -64,7 +96,15 @@
   id: N14LoadoutHeadHatBandit
   category: Head
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutHead
     - !type:CharacterJobRequirement # Forge-Change
@@ -86,6 +126,12 @@
   cost: 1
   customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutHead
     - !type:CharacterJobRequirement # Forge-Change
@@ -101,7 +147,15 @@
   id: N14LoadoutHeadHatArmyCap
   category: Head
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutHead
     - !type:CharacterJobRequirement # Forge-Change
@@ -117,7 +171,15 @@
   id: N14ClothingHeadHatCowboyGrey
   category: Head
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutHead
     - !type:CharacterJobRequirement # Forge-Change
@@ -133,7 +195,15 @@
   id: N14ClothingHeadHatCowboyGreyBanded
   category: Head
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutHead
     - !type:CharacterJobRequirement # Forge-Change
@@ -149,7 +219,15 @@
   id: N14ClothingHeadHatCowboyBrown
   category: Head
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutHead
     - !type:CharacterJobRequirement # Forge-Change
@@ -165,8 +243,16 @@
   id: N14ClothingTribalMuffaloskull
   category: Head
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutHead
     - !type:CharacterJobRequirement # Forge-Change
@@ -182,8 +268,16 @@
   id: N14ClothingTribalRadstagSkull
   category: Head
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutHead
     - !type:CharacterJobRequirement # Forge-Change
@@ -200,8 +294,16 @@
   id: N14ClothingHeadHatCombatHelmet
   category: Head
   cost: 2 # Its 10% literally nothing (agreed)
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutHead
     - !type:CharacterJobRequirement
@@ -226,8 +328,16 @@
   id: N14ClothingHeadHatPressHelmet
   category: Head
   cost: 2
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutHead
     - !type:CharacterJobRequirement
@@ -252,8 +362,16 @@
   id: N14ClothingHeadHatLightBaseballHelmet
   category: Head
   cost: 2
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutHead
     - !type:CharacterJobRequirement
@@ -278,8 +396,16 @@
   id: N14ClothingHeadHatChineseHelmet
   category: Head
   cost: 2
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterTraitRequirement
       traits:
       - LanguageChinese
@@ -308,8 +434,16 @@
   id: N14ClothingHeadHatPrewarMilitaryHelmet
   category: Head
   cost: 2
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutHead
     - !type:CharacterJobRequirement
@@ -335,8 +469,16 @@
   id: N14ClothingHeadHatChineseHelmetMk2
   category: Head
   cost: 3 # Its actually not better than the normal helmet for some reason, but make it 3 since drip expensive I guess
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterTraitRequirement
       traits:
       - LanguageChinese
@@ -365,6 +507,8 @@
   id: N14ClothingHeadHatBrotherhoodSidecapPurple
   category: Head
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
   - !type:CharacterItemGroupRequirement
@@ -381,6 +525,8 @@
   id: N14ClothingHeadHatBrotherhoodSidecapBlack
   category: Head
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
   - !type:CharacterItemGroupRequirement
@@ -397,6 +543,8 @@
   id: N14ClothingHeadHatBrotherhoodSidecapTan
   category: Head
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
   - !type:CharacterItemGroupRequirement

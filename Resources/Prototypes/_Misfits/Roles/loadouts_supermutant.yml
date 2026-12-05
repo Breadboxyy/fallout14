@@ -5,6 +5,8 @@
   id: MisfitsLoadoutSuperMutantGladiatorLoincloth
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterJobRequirement
@@ -25,6 +27,8 @@
   id: ClothingSuperMutantSkullHelmetTribal
   category: Head
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterJobRequirement
@@ -45,6 +49,8 @@
   id: ClothingSuperMutantTribalGloves
   category: Hands
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterJobRequirement
@@ -65,6 +71,8 @@
   id: ClothingSuperMutantZootSuit
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterJobRequirement
@@ -85,6 +93,8 @@
   id: ClothingSuperMutantZootHat
   category: Head
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterJobRequirement
@@ -105,6 +115,8 @@
   id: ClothingSuperMutantZootBoot
   category: Shoes
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterJobRequirement
@@ -125,6 +137,8 @@
   id: MisfitsLoadoutSuperMutantLeatherBoots
   category: Shoes
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterJobRequirement
@@ -145,6 +159,8 @@
   id: MisfitsLoadoutSuperMutantVaultSuit
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterJobRequirement
@@ -165,6 +181,8 @@
   id: MisfitsLoadoutSuperMutantTribalLoincloth
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterJobRequirement
@@ -186,6 +204,8 @@
   id: MisfitsLoadoutSuperMutantGladiatorArmor
   category: Outer
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterJobRequirement
@@ -206,6 +226,8 @@
   id: MisfitsLoadoutSuperMutantRangerArmor
   category: Outer
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterJobRequirement
@@ -219,6 +241,8 @@
   id: MisfitsLoadoutSuperMutantCustomizedCombatArmor
   category: Outer
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterJobRequirement
@@ -232,6 +256,8 @@
   id: MisfitsLoadoutSuperMutantCustomDuster
   category: Outer
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterJobRequirement
@@ -245,6 +271,8 @@
   id: MisfitsLoadoutSuperMutantRangerGasmaskAlt
   category: Outer
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterJobRequirement
@@ -258,6 +286,8 @@
   id: MisfitsLoadoutSuperMutantRangerHatAlt
   category: Head
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterJobRequirement
@@ -271,6 +301,8 @@
   id: MisfitsLoadoutSuperMutantTrooperArmor
   category: Outer
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterJobRequirement
@@ -284,6 +316,8 @@
   id: MisfitsLoadoutSuperMutantOutfitC
   category: Outer
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterJobRequirement
@@ -304,6 +338,8 @@
   id: MisfitsLoadoutSuperMutantGladiatorBoots
   category: Shoes
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterJobRequirement
@@ -324,6 +360,8 @@
   id: MisfitsLoadoutSuperMutantGladiatorHelmet
   category: Head
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterJobRequirement
@@ -344,6 +382,8 @@
   id: MisfitsLoadoutSuperMutantNeckGuard
   category: Accessories
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterJobRequirement
@@ -364,6 +404,8 @@
   id: MisfitsLoadoutSuperMutantNeckTrinket
   category: Accessories
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterJobRequirement
@@ -384,6 +426,8 @@
   id: MisfitsLoadoutSuperMutantNeckCapeTribal
   category: Accessories
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterJobRequirement
@@ -404,6 +448,8 @@
   id: MisfitsLoadoutSuperMutantScavengedGloves
   category: Hands
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterJobRequirement
@@ -424,6 +470,8 @@
   id: MisfitsLoadoutSuperMutantBlackGloves
   category: Hands
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterJobRequirement
@@ -444,6 +492,8 @@
   id: MisfitsLoadoutSuperMutantScavengedArmor
   category: Outer
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterJobRequirement
@@ -464,6 +514,8 @@
   id: MisfitsLoadoutSuperMutantScavengedHelmet
   category: Head
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterJobRequirement
@@ -484,6 +536,8 @@
   id: MisfitsLoadoutSuperMutantScavengedBoots
   category: Shoes
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterJobRequirement

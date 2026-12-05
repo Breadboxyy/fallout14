@@ -2,7 +2,15 @@
   id: ClothingMaskBat
   category: Mask
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human masks so hide them
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutMask
     - !type:CharacterJobRequirement # Forge-Change
@@ -18,7 +26,15 @@
   id: ClothingMaskBear
   category: Mask
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human masks so hide them
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutMask
     - !type:CharacterJobRequirement # Forge-Change
@@ -34,7 +50,15 @@
   id: ClothingMaskFox
   category: Mask
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human masks so hide them
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutMask
     - !type:CharacterJobRequirement # Forge-Change
@@ -50,7 +74,15 @@
   id: ClothingMaskBee
   category: Mask
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human masks so hide them
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutMask
     - !type:CharacterJobRequirement # Forge-Change
@@ -66,7 +98,15 @@
   id: ClothingMaskJackal
   category: Mask
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human masks so hide them
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutMask
     - !type:CharacterJobRequirement # Forge-Change
@@ -82,7 +122,15 @@
   id: ClothingMaskRat
   category: Mask
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human masks so hide them
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutMask
     - !type:CharacterJobRequirement # Forge-Change
@@ -98,7 +146,15 @@
   id: ClothingMaskRaven
   category: Mask
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human masks so hide them
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutMask
     - !type:CharacterJobRequirement # Forge-Change
@@ -117,6 +173,12 @@
   customColorTint: true
   exclusive: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human masks so hide them
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutMask
     - !type:CharacterJobRequirement # Forge-Change
@@ -135,6 +197,12 @@
   customColorTint: true
   exclusive: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human masks so hide them
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutMask
     - !type:CharacterJobRequirement # Forge-Change
@@ -156,6 +224,12 @@
   items:
     - ClothingMaskPlague
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human masks so hide them
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutMask
     - !type:CharacterJobRequirement # Forge-Change
@@ -175,6 +249,12 @@
   items:
     - N14ClothingMaskGasZealotGasMask
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human masks so hide them
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutMask
     - !type:CharacterJobRequirement # Forge-Change

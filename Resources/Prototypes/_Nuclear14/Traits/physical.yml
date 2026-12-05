@@ -41,6 +41,9 @@
       flatDamageIncrease:
         types:
           Blunt: 15 # of course subject to change
+      # #Cythisiax Added - iron fists get a real wide swing that can catch up to 3 people
+      swingAngle: 60
+      maxTargets: 3
 
 - type: trait
   id: N14RadClaws
@@ -228,7 +231,8 @@
         - SuperMutant
   functions:
     - !type:TraitModifyUnarmed
-      attackRateModifier: 0.9
+      # #Cythisiax Fixed - was 0.9 and nobody could feel it, now a bit quicker than a knife
+      attackRateModifier: 0.75
 
 - type: trait
   id: N14Poisoned
@@ -661,3 +665,13 @@
 #        - N14BrotherBeep
 #      languagesUnderstood:
 #        - N14BrotherBeep
+
+# #Cythisiax Added - Fan the Hammer, a pricey trait that lets you fan a revolver for a short burst of fast sloppy shots
+- type: trait
+  id: N14FanTheHammer
+  category: Physical
+  points: -4
+  functions:
+    - !type:TraitAddComponent
+      components:
+        - type: FanTheHammer

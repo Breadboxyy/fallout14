@@ -2,6 +2,8 @@
   id: N14ClothingBackpackSatchelTrekker
   category: Satchel
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   customName: false
   customDescription: false
@@ -25,6 +27,8 @@
   id: N14ClothingBackpackSatchelExplorer
   category: Satchel
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   customName: false
   customDescription: false
@@ -48,6 +52,8 @@
   id: N14ClothingBackpackSatchelTribal
   category: Satchel
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   customName: false
   customDescription: false
@@ -71,6 +77,8 @@
   id: N14ClothingBackpackSatchelMilitary
   category: Satchel
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   customName: false
   customDescription: false
@@ -95,6 +103,8 @@
   id: MisfitsClothingBackpackSatchelOld
   category: Satchel
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   customName: false
   customDescription: false
@@ -118,6 +128,8 @@
   id: MisfitsClothingBackpackSatchelMarching
   category: Satchel
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   customName: false
   customDescription: false

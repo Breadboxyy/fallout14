@@ -2,6 +2,8 @@
   id: MisfitsLoadoutHeadKhanHelmet
   category: Head
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterDepartmentRequirement
@@ -14,6 +16,8 @@
   id: MisfitsLoadoutHeadKhanFurHelmet
   category: Head
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterDepartmentRequirement
@@ -27,6 +31,8 @@
   id: MisfitsLoadoutHeadKhanFullHelmet
   category: Head
   cost: 2 #following the N14ClothingHeadHatCombatHelmet loadout points
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterDepartmentRequirement
@@ -41,6 +47,8 @@
   id: MisfitsLoadoutOuterKhansJacket
   category: Outer
   cost: 2
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterItemGroupRequirement
@@ -55,6 +63,8 @@
   id: MisfitsLoadoutOuterKhansVest
   category: Outer
   cost: 2
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterItemGroupRequirement
@@ -70,6 +80,8 @@
   id: MisfitsLoadoutOuterKhansBattlecoatBlack
   category: Outer
   cost: 6
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterItemGroupRequirement
@@ -86,6 +98,8 @@
   id: MisfitsLoadoutUniformKhansUniform
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterItemGroupRequirement
@@ -100,6 +114,8 @@
   id: MisfitsLoadoutUniformKhansUniformShorts
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterItemGroupRequirement
@@ -115,6 +131,8 @@
   id: MisfitsLoadoutShoesPeltBoots
   category: Shoes
   cost: 2
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterItemGroupRequirement

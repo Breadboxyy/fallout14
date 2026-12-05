@@ -3,6 +3,8 @@
   id: N14LoadoutUniformJumpsuitVault14
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - N14ClothingUniformJumpsuitVault14
@@ -33,10 +35,18 @@
   id: N14LoadoutUniformJumpsuitAsylumDress
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - N14ClothingUniformJumpskirtAsylumDress
   requirements:
+   # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+   - !type:CharacterSpeciesRequirement
+     inverted: true
+     species:
+     - SuperMutant
+     - Nightkin
    - !type:CharacterItemGroupRequirement
       group: N14LoadoutUniform
    - !type:CharacterJobRequirement # Forge-Change
@@ -50,6 +60,8 @@
   id: N14LoadoutUniformJumpsuitDetectiveAlt
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - N14ClothingUniformJumpsuitDetectiveAlt
@@ -65,6 +77,8 @@
   id: N14LoadoutUniformJumpsuitBartenderAlt
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - N14ClothingUniformJumpsuitBartenderAlt
@@ -80,6 +94,8 @@
   id: N14LoadoutUniformJumpsuitRags
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - N14ClothingUniformJumpsuitRags
@@ -95,6 +111,8 @@
   id: N14LoadoutUniformJumpsuitSettlerRags
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - N14ClothingUniformJumpsuitSettlerRags
@@ -110,6 +128,8 @@
   id: N14LoadoutUniformJumpsuitCheckered
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - N14ClothingUniformJumpsuitCheckered
@@ -125,6 +145,8 @@
   id: N14LoadoutUniformJumpsuitWastelandDoc
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - N14ClothingUniformJumpsuitWastelandDoc
@@ -140,6 +162,8 @@
   id: N14LoadoutUniformJumpsuitMerc
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - N14ClothingUniformJumpsuitMerc
@@ -155,6 +179,8 @@
   id: N14LoadoutUniformJumpsuitMerchant
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - N14ClothingUniformJumpsuitMerchant
@@ -171,6 +197,8 @@
   id: N14LoadoutUniformJumpsuitTrader
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - N14ClothingUniformJumpsuitTrader
@@ -187,6 +215,8 @@
   id: N14LoadoutUniformJumpsuitCaravan
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - N14ClothingUniformJumpsuitCaravan
@@ -203,6 +233,8 @@
   id: N14LoadoutUniformJumpsuitMechanic
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - N14ClothingUniformJumpsuitMechanic
@@ -218,6 +250,8 @@
   id: N14LoadoutUniformJumpsuitPreWarRelaxed
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - N14ClothingUniformJumpsuitPreWarRelaxed
@@ -233,6 +267,8 @@
   id: N14LoadoutUniformJumpsuitPreWarCasual
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - N14ClothingUniformJumpsuitPreWarCasual
@@ -248,6 +284,8 @@
   id: N14LoadoutUniformJumpsuitManagerSuit
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - N14ClothingUniformJumpsuitManagerSuit
@@ -263,6 +301,8 @@
   id: N14LoadoutUniformJumpsuitPreWarManager
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - N14ClothingUniformJumpsuitPreWarManager
@@ -278,6 +318,8 @@
   id: N14LoadoutUniformJumpsuitBlueSuit
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - N14ClothingUniformJumpsuitBlueSuit
@@ -293,6 +335,8 @@
   id: N14LoadoutUniformJumpsuitPreWarLumberjack
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - N14ClothingUniformJumpsuitPreWarLumberjack
@@ -308,6 +352,8 @@
   id: N14LoadoutUniformJumpsuitCombat
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - N14ClothingUniformJumpsuitCombat
@@ -323,6 +369,8 @@
   id: N14LoadoutUniformJumpsuitBrahminFarmer
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - N14ClothingUniformJumpsuitBrahminFarmer
@@ -338,6 +386,8 @@
   id: N14LoadoutUniformJumpsuitFollowers
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - N14ClothingUniformJumpsuitFollowers
@@ -354,6 +404,8 @@
   id: N14LoadoutUniformJumpsuitCowboyBrown
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - N14ClothingUniformJumpsuitCowboyBrown
@@ -369,6 +421,8 @@
   id: N14LoadoutUniformJumpsuitCowboyGrey
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - N14ClothingUniformJumpsuitCowboyGrey
@@ -385,10 +439,18 @@
   id: N14LoadoutUniformJumpsuitTribal
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - N14ClothingUniformJumpsuitTribal
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutUniform
     - !type:CharacterDepartmentRequirement
@@ -400,10 +462,18 @@
   id: N14LoadoutUniformJumpsuitWarriorTribal
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - N14ClothingUniformJumpsuitWarriorTribal
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutUniform
     - !type:CharacterDepartmentRequirement
@@ -415,10 +485,18 @@
   id: N14ClothingUniformJumpsuittribalpantsm
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - N14ClothingUniformJumpsuittribalpantsm
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutUniform
     - !type:CharacterDepartmentRequirement
@@ -430,10 +508,18 @@
   id: N14ClothingUniformJumpsuittribalpantsf
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - N14ClothingUniformJumpsuittribalpantsf
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutUniform
     - !type:CharacterDepartmentRequirement
@@ -445,10 +531,18 @@
   id: N14ClothingUniformJumpsuittribalpantsnecklace
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - N14ClothingUniformJumpsuittribalpantsnecklace
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutUniform
     - !type:CharacterDepartmentRequirement
@@ -460,10 +554,18 @@
   id: N14ClothingUniformJumpsuitdrylanderTribal
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - N14ClothingUniformJumpsuitdrylanderTribal
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutUniform
     - !type:CharacterDepartmentRequirement
@@ -476,6 +578,8 @@
   id: N14LoadoutUniformJumpskirtFalloutBlack
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - N14ClothingUniformJumpskirtFalloutBlack
@@ -491,6 +595,8 @@
   id: N14LoadoutUniformJumpskirtFalloutBlue
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - N14ClothingUniformJumpskirtFalloutBlue
@@ -506,6 +612,8 @@
   id: N14LoadoutUniformJumpskirtDressBlack
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - N14ClothingUniformJumpskirtDressBlack
@@ -521,6 +629,8 @@
   id: N14LoadoutUniformJumpskirtDressBlue
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - N14ClothingUniformJumpskirtDressBlue
@@ -536,6 +646,8 @@
   id: N14LoadoutUniformJumpskirtSundress
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - N14ClothingUniformJumpskirtSundress
@@ -551,6 +663,8 @@
   id: N14LoadoutUniformJumpskirtWastelandDoc
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - N14ClothingUniformJumpskirtWastelandDoc
@@ -566,6 +680,8 @@
   id: N14LoadoutUniformJumpskirtMerc
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - N14ClothingUniformJumpskirtMerc
@@ -581,10 +697,18 @@
   id: N14LoadoutUniformJumpskirtTribal
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - N14ClothingUniformJumpskirtTribal
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutUniform
     - !type:CharacterDepartmentRequirement
@@ -596,6 +720,8 @@
   id: N14LoadoutUniformDressAsymmetric
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterItemGroupRequirement
@@ -611,6 +737,8 @@
   id: N14LoadoutUniformJumpsuitChinese
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - N14ClothingUniformJumpsuitChinese
@@ -643,6 +771,8 @@
   id: N14LoadoutUniformJumpskirtDressVictorianRed
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterItemGroupRequirement
@@ -658,6 +788,8 @@
   id: N14LoadoutUniformJumpskirtDressBlackTango
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterItemGroupRequirement
@@ -673,6 +805,8 @@
   id: N14LoadoutUniformJumpskirtDressBlackTangoAlt
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterItemGroupRequirement
@@ -688,6 +822,8 @@
   id: N14LoadoutUniformJumpskirtDressFormalRed
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterItemGroupRequirement

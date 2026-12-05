@@ -1,7 +1,9 @@
 using Content.Server.DeviceLinking.Components;
 using Content.Server.DeviceNetwork;
 using Content.Server.Explosion.EntitySystems;
+using Content.Shared.Access.Systems; // #Cythisiax Added - ID check for buttons that need one
 using Content.Shared.Interaction;
+using Content.Shared.Popups; // #Cythisiax Added - access denied message
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
 
@@ -12,6 +14,8 @@ public sealed class SignalSwitchSystem : EntitySystem
     [Dependency] private readonly DeviceLinkSystem _deviceLink = default!;
     [Dependency] private readonly SharedAudioSystem _audio = default!;
     [Dependency] private readonly TriggerSystem _trigger = default!;
+    [Dependency] private readonly AccessReaderSystem _access = default!; // #Cythisiax Added
+    [Dependency] private readonly SharedPopupSystem _popup = default!; // #Cythisiax Added
 
     public override void Initialize()
     {
@@ -30,6 +34,14 @@ public sealed class SignalSwitchSystem : EntitySystem
     {
         if (args.Handled || !args.Complex)
             return;
+
+        // #Cythisiax Added - no right ID, no press
+        if (comp.RequireAccess && !_access.IsAllowed(args.User, uid))
+        {
+            _popup.PopupEntity(Loc.GetString("lock-comp-has-user-access-fail"), uid, args.User);
+            args.Handled = true;
+            return;
+        }
 
         var nextState = !comp.State;
         var nextPort = nextState ? comp.OnPort : comp.OffPort;

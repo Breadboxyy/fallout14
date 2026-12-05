@@ -2,6 +2,8 @@
   id: N14ClothingBackpackTrekker
   category: Backpacks
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   customName: false
   customDescription: false
@@ -25,6 +27,8 @@
   id: N14ClothingBackpackHiking
   category: Backpacks
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   customName: false
   customDescription: false
@@ -48,6 +52,8 @@
   id: N14ClothingBackpackExplorer
   category: Backpacks
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   customName: false
   customDescription: false
@@ -71,6 +77,8 @@
   id: N14ClothingBackpackMilitary
   category: Backpacks
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   customName: false
   customDescription: false
@@ -94,6 +102,8 @@
   id: N14ClothingBackpackTribal
   category: Backpacks
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   customName: false
   customDescription: false
@@ -117,6 +127,8 @@
   id: N14ClothingBackpackVaultBlueDark
   category: Backpacks
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   customName: false
   customDescription: false
@@ -135,6 +147,8 @@
   id: N14ClothingBackpackVaultOrange
   category: Backpacks
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   customName: false
   customDescription: false
@@ -153,6 +167,8 @@
   id: N14ClothingBackpackVaultGreen
   category: Backpacks
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   customName: false
   customDescription: false
@@ -171,6 +187,8 @@
   id: N14ClothingBackpackVaultGreenDark
   category: Backpacks
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   customName: false
   customDescription: false
@@ -189,6 +207,8 @@
   id: N14ClothingBackpackVaultPurple
   category: Backpacks
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   customName: false
   customDescription: false
@@ -207,6 +227,8 @@
   id: N14ClothingBackpackVaultRed
   category: Backpacks
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   customName: false
   customDescription: false
@@ -225,6 +247,8 @@
   id: N14ClothingBackpackRadioNCR
   category: Backpacks
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   customName: false
   customDescription: false
@@ -247,6 +271,8 @@
   id: MisfitsLoadoutLegionBackpackCapeRed
   category: Backpacks
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   customName: false
   customDescription: false
@@ -274,6 +300,8 @@
   id: MisfitsLoadoutLegionBackpackCapeBlack
   category: Backpacks
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   customName: false
   customDescription: false
