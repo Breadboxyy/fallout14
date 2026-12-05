@@ -351,7 +351,7 @@ public sealed class LoadoutKitSystem : EntitySystem
                 // #Cythisiax Fixed - an item's hidden chemical solutions and action buttons stay with the old piece and
                 // get deleted with it. Pulling them out left them pointing at a deleted item, which spammed the server
                 // log with errors every tick it sent them to a player.
-                if (container.ID == ActionContainerComponent.ContainerId || HasComp<ContainedSolutionComponent>(inside)
+                if (container.ID == ActionsContainerComponent.ContainerId || HasComp<ContainedSolutionComponent>(inside)
                     || _actions.TryGetActionData(inside, out _, logError: false))
                     continue;
 
