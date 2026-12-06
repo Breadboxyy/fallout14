@@ -74,7 +74,7 @@ public sealed class FactionWarSystem : EntitySystem
     private static readonly TimeSpan WarCooldownAfterRoundStart = TimeSpan.FromMinutes(60);
 
     /// <summary>How long a war stays in Pending while players choose to enlist.</summary>
-    private static readonly TimeSpan WarPrepDuration = TimeSpan.FromMinutes(5);
+    private static readonly TimeSpan WarPrepDuration = TimeSpan.FromMinutes(1); // #Cythisiax Changed - was 5 minutes, felt way too long
 
     /// <summary>How long a targeted invite to join a pending war remains valid.</summary>
     private static readonly TimeSpan WarInviteDuration = TimeSpan.FromSeconds(30);
@@ -134,8 +134,8 @@ public sealed class FactionWarSystem : EntitySystem
     /// <summary>Activation times for pending wars. Key = WarKey (canonical player pair).</summary>
     private readonly Dictionary<string, TimeSpan> _warActivationTimes = new();
 
-    // #Cythisiax Added - when one of the two people who started a war went missing (logged off, died,
-    // ghosted or left their body). Wars used to only end by ceasefire, so a missing starter meant the
+    // #Cythisiax Added - when one of the two people who started a war logged off. Wars used to only
+    // end by ceasefire, so a missing starter meant the
     // war ran all round long. Now it ends by itself once they've been gone long enough
     private readonly Dictionary<string, TimeSpan> _starterGoneSince = new();
 
@@ -2006,18 +2006,12 @@ public sealed class FactionWarSystem : EntitySystem
         }
     }
 
-    // #Cythisiax Added - gone means their character is deleted or dead, or the player isn't in it anymore
+    // #Cythisiax Added - gone means the player has logged off the server
     private bool IsStarterGone(NetEntity netEntity, NetUserId userId)
     {
-        if (!TryGetEntity(netEntity, out var entity) || TerminatingOrDeleted(entity.Value))
-            return true;
-
-        if (TryComp<MobStateComponent>(entity, out var mobState) && mobState.CurrentState == MobState.Dead)
-            return true;
-
-        return !TryComp<ActorComponent>(entity, out var actor)
-            || actor.PlayerSession.UserId != userId
-            || actor.PlayerSession.Status != SessionStatus.InGame;
+        // #Cythisiax Changed - only logging off counts now. Dying, ghosting or switching bodies doesn't end the war
+        return !_playerManager.TryGetSessionById(userId, out var session)
+            || session.Status == SessionStatus.Disconnected;
     }
 
     private void RemoveWar(PlayerWarEntry war)

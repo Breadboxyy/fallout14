@@ -108,7 +108,7 @@ public sealed class RaidRequestSystem : EntitySystem
     private static readonly TimeSpan RaidAutoEndDuration = TimeSpan.FromMinutes(15);
 
     /// <summary>5-minute prep period between Approved decision and Active overlay activation.</summary>
-    private static readonly TimeSpan RaidPrepDuration = TimeSpan.FromMinutes(5);
+    private static readonly TimeSpan RaidPrepDuration = TimeSpan.FromMinutes(1); // #Cythisiax Changed - was 5 minutes, felt way too long
 
     // #Misfits Tweak - Safety resync: re-sends participant dict every 30 s to catch mid-round
     // entity spawns. All real state changes call BroadcastParticipants() directly; the old
@@ -645,7 +645,7 @@ public sealed class RaidRequestSystem : EntitySystem
         ApplyDecision(entry, msg.Approve, session.Name, comment);
 
         SendDecisionResult(session, msg.RequestId, true,
-            entry.Status == RaidRequestStatus.Approved ? "Raid approved (5-minute prep)." : "Raid denied.");
+            entry.Status == RaidRequestStatus.Approved ? "Raid approved (1 minute prep)." /* #Cythisiax Changed - prep is 1 minute now */ : "Raid denied.");
     }
 
     /// <summary>
@@ -678,7 +678,7 @@ public sealed class RaidRequestSystem : EntitySystem
             DispatchRaidAnnouncement(entry,
                 $"INCOMING RAID — {RaidRequestConfig.FactionDisplayName(entry.RequesterFaction)} → " +
                 $"{GetTargetDisplayName(entry)}.\n" +
-                $"Raid may begin in 5 minutes. Prepare accordingly.",
+                $"Raid may begin in 1 minute. Prepare accordingly.", // #Cythisiax Changed - prep is 1 minute now
                 Color.OrangeRed);
         }
 
