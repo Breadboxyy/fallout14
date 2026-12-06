@@ -1,0 +1,13 @@
+# #Cythisiax Added - the button the Fan the Hammer trait gives you
+- type: entity
+  id: ActionFanTheHammer
+  name: action-name-fan-the-hammer
+  description: action-desc-fan-the-hammer
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: InstantAction
+    icon:
+      sprite: _Nuclear14/Objects/Weapons/Guns/Revolvers/small_revolver.rsi
+      state: icon
+    useDelay: 30
+    event: !type:FanTheHammerActionEvent

@@ -78,6 +78,33 @@
   - type: Clothing
     sprite: _Misfits/Clothing/Ears/Headsets/vault.rsi
 
+# #Cythisiax Added - vault security headset with their own channel on top of the vault one
+- type: entity
+  parent: N14ClothingHeadsetVaultDweller
+  id: N14ClothingHeadsetVaultDwellerSecurity
+  name: Vault-Tec security headset
+  description: A pre-war over-ear headset manufactured by Vault-Tec, tuned to the vault security frequency as well as the regular vault one.
+  components:
+  - type: ContainerFill
+    containers:
+      key_slots:
+      - EncryptionKeyVault
+      - EncryptionKeyVaultSecurity
+
+# #Cythisiax Added - overseer and management headset with command and security channels on top of the vault one
+- type: entity
+  parent: N14ClothingHeadsetVaultDweller
+  id: N14ClothingHeadsetVaultDwellerCommand
+  name: Vault-Tec command headset
+  description: A pre-war over-ear headset manufactured by Vault-Tec, tuned to the vault command and security frequencies as well as the regular vault one.
+  components:
+  - type: ContainerFill
+    containers:
+      key_slots:
+      - EncryptionKeyVault
+      - EncryptionKeyVaultCommand
+      - EncryptionKeyVaultSecurity
+
 - type: entity
   parent: N14ClothingHeadsetAlt
   id: N14ClothingHeadsetVaultMedical #No longer used, all Vault dwellers got the same headset now

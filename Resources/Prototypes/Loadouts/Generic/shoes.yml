@@ -6,6 +6,12 @@
   exclusive: true
   customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutShoes
   items:
@@ -15,8 +21,16 @@
   id: LoadoutShoesGeta
   category: Shoes
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutShoes
   items:
@@ -26,8 +40,16 @@
   id: LoadoutShoesTourist
   category: Shoes
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutShoes
   items:
@@ -38,8 +60,16 @@
   id: LoadoutShoesBootsWork
   category: Shoes
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutShoes
   items:
@@ -52,6 +82,12 @@
   exclusive: true
   customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutShoes
   items:
@@ -61,8 +97,16 @@
   id: LoadoutShoesBootsJackFake
   category: Shoes
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutShoes
   items:
@@ -75,6 +119,12 @@
   exclusive: true
   customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutShoes
   items:
@@ -84,8 +134,16 @@
   id: LoadoutShoesBootsLaceup
   category: Shoes
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutShoes
   items:
@@ -95,8 +153,16 @@
   id: LoadoutShoesBootsWinter
   category: Shoes
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutShoes
   items:
@@ -110,6 +176,12 @@
   customColorTint: true
   canBeHeirloom: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutShoes
   items:
@@ -123,6 +195,12 @@
   customColorTint: true
   canBeHeirloom: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutShoes
   items:
@@ -132,8 +210,16 @@
   id: LoadoutShoesBootsFishing
   category: Shoes
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutShoes
   items:
@@ -146,6 +232,12 @@
   exclusive: true
   customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutShoes
   items:
@@ -158,6 +250,12 @@
   exclusive: true
   customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutShoes
   items:
@@ -170,6 +268,12 @@
   exclusive: true
   customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutShoes
   items:
@@ -182,6 +286,12 @@
   exclusive: true
   customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutShoes
   items:
@@ -194,6 +304,12 @@
   exclusive: true
   customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutShoes
   items:
@@ -205,6 +321,8 @@
   id: LoadoutShoesSlippersDuck
   category: Shoes
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   canBeHeirloom: true
   items:
@@ -220,8 +338,16 @@
   id: LoadoutShoesLeather
   category: Shoes
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutShoes
   items:
@@ -234,6 +360,12 @@
   exclusive: true
   customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutShoes
   items:
@@ -246,6 +378,12 @@
   exclusive: true
   canBeHeirloom: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutShoes
   items:
@@ -255,8 +393,16 @@
   id: LoadoutShoesUnderSocksCoder
   category: Shoes
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutShoes
   items:
@@ -266,8 +412,16 @@
   id: LoadoutShoesUnderSocksBee
   category: Shoes
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutShoes
   items:
@@ -280,6 +434,12 @@
   exclusive: true
   customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutShoes
   items:
@@ -293,6 +453,12 @@
   customColorTint: true
   canBeHeirloom: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutShoes
   items:
@@ -306,6 +472,12 @@
   customColorTint: true
   canBeHeirloom: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutShoes
   items:
@@ -319,6 +491,12 @@
   customColorTint: true
   canBeHeirloom: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutShoes
   items:
@@ -331,6 +509,12 @@
   exclusive: true
   customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutShoes
   items:
@@ -343,6 +527,12 @@
   exclusive: true
   customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutShoes
   items:
@@ -355,6 +545,12 @@
   exclusive: true
   customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutShoes
   items:
@@ -367,6 +563,12 @@
   exclusive: true
   customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutShoes
   items:

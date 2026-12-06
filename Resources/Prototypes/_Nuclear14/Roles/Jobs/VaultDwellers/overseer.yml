@@ -1,5 +1,7 @@
 - type: job
   id: Overseer
+  # #Cythisiax Added - faction leader, needs a linked Discord
+  requiresDiscordLink: true
   name: job-name-overseer
   description: job-description-overseer
   hideWithoutJobWhitelist: false # #Misfits Tweak - no whitelist gate
@@ -43,7 +45,7 @@
     shoes: N14ClothingBootsBlack
     eyes: ClothingEyesGlassesSunglasses
     id: N14VaultOverseerPDA
-    ears: N14ClothingHeadsetVaultDweller
+    ears: N14ClothingHeadsetVaultDwellerCommand # #Cythisiax Fixed - leadership gets command and security radio now
     pocket1: N14WeaponPistol10mm
   innerClothingSkirt: N14ClothingUniformJumpsuitVault14
   storage: # Forge-Change

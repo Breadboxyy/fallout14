@@ -727,7 +727,13 @@
     price: 400
   - proto: N14WeaponSMG10mmPipe
     price: 85
+  # #Cythisiax Fixed - empty mapped copy sells the same as the normal one
+  - proto: N14WeaponSMG10mmPipeEmpty
+    price: 85
   - proto: N14WeaponSMG12mmPipe
+    price: 63
+  # #Cythisiax Fixed - empty mapped copy sells the same as the normal one
+  - proto: N14WeaponSMG12mmPipeEmpty
     price: 63
   - proto: N14WeaponLMGchinese
     price: 1800
@@ -843,6 +849,9 @@
     price: 15
   - proto: N14WeaponShotgunSawedOff
     price: 70
+  # #Cythisiax Fixed - empty mapped copy sells the same as the normal one
+  - proto: N14WeaponShotgunSawedOffEmpty
+    price: 70
   - proto: N14WeaponShotgunTrench
     price: 40
   - proto: N14WeaponShotgunShort
@@ -910,6 +919,9 @@
     price: 14
   - proto: N14WeaponRevolver10mm
     price: 17
+  # #Cythisiax Fixed - empty mapped copy sells the same as the normal one
+  - proto: N14WeaponRevolver10mmEmpty
+    price: 17
   - proto: N14WeaponRevolver44Tribal
     price: 28
   - proto: N14WeaponRevolver45-70Handcannon
@@ -927,6 +939,9 @@
   - proto: N14WeaponPistol9mm
     price: 10
   - proto: N14WeaponPistol10mmPipe
+    price: 8
+  # #Cythisiax Fixed - empty mapped copy sells the same as the normal one
+  - proto: N14WeaponPistol10mmPipeEmpty
     price: 8
   - proto: N14WeaponPistol10mm
     price: 11

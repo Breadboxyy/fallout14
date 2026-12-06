@@ -3,6 +3,7 @@ using System.Linq;
 using System.Reflection;
 using System.Threading.Tasks;
 using Content.Server.Chat.Managers;
+using Content.Server._ft14.DiscordLink; // #Cythisiax Added - host check and HOST guard
 using Content.Server.Database;
 using Content.Server.Players;
 using Content.Shared.Administration;
@@ -440,6 +441,17 @@ namespace Content.Server.Administration.Managers
                     return null;
                 }
 
+                // #Cythisiax Added - admin powers stay off until the admin links their Discord, linking turns them on right away.
+                // #Cythisiax Changed - except the host, so the host can always get in and fix things
+                var roleSync = IoCManager.Resolve<DiscordRoleSyncManager>();
+                if (_cfg.GetCVar(CCVars.MisfitsDiscordLinkRequiredForAdmins)
+                    && !roleSync.IsHost(session.UserId)
+                    && string.IsNullOrWhiteSpace(await _dbManager.GetPlayerDiscordIdAsync(session.UserId)))
+                {
+                    _chat.DispatchServerMessage(session, Loc.GetString("discord-link-admin-needs-link"));
+                    return null;
+                }
+
                 var flags = AdminFlags.None;
 
                 if (dbData.AdminRank != null)
@@ -459,6 +471,17 @@ namespace Content.Server.Administration.Managers
                         flags |= flag;
                     }
                 }
+
+                // #Cythisiax Added - only the host account ever gets HOST. Even if someone adds it to their rank in the
+                // panel, it gets dropped here every time their powers load
+                if (roleSync.Enabled && !roleSync.IsHost(session.UserId))
+                    flags &= ~AdminFlags.Host;
+
+                // #Cythisiax Added - a rank with no powers at all (like Faction Representative) isn't admin in game.
+                // Lots of things only ask "are they admin" without checking a power, so a zero power admin
+                // would still get drag teleport, Lore Master tools and the like. They stay listed in the permissions panel
+                if (flags == AdminFlags.None)
+                    return null;
 
                 var data = new AdminData
                 {

@@ -36,4 +36,8 @@ public sealed partial class SignalSwitchComponent : Component
 
     [DataField("clickSound")]
     public SoundSpecifier ClickSound = new SoundPathSpecifier("/Audio/Machines/lightswitch.ogg");
+
+    // #Cythisiax Added - when true the button checks your ID every single press, so it can't be left unlocked for anyone
+    [DataField]
+    public bool RequireAccess;
 }

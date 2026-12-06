@@ -1,5 +1,6 @@
 using Content.Server._NC.Discord;
 using Content.Server._Misfits.DiscordLink; // #Misfits Add - player Discord account linking
+using Content.Server._ft14.DiscordLink; // #Cythisiax Added - Discord roles to admin ranks and rep whitelists
 using Content.Server._Misfits.Administration; // #Misfits Add - watchdog deploy bridge
 using Content.Server._Misfits.Holotape; // #Misfits Add - Terminal notes data store IoC registration
 using Content.Server._Misfits.Supporter; // #Misfits Add - Supporter manager
@@ -80,6 +81,7 @@ namespace Content.Server.IoC
             IoCManager.Register<JoinQueueManager>();
             IoCManager.Register<DiscordAuthManager>();
             IoCManager.Register<MisfitsDiscordLinkManager>(); // #Misfits Add
+            IoCManager.Register<DiscordRoleSyncManager>(); // #Cythisiax Added - Discord roles to admin ranks and rep whitelists
             IoCManager.Register<TTSManager>(); // Corvax-TTS
             IoCManager.Register<SponsorManager>(); // Forge-Change
             IoCManager.Register<ISharedSponsorManager, SponsorManager>(); // Forge-Change

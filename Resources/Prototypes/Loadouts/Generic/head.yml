@@ -3,10 +3,18 @@
   id: LoadoutHeadBeaverHat
   category: Head
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingHeadHatBeaverHat
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterDepartmentRequirement
        inverted: true
        departments:
@@ -18,10 +26,18 @@
   id: LoadoutHeadTophat
   category: Head
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingHeadHatTophat
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutHead
 
@@ -34,6 +50,12 @@
   items:
     - ClothingHeadHatFedoraWhite
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutHead
 
@@ -41,10 +63,18 @@
   id: LoadoutHeadFlatBlack
   category: Head
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingHeadHatFlatBlack
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutHead
 
@@ -52,10 +82,18 @@
   id: LoadoutHeadFlatBrown
   category: Head
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingHeadHatFlatBrown
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterDepartmentRequirement
        inverted: true
        departments:
@@ -72,6 +110,12 @@
   items:
     - ClothingHeadHatCowboyWhite
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutHead
 
@@ -79,11 +123,19 @@
   id: LoadoutHeadHatCowboyBountyHunter
   category: Head
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   canBeHeirloom: true
   items:
     - ClothingHeadHatCowboyBountyHunter
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutHead
 
@@ -98,6 +150,12 @@
   items:
     - ClothingHeadTinfoil
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutHead
 
@@ -105,10 +163,18 @@
   id: LoadoutHeadBellhop
   category: Head
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingHeadHatBellhop
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutHead
 
@@ -120,6 +186,12 @@
   items:
     - FoodPoppy
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutHead
 
@@ -132,6 +204,12 @@
   items:
     - FoodPoppyWhite
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutHead
 
@@ -140,10 +218,18 @@
   id: LoadoutHeadHatCorpsoft
   category: Head
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingHeadHatCorpsoft
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutHead
 
@@ -151,10 +237,18 @@
   id: LoadoutHeadHatCorpsoftFlipped
   category: Head
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingHeadHatCorpsoftFlipped
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutHead
 
@@ -167,6 +261,12 @@
   items:
     - ClothingHeadHatMimesoft
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutHead
 
@@ -179,6 +279,12 @@
   items:
     - ClothingHeadHatMimesoftFlipped
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutHead
 
@@ -192,6 +298,12 @@
   items:
     - ClothingHeadBandWhite
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutHead
 
@@ -199,11 +311,19 @@
   id: LoadoutHeadBandSkull
   category: Head
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   canBeHeirloom: true
   items:
     - ClothingHeadBandSkull
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutHead
 
@@ -211,10 +331,18 @@
   id: LoadoutHeadFishCap
   category: Head
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingHeadFishCap
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterDepartmentRequirement
        inverted: true
        departments:
@@ -226,10 +354,18 @@
   id: LoadoutHeadRastaHat
   category: Head
   cost: 2
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingHeadRastaHat
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterDepartmentRequirement
        inverted: true
        departments:
@@ -241,10 +377,18 @@
   id: LoadoutHeadFez
   category: Head
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingHeadHatFez
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutHead
 
@@ -252,10 +396,18 @@
   id: LoadoutHeadBowlerHat
   category: Head
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingHeadHatBowlerHat
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutHead
 
@@ -264,10 +416,18 @@
   id: LoadoutHeadGreyFlatcap
   category: Head
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingHeadHatGreyFlatcap
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutHead
 
@@ -275,10 +435,18 @@
   id: LoadoutHeadBrownFlatcap
   category: Head
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingHeadHatBrownFlatcap
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterDepartmentRequirement
        inverted: true
        departments:
@@ -296,6 +464,12 @@
   items:
     - ClothingHeadHatBeretWhite
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutHead
 
@@ -308,6 +482,12 @@
   items:
     - ClothingHeadHatBeretArtist
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutHead
 
@@ -320,6 +500,12 @@
   items:
     - ClothingHeadHatBeretPeaked
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutHead
 
@@ -333,6 +519,12 @@
   items:
     - ClothingHeadHatBeanie
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutHead
 
@@ -345,6 +537,12 @@
   items:
     - ClothingHeadHatBeanieWinter
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutHead
 
@@ -357,6 +555,12 @@
   items:
     - ClothingHeadHatBeanieSubmariner
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutHead
 
@@ -369,6 +573,12 @@
   items:
     - ClothingHeadHatBeanieTight
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutHead
 
@@ -381,6 +591,12 @@
   items:
     - ClothingHeadHatSlouch
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutHead
 
@@ -393,6 +609,12 @@
   items:
     - ClothingHeadHatSunVisor
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutHead
 
@@ -405,6 +627,12 @@
   items:
     - ClothingHeadHatHijabColorable
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutHead
 
@@ -417,6 +645,12 @@
   items:
     - ClothingHeadHatTurbanColorable
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutHead
 
@@ -429,6 +663,12 @@
   items:
     - ClothingHeadHatKippahColorable
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutHead
 
@@ -441,6 +681,12 @@
   items:
     - ClothingHeadHatHeadBandBasic
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutHead
 
@@ -454,6 +700,12 @@
   items:
     - ClothingHeadHatPin
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutHead
 
@@ -466,6 +718,12 @@
   items:
     - ClothingHeadHatPinClover
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutHead
 
@@ -478,6 +736,12 @@
   items:
     - ClothingHeadHatPinButterfly
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutHead
 
@@ -490,6 +754,12 @@
   items:
     - ClothingHeadHatPinMagnetic
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutHead
 
@@ -502,6 +772,12 @@
   items:
     - ClothingHeadHatRibbon
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutHead
 
@@ -514,6 +790,12 @@
   items:
     - ClothingHeadHatBow
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutHead
 
@@ -526,6 +808,12 @@
   items:
     - ClothingHeadHatBowSmall
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutHead
 
@@ -533,10 +821,18 @@
   id: LoadoutHeadHatBeanieGreen
   category: Head
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingHeadHatBeanieGreen
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutHead
 
@@ -544,9 +840,17 @@
   id: LoadoutHeadHatMountie
   category: Head
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingHeadHatMountie
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutHead

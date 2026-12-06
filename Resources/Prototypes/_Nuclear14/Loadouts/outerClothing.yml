@@ -2,7 +2,15 @@
   id: N14LoadoutOuterGhostSheet
   category: Outer
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutOuter
     - !type:CharacterJobRequirement # Forge-Change
@@ -18,7 +26,15 @@
   id: N14LoadoutOuterJacketLettermanRed
   category: Outer
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutOuter
     - !type:CharacterJobRequirement # Forge-Change
@@ -34,7 +50,15 @@
   id: N14LoadoutOuterJacketLettermanBrown
   category: Outer
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutOuter
     - !type:CharacterJobRequirement # Forge-Change
@@ -67,7 +91,15 @@
   id: N14ClothingOuterFlannelRed
   category: Outer
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutOuter
     - !type:CharacterJobRequirement # Forge-Change
@@ -83,7 +115,15 @@
   id: N14ClothingOuterFlannelAqua
   category: Outer
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutOuter
     - !type:CharacterJobRequirement # Forge-Change
@@ -99,7 +139,15 @@
   id: N14ClothingOuterFlannelBrown
   category: Outer
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutOuter
     - !type:CharacterJobRequirement # Forge-Change
@@ -115,7 +163,15 @@
   id: N14ClothingOuterCoatFollowerLab
   category: Outer
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutOuter
     - !type:CharacterJobRequirement # Forge-Change
@@ -131,7 +187,15 @@
   id: N14LoadoutOuterCoatWinterArmored
   category: Outer
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutOuter
     - !type:CharacterDepartmentRequirement # Forge-Change
@@ -159,7 +223,15 @@
   id: N14LoadoutOuterCoatBattlecoat
   category: Outer
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutOuter
     - !type:CharacterDepartmentRequirement # Forge-Change
@@ -180,7 +252,15 @@
   id: N14LoadoutOuterCoatBattlecoatTan
   category: Outer
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutOuter
     - !type:CharacterDepartmentRequirement # Forge-Change
@@ -202,6 +282,12 @@
   cost: 1
   customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutOuter
     - !type:CharacterJobRequirement # Forge-Change
@@ -221,7 +307,15 @@
   id: N14LoadoutOuterCoatLeatherDuster
   category: Outer
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutOuter
     - !type:CharacterDepartmentRequirement # Forge-Change
@@ -241,7 +335,15 @@
   id: N14LoadoutOuterCoatLeatherJacket
   category: Outer
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutOuter
     - !type:CharacterJobRequirement # Forge-Change
@@ -261,7 +363,15 @@
   id: N14LoadoutOuterCoatLeatherCoat
   category: Outer
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutOuter
     - !type:CharacterJobRequirement # Forge-Change
@@ -278,7 +388,15 @@
   id: N14ClothingOuterTownCoat
   category: Outer
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutOuter
     - !type:CharacterJobRequirement # Forge-Change
@@ -295,7 +413,15 @@
   id: N14ClothingOuterTownMediumCoat
   category: Outer
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutOuter
     - !type:CharacterDepartmentRequirement # Forge-Change
@@ -324,7 +450,15 @@
   id: N14LoadoutOuterLeatherArmor
   category: Outer
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutOuter
     - !type:CharacterDepartmentRequirement # Forge-Change
@@ -352,6 +486,8 @@
   id: N14LoadoutOuterTownNewCanaanLeatherVest
   category: Outer
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
   - !type:CharacterItemGroupRequirement
     group: N14LoadoutOuter
@@ -366,6 +502,8 @@
   id: N14LoadoutOuterTownNewCanaanPoliceVest
   category: Outer
   cost: 3
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
   - !type:CharacterItemGroupRequirement
     group: N14LoadoutOuter
@@ -381,7 +519,15 @@
   id: N14LoadoutOuterMetalArmor
   category: Outer
   cost: 5
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutOuter
     - !type:CharacterDepartmentRequirement # Forge-Change
@@ -409,6 +555,8 @@
   id: N14LoadoutOuterTribalArmor
   category: Outer
   cost: 2
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutOuter
@@ -438,7 +586,15 @@
   id: N14LoadoutOuterRaiderBadlands
   category: Outer
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutOuter
     - !type:CharacterDepartmentRequirement # Forge-Change
@@ -466,7 +622,15 @@
   id: N14LoadoutOuterRaiderBlastmaster
   category: Outer
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutOuter
     - !type:CharacterDepartmentRequirement # Forge-Change
@@ -494,7 +658,15 @@
   id: N14LoadoutOuterHarperCoat
   category: Outer
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutOuter
     - !type:CharacterDepartmentRequirement # Forge-Change
@@ -523,7 +695,15 @@
   id: N14LoadoutOuterScavengerHeavyArmor
   category: Outer
   cost: 3
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterPlaytimeRequirement
       tracker: Wastelander
       min: 24000
@@ -561,7 +741,15 @@
   id: N14LoadoutOuterZealotDuster
   category: Outer
   cost: 3
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutOuter
     - !type:CharacterDepartmentRequirement
@@ -589,7 +777,15 @@
   id: N14LoadoutOuterCoatCombatDuster
   category: Outer
   cost: 3
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutOuter
     - !type:CharacterDepartmentRequirement
@@ -618,6 +814,8 @@
   id: N14LoadoutOuterCoatFollowersArmoredCheap
   category: Outer
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutOuter
@@ -639,7 +837,15 @@
   id: N14LoadoutOuterCoatFollowersArmored
   category: Outer
   cost: 4
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutOuter
     - !type:CharacterDepartmentRequirement
@@ -667,7 +873,15 @@
   id: N14LoadoutOuterCombatArmorRaider
   category: Outer
   cost: 3 # Why cheap, it sucks its a 20% armor despite the name
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutOuter
     - !type:CharacterDepartmentRequirement
@@ -695,7 +909,15 @@
   id: N14LoadoutOuterPoliceCombat
   category: Outer
   cost: 4
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutOuter
     - !type:CharacterDepartmentRequirement
@@ -724,7 +946,15 @@
   id: N14LoadoutOuterPressArmor
   category: Outer
   cost: 4
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutOuter
     - !type:CharacterDepartmentRequirement
@@ -752,7 +982,15 @@
   id: N14LoadoutOuterCombatArmor
   category: Outer
   cost: 6
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutOuter
     - !type:CharacterDepartmentRequirement
@@ -780,7 +1018,15 @@
   id: N14LoadoutOuterCombatArmorPainspike
   category: Outer
   cost: 6
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutOuter
     - !type:CharacterDepartmentRequirement
@@ -809,7 +1055,15 @@
   id: N14LoadoutOuterRaiderCombat1
   category: Outer
   cost: 6
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutOuter
     - !type:CharacterDepartmentRequirement
@@ -838,7 +1092,15 @@
   id: N14ClothingOuterCombatArmorChinese
   category: Outer
   cost: 6
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterTraitRequirement
       traits:
       - LanguageChinese
@@ -870,7 +1132,15 @@
   id: N14LoadoutOuterVestChinese
   category: Outer
   cost: 5 # a little cheaper since its kinda dog-ass.
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterTraitRequirement
       traits:
       - LanguageChinese
@@ -910,7 +1180,15 @@
   id: N14LoadoutOuterSoldierCoat
   category: Outer
   cost: 3
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutOuter
     - !type:CharacterDepartmentRequirement
@@ -940,7 +1218,15 @@
   id: N14LoadoutOuterJacketBomber
   category: Outer
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutOuter
     - !type:CharacterDepartmentRequirement
@@ -960,7 +1246,15 @@
   id: N14LoadoutOuterDuster
   category: Outer
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutOuter
     - !type:CharacterDepartmentRequirement
@@ -980,6 +1274,8 @@
   id: N14LoadoutOuterBrotherhoodBomberJacket
   category: Outer
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
   - !type:CharacterItemGroupRequirement
     group: N14LoadoutOuter
@@ -995,6 +1291,8 @@
   id: N14LoadoutOuterBrotherhoodElderBomberJacket
   category: Outer
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutOuter

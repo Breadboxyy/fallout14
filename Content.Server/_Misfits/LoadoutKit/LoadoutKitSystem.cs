@@ -306,6 +306,14 @@ public sealed class LoadoutKitSystem : EntitySystem
             return true;
         }
 
+        // #Cythisiax Fixed - some Legion ranks and the Tribal Shaman start with their weapon hung in the belt spot.
+        // Picking a belt used to delete that weapon like an old belt, now it goes in their bag, hands or at their feet
+        if (equipSlot == "belt" && (HasComp<GunComponent>(old.Value) || HasComp<MeleeWeaponComponent>(old.Value)))
+        {
+            Stash(mob, old.Value);
+            return true;
+        }
+
         MoveContents(mob, old.Value, replacement);
         Del(old.Value);
         return true;
@@ -397,7 +405,9 @@ public sealed class LoadoutKitSystem : EntitySystem
                     return;
             }
         }
+        // #Cythisiax Fixed - only try the belt if it can hold things, a gladius worn there can't and it logged an error
         else if (_inventory.TryGetSlotEntity(mob, "belt", out var belt)
+                 && HasComp<StorageComponent>(belt)
                  && _storage.Insert(belt.Value, weapon, out _, playSound: false))
         {
             return;

@@ -152,6 +152,38 @@
     - state: crypt_gray
     - state: com_label
 
+# #Cythisiax Added - vault security had no key for their own radio channel
+- type: entity
+  parent: EncryptionKey
+  id: EncryptionKeyVaultSecurity
+  name: Vault security encryption key
+  description: A Vault-Tec encryption key set to the vault security frequency, so the guards can keep order without the whole vault listening in.
+  components:
+  - type: EncryptionKey
+    channels:
+    - VaultSecurity
+    defaultChannel: VaultSecurity
+  - type: Sprite
+    layers:
+    - state: crypt_gray
+    - state: sec_label
+
+# #Cythisiax Added - vault command had no key for their own radio channel
+- type: entity
+  parent: EncryptionKey
+  id: EncryptionKeyVaultCommand
+  name: Vault command encryption key
+  description: A Vault-Tec encryption key set to the vault command frequency, reserved for the overseer and their staff.
+  components:
+  - type: EncryptionKey
+    channels:
+    - VaultCommand
+    defaultChannel: VaultCommand
+  - type: Sprite
+    layers:
+    - state: crypt_gray
+    - state: cap_label
+
 - type: entity
   parent: EncryptionKey
   id: EncryptionKeyPBS

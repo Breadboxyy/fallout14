@@ -84,6 +84,16 @@
     damageContainer: Biological
     damageModifierSet: Ghoul
   - type: RadiationReceiver
+  # #Cythisiax Fixed - ghouls used the human regen that quits at 20 damage, now they keep knitting back up to 60
+  - type: PassiveDamage
+    allowedStates:
+    - Alive
+    damageCap: 60
+    damage:
+      types:
+        Heat: -0.07
+      groups:
+        Brute: -0.07
   - type: RadiationHealing
   - type: MobThresholds
     thresholds:
@@ -192,6 +202,16 @@
     - GhoulGlowing
     - N14GammaShield
   - type: RadiationReceiver
+  # #Cythisiax Fixed - ghouls used the human regen that quits at 20 damage, now they keep knitting back up to 60
+  - type: PassiveDamage
+    allowedStates:
+    - Alive
+    damageCap: 60
+    damage:
+      types:
+        Heat: -0.07
+      groups:
+        Brute: -0.07
   - type: RadiationHealing
   - type: MobThresholds
     thresholds:

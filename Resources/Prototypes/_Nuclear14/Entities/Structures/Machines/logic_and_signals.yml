@@ -84,6 +84,20 @@
   - type: AccessReader
     access: [["VaultControlsPanel"]] # Misfits Change - restricted to N14IDCardVaultOverseer only (not in AllAccess)
 
+# #Cythisiax Added - outside button so dwellers can open and close the vault door from outside.
+# It checks your ID on every press, so raiders can't use it after a dweller walks off
+- type: entity
+  parent: N14DoorVaultControls
+  id: MisfitsDoorVaultExteriorButton
+  name: exterior vault door controls
+  description: The outside control panel for the vault door, meant for vault dwellers coming home. Only opens or closes the door for someone with a vault ID.
+  suffix: exterior, dweller only
+  components:
+  - type: SignalSwitch
+    requireAccess: true
+  - type: AccessReader
+    access: [["VaultDweller"]]
+
 - type: entity
   id: MisfitsDoorVaultExteriorControls
   parent: BaseStructure

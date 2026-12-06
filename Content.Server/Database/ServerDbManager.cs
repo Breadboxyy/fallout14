@@ -210,6 +210,8 @@ namespace Content.Server.Database
         // #Misfits Add - Discord linking for existing player accounts.
         Task<string?> GetPlayerDiscordIdAsync(NetUserId userId, CancellationToken cancel = default);
         Task SetPlayerDiscordIdAsync(NetUserId userId, string discordId);
+        // #Cythisiax Added - find who a Discord account belongs to, for Codsworth role syncing
+        Task<NetUserId?> GetUserIdByDiscordIdAsync(string discordId, CancellationToken cancel = default);
         #endregion
 
         #region Connection Logs
@@ -784,6 +786,13 @@ namespace Content.Server.Database
         {
             DbWriteOpsMetric.Inc();
             return RunDbCommand(() => _db.SetPlayerDiscordIdAsync(userId, discordId));
+        }
+
+        // #Cythisiax Added - find who a Discord account belongs to
+        public Task<NetUserId?> GetUserIdByDiscordIdAsync(string discordId, CancellationToken cancel = default)
+        {
+            DbReadOpsMetric.Inc();
+            return RunDbCommand(() => _db.GetUserIdByDiscordIdAsync(discordId, cancel));
         }
 
         // #Misfits Change - Search players by partial name for whitelist admin UI

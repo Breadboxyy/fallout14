@@ -4,6 +4,8 @@
 
 - type: job
   id: VaultManagement
+  # #Cythisiax Added - faction leader, needs a linked Discord
+  requiresDiscordLink: true
   setPreference: true
   hideWithoutJobWhitelist: true   # #Misfits Add - admin-only; hidden from job picker without whitelist
   hideIfPlaytimeRequirementsNotMet: false
@@ -49,7 +51,7 @@
     eyes: ClothingEyesGlassesSunglasses
     gloves: N14ClothingHandsGlovesCombat
     id: N14VaultManagementPDA
-    ears: N14ClothingHeadsetVaultDweller
+    ears: N14ClothingHeadsetVaultDwellerCommand # #Cythisiax Fixed - leadership gets command and security radio now
     pocket1: N14WeaponLaserMagnetoPistol
   innerClothingSkirt: N14ClothingUniformJumpsuitVault14
   storage:

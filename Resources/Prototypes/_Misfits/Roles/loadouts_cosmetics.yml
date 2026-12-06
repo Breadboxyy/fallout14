@@ -7,8 +7,16 @@
   id: MisfitsLoadoutNeckDesertScarf
   category: Accessories
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterDepartmentRequirement
         inverted: true
         departments:
@@ -28,8 +36,16 @@
   id: MisfitsLoadoutNeckRedScarf
   category: Accessories
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutNeck
     - !type:CharacterJobRequirement
@@ -45,8 +61,16 @@
   id: MisfitsLoadoutNeckBlueScarf
   category: Accessories
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutNeck
     - !type:CharacterJobRequirement
@@ -62,8 +86,16 @@
   id: MisfitsLoadoutNeckGreenScarf
   category: Accessories
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutNeck
     - !type:CharacterJobRequirement
@@ -79,8 +111,16 @@
   id: MisfitsLoadoutNeckOrangeScarf
   category: Accessories
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutNeck
     - !type:CharacterJobRequirement
@@ -96,8 +136,16 @@
   id: MisfitsLoadoutNeckBrownScarf
   category: Accessories
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutNeck
     - !type:CharacterJobRequirement
@@ -113,8 +161,16 @@
   id: MisfitsLoadoutNeckPatriotScarf
   category: Accessories
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutNeck
     - !type:CharacterJobRequirement
@@ -132,8 +188,16 @@
   id: MisfitsLoadoutNeckTownGuardMantle
   category: Accessories
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterDepartmentRequirement
         inverted: true
         departments:
@@ -155,6 +219,8 @@
   id: MisfitsLoadoutEyesPilotGoggles
   category: Accessories
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutEyes
@@ -173,7 +239,15 @@
   id: MisfitsLoadoutHandsGlovesDriver
   category: Hands
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutHands
     - !type:CharacterJobRequirement
@@ -196,7 +270,15 @@
   id: MisfitsLoadoutHandsBlackBiker
   category: Hands
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutHands
     - !type:CharacterJobRequirement
@@ -212,7 +294,15 @@
   id: MisfitsLoadoutHandsBrownBiker
   category: Hands
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutHands
     - !type:CharacterJobRequirement
@@ -228,7 +318,15 @@
   id: MisfitsLoadoutHandsMountie
   category: Hands
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterDepartmentRequirement
         inverted: true
         departments:
@@ -248,7 +346,15 @@
   id: MisfitsLoadoutHandsCombat
   category: Hands
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutHands
     - !type:CharacterJobRequirement
@@ -299,7 +405,15 @@
   id: MisfitsLoadoutHandsPatrol
   category: Hands
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterDepartmentRequirement
         inverted: true
         departments:
@@ -321,6 +435,8 @@
   id: MisfitsLoadoutHandsNCR
   category: Hands
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutHands
@@ -349,6 +465,8 @@
   id: MisfitsLoadoutHandsTribal
   category: Accessories
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutHands
@@ -367,6 +485,8 @@
   id: MisfitsLoadoutEyesGoggles
   category: Accessories
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutEyes
@@ -385,7 +505,15 @@
   id: MisfitsLoadoutHeadWoodBoonie
   category: Head
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterDepartmentRequirement
         inverted: true
         departments:
@@ -403,7 +531,15 @@
   id: MisfitsLoadoutHeadWinterBoonie
   category: Head
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterDepartmentRequirement
         inverted: true
         departments:
@@ -421,7 +557,15 @@
   id: MisfitsLoadoutHeadDesertBoonie
   category: Head
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterDepartmentRequirement
         inverted: true
         departments:
@@ -439,7 +583,15 @@
   id: MisfitsLoadoutHeadArmyBeret
   category: Head
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterDepartmentRequirement
         inverted: true
         departments:
@@ -457,7 +609,15 @@
   id: MisfitsLoadoutHeadArmyBeretAirborne
   category: Head
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterDepartmentRequirement
         inverted: true
         departments:
@@ -475,7 +635,15 @@
   id: MisfitsLoadoutHeadArmyBeretSpecial
   category: Head
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterDepartmentRequirement
         inverted: true
         departments:
@@ -493,8 +661,16 @@
   id: MisfitsLoadoutHeadAntlerSkull
   category: Head
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutHead
     - !type:CharacterJobRequirement # Forge-Change
@@ -514,8 +690,16 @@
   id: MisfitsLoadoutHeadRedBandana
   category: Head
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterDepartmentRequirement
         inverted: true
         departments:
@@ -535,6 +719,8 @@
   id: MisfitsLoadoutHeadNCRSidecap
   category: Head
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
     - !type:CharacterJobRequirement
       jobs:
@@ -561,6 +747,8 @@
   id: MisfitsLoadoutHeadNCRBeretOfficer
   category: Head
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
     - !type:CharacterJobRequirement
       jobs:
@@ -576,6 +764,8 @@
   id: MisfitsLoadoutHeadNCRBeretMedic
   category: Head
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
     - !type:CharacterJobRequirement
       jobs:
@@ -587,6 +777,8 @@
   id: MisfitsLoadoutHeadNCRBeretQM
   category: Head
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
     - !type:CharacterJobRequirement
       jobs:
@@ -604,6 +796,8 @@
   id: MisfitsLoadoutNeckNCRmantleQM
   category: Head
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
     - !type:CharacterJobRequirement
       jobs:
@@ -615,6 +809,8 @@
   id: MisfitsLoadoutHeadNCRSlouch
   category: Head
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
     - !type:CharacterJobRequirement
       jobs:
@@ -649,6 +845,8 @@
   id: MisfitsLoadoutHeadArmyBeretRanger
   category: Head
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
     - !type:CharacterJobRequirement
       jobs:
@@ -665,6 +863,8 @@
   id: MisfitsLoadoutHeadNCRBeretRecon
   category: Head
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
     - !type:CharacterJobRequirement
       jobs:
@@ -681,6 +881,8 @@
   id: MisfitsLoadoutHeadRanger
   category: Head
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
     - !type:CharacterJobRequirement
       jobs:
@@ -697,6 +899,8 @@
   id: MisfitsLoadoutHeadRangerB
   category: Head
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
     - !type:CharacterJobRequirement
       jobs:
@@ -715,6 +919,8 @@
   id: MisfitsLoadoutHeadBrotherhoodCap
   category: Accessories
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
     - !type:CharacterJobRequirement
       jobs:
@@ -742,6 +948,8 @@
   id: MisfitsLoadoutHeadBrotherhoodBeret
   category: Accessories
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
     - !type:CharacterJobRequirement
       jobs:
@@ -767,6 +975,8 @@
   id: MisfitsLoadoutHeadBrotherhoodFieldCap
   category: Accessories
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
     - !type:CharacterJobRequirement
       jobs:
@@ -792,6 +1002,8 @@
   id: MisfitsLoadoutMaskBrotherhoodHeadCover
   category: Mask
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
   - !type:CharacterJobRequirement
     jobs:
@@ -820,6 +1032,8 @@
   id: MisfitsLoadoutSquireWebbingBlack
   category: Roles
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterJobRequirement
@@ -832,6 +1046,8 @@
   id: MisfitsLoadoutSquireWebbingBrown
   category: Roles
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterJobRequirement
@@ -846,6 +1062,8 @@
   id: MisfitsLoadoutHeadEnclaveIntel
   category: Accessories
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
     - !type:CharacterJobRequirement
       jobs:
@@ -866,6 +1084,8 @@
   id: MisfitsLoadoutHeadEnclavePeacekeeperCap
   category: Accessories
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
     - !type:CharacterJobRequirement
       jobs:
@@ -883,6 +1103,8 @@
   id: MisfitsLoadoutHeadEnclaveOfficer
   category: Accessories
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
     - !type:CharacterJobRequirement
       jobs:
@@ -898,6 +1120,8 @@
   id: MisfitsLoadoutHeadEnclaveScientist
   category: Accessories
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
     - !type:CharacterJobRequirement
       jobs:
@@ -913,6 +1137,8 @@
   id: MisfitsLoadoutHeadDeputy
   category: Accessories
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
     - !type:CharacterJobRequirement
       jobs:
@@ -924,6 +1150,8 @@
   id: MisfitsLoadoutHeadSheriff
   category: Accessories
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
     - !type:CharacterJobRequirement
       jobs:
@@ -938,7 +1166,15 @@
   id: MisfitsLoadoutShoesJamrock
   category: Shoes
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterJobRequirement
       inverted: true
       jobs:
@@ -955,7 +1191,15 @@
   id: MisfitsLoadoutShoesLeatherBoots
   category: Shoes
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterDepartmentRequirement
         inverted: true
         departments:
@@ -973,8 +1217,16 @@
   id: MisfitsLoadoutMilitaryCowboyBoots
   category: Shoes
   cost: 2
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutShoes
     - !type:CharacterJobRequirement # Forge-Change
@@ -990,8 +1242,16 @@
   id: MisfitsLoadoutMilitarySteelTippedBoots
   category: Shoes
   cost: 2
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutShoes
     - !type:CharacterJobRequirement # Forge-Change
@@ -1009,6 +1269,8 @@
   id: MisfitsLoadoutShoesTribal
   category: Accessories
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
     - !type:CharacterJobRequirement
       jobs:
@@ -1023,6 +1285,8 @@
   id: MisfitsLoadoutShoesRaider
   category: Accessories
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   requirements:
     - !type:CharacterJobRequirement
       jobs:
@@ -1043,6 +1307,8 @@
   id: MisfitsLoadoutHeadEightiesHelmetBlue
   category: Head
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterItemGroupRequirement
@@ -1061,6 +1327,8 @@
   id: MisfitsLoadoutHeadEightiesHelmetWhite
   category: Head
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterItemGroupRequirement
@@ -1079,6 +1347,8 @@
   id: MisfitsLoadoutHeadEightiesHelmetRed
   category: Head
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterItemGroupRequirement
@@ -1097,6 +1367,8 @@
   id: MisfitsLoadoutHeadEightiesHelmetBlack
   category: Head
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterItemGroupRequirement
@@ -1115,6 +1387,8 @@
   id: MisfitsLoadoutHeadEightiesHelmetYellow
   category: Head
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterItemGroupRequirement
@@ -1133,6 +1407,8 @@
   id: MisfitsLoadoutHeadEightiesHelmetOlive
   category: Head
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterItemGroupRequirement
@@ -1151,6 +1427,8 @@
   id: MisfitsLoadoutHeadEightiesHelmetBeige
   category: Head
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterItemGroupRequirement
@@ -1171,6 +1449,8 @@
   id: MisfitsLoadoutUniform80sPants
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterItemGroupRequirement
@@ -1189,6 +1469,8 @@
   id: MisfitsLoadoutOuterCoatJacketBiker
   category: Outer
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterItemGroupRequirement
@@ -1207,8 +1489,16 @@
   id: MisfitsLoadoutOuterArmorKit
   category: Outer
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterDepartmentRequirement
         inverted: true
         departments:
@@ -1226,8 +1516,16 @@
   id: MisfitsLoadoutOuterArmorKitPunk
   category: Outer
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterDepartmentRequirement
         inverted: true
         departments:
@@ -1245,8 +1543,16 @@
   id: MisfitsLoadoutOuterArmorKitShoulder
   category: Outer
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterDepartmentRequirement
         inverted: true
         departments:
@@ -1265,6 +1571,8 @@
   id: MisfitsLoadoutUniformEnclaveUniformBlue
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
   - !type:CharacterItemGroupRequirement
@@ -1288,6 +1596,8 @@
   id: MisfitsLoadoutUniformEnclaveUniformGrey
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
   - !type:CharacterItemGroupRequirement
@@ -1313,6 +1623,8 @@
   id: MisfitsLoadoutNeckCloakNCR
   category: Neck
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterItemGroupRequirement
@@ -1342,6 +1654,8 @@
   id: MisfitsLoadoutNeckCloakNCRSnow
   category: Neck
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterItemGroupRequirement
@@ -1371,6 +1685,8 @@
   id: MisfitsLoadoutNeckMantleNCR
   category: Neck
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterItemGroupRequirement
@@ -1394,6 +1710,8 @@
   id: MisfitsLoadoutNeckCloakNCRWoods
   category: Neck
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterItemGroupRequirement
@@ -1415,6 +1733,8 @@
   id: MisfitsLoadoutNeckCloakTribal
   category: Neck
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterItemGroupRequirement
@@ -1434,8 +1754,16 @@
   id: MisfitsLoadoutOuterCloakWesternPoncho
   category: Accessories
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutNeck
     - !type:CharacterDepartmentRequirement

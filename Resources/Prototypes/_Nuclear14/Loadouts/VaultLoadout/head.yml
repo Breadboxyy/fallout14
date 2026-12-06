@@ -2,6 +2,8 @@
   id: ClothingHeadHatFlatBlack
   category: Head
   cost: 2
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterItemGroupRequirement
@@ -17,6 +19,8 @@
   id: ClothingHeadHatFlatBrown
   category: Head
   cost: 2
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterItemGroupRequirement
@@ -32,6 +36,8 @@
   id: ClothingHeadHatFedoraBlack
   category: Head
   cost: 2
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterItemGroupRequirement
@@ -47,6 +53,8 @@
   id: ClothingHeadHatFedoraChoc
   category: Head
   cost: 2
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterItemGroupRequirement
@@ -62,6 +70,8 @@
   id: M14ClothingHeadHatVaultCap
   category: Head
   cost: 2
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterItemGroupRequirement

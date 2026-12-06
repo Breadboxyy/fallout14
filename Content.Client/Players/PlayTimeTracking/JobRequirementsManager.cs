@@ -89,6 +89,16 @@ public sealed partial class JobRequirementsManager : ISharedPlaytimeManager
     public bool CheckJobWhitelist(JobPrototype job, [NotNullWhen(false)] out FormattedMessage? reason)
     {
         reason = default;
+
+        // #Cythisiax Added - faction leader jobs need a linked Discord, unless they already have enough hours in that job
+        if (job.RequiresDiscordLink
+            && !IoCManager.Resolve<Content.Client._Misfits.DiscordLink.MisfitsDiscordLinkManager>().IsLinked
+            && !HasGrandfatherHours(job))
+        {
+            reason = FormattedMessage.FromUnformatted(Loc.GetString("discord-link-role-needs-link"));
+            return false;
+        }
+
         if (!_cfg.GetCVar(CCVars.GameRoleWhitelist))
             return true;
 
@@ -104,9 +114,24 @@ public sealed partial class JobRequirementsManager : ISharedPlaytimeManager
     /// <summary>
     ///     Returns true if the player has been job-whitelisted for the given job ID.
     /// </summary>
+    // #Cythisiax Added - lets the Discord link refresh the job list when you link
+    public void RefreshFromDiscordLink()
+    {
+        Updated?.Invoke();
+    }
+
     public bool IsJobWhitelisted(string jobId) // #Misfits Change
     {
         return _jobWhitelists.Contains(jobId);
+    }
+
+    // #Cythisiax Added - same hours check the server does for faction leader jobs
+    private bool HasGrandfatherHours(JobPrototype job)
+    {
+        var hours = _cfg.GetCVar(CCVars.MisfitsDiscordLinkGrandfatherHours);
+        return hours > 0
+               && _roles.TryGetValue(job.PlayTimeTracker, out var played)
+               && played >= TimeSpan.FromHours(hours);
     }
 
     public TimeSpan FetchOverallPlaytime()

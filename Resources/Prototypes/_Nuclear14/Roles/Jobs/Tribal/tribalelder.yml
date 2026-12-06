@@ -1,5 +1,7 @@
 - type: job
   id: TribalElder
+  # #Cythisiax Added - faction leader, needs a linked Discord
+  requiresDiscordLink: true
   setPreference: true
   jobWhitelistBypassesRoleTimers: true
   weight: 60

@@ -47,7 +47,7 @@
     id: N14VaultSecurityPDA
     pocket1: N14WeaponPistol10mm
     pocket2: Handcuffs
-    ears: N14ClothingHeadsetVaultDweller
+    ears: N14ClothingHeadsetVaultDwellerSecurity # #Cythisiax Fixed - security gets their own radio channel now
     belt: M14ClothingBeltVaultSecurity #Misfits Add
   storage: # Forge-Change
     back:

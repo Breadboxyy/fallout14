@@ -784,6 +784,19 @@ namespace Content.Server.Database
             await db.DbContext.SaveChangesAsync();
         }
 
+        // #Cythisiax Added - find who a Discord account belongs to
+        public async Task<NetUserId?> GetUserIdByDiscordIdAsync(string discordId, CancellationToken cancel)
+        {
+            await using var db = await GetDb(cancel);
+
+            var userId = await db.DbContext.Player
+                .Where(p => p.DiscordId == discordId)
+                .Select(p => (Guid?) p.UserId)
+                .FirstOrDefaultAsync(cancel);
+
+            return userId == null ? null : new NetUserId(userId.Value);
+        }
+
         protected async Task<bool> PlayerRecordExists(DbGuard db, NetUserId userId)
         {
             return await db.DbContext.Player.AnyAsync(p => p.UserId == userId);

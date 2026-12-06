@@ -62,10 +62,18 @@
   id: LoadoutUniformJumpsuitFlannel
   category: Uniform
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformJumpsuitFlannel
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -77,10 +85,18 @@
   id: LoadoutUniformJumpsuitCasualBlue
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformJumpsuitCasualBlue
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -93,10 +109,18 @@
   id: LoadoutUniformJumpskirtCasualBlue
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformJumpskirtCasualBlue
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -109,10 +133,18 @@
   id: LoadoutUniformJumpsuitCasualPurple
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformJumpsuitCasualPurple
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -125,10 +157,18 @@
   id: LoadoutUniformJumpskirtCasualPurple
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformJumpskirtCasualPurple
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -141,10 +181,18 @@
   id: LoadoutUniformJumpsuitCasualRed
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformJumpsuitCasualRed
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -156,10 +204,18 @@
   id: LoadoutUniformJumpskirtCasualRed
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformJumpskirtCasualRed
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -171,10 +227,18 @@
   id: LoadoutUniformJumpsuitTshirtJeans
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformJumpsuitTshirtJeans
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -187,10 +251,18 @@
   id: LoadoutUniformJumpsuitTshirtJeansGray
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformJumpsuitTshirtJeansGray
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -202,10 +274,18 @@
   id: LoadoutUniformJumpsuitTshirtJeansPeach
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformJumpsuitTshirtJeansPeach
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -217,10 +297,18 @@
   id: LoadoutUniformJumpsuitTShirtKhakiPants
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformTShirtKhakiPants
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -233,10 +321,18 @@
   id: LoadoutUniformJumpsuitJeansGreen
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformJumpsuitJeansGreen
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -249,10 +345,18 @@
   id: LoadoutUniformJumpsuitJeansRed
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformJumpsuitJeansRed
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -264,10 +368,18 @@
   id: LoadoutUniformJumpsuitJeansBrown
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformJumpsuitJeansBrown
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -280,10 +392,18 @@
   id: LoadoutUniformJumpsuitLostTourist
   category: Uniform
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformJumpsuitLostTourist
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -297,10 +417,18 @@
   id: LoadoutUniformJumpsuitHawaiBlack
   category: Uniform
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformJumpsuitHawaiBlack
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -313,10 +441,18 @@
   id: LoadoutUniformJumpsuitHawaiBlue
   category: Uniform
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformJumpsuitHawaiBlue
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -329,10 +465,18 @@
   id: LoadoutUniformJumpsuitHawaiRed
   category: Uniform
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformJumpsuitHawaiRed
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -344,10 +488,18 @@
   id: LoadoutUniformJumpsuitHawaiYellow
   category: Uniform
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformJumpsuitHawaiYellow
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -361,10 +513,18 @@
   id: LoadoutUniformDressRed
   category: Uniform
   cost: 2
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformDressRed
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -376,10 +536,18 @@
   id: LoadoutUniformJumpsuitSober
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformJumpsuitSober
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -391,10 +559,18 @@
   id: LoadoutUniformSkirtTurtle
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformSkirtTurtle
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -406,10 +582,18 @@
   id: LoadoutUniformGeisha
   category: Uniform
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - UniformGeisha
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -421,10 +605,18 @@
   id: LoadoutUniformCostumeArcDress
   category: Uniform
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingCostumeArcDress
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -437,10 +629,18 @@
   id: LoadoutUniformCostumeMioSkirt
   category: Uniform
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingCostumeMioSkirt
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -453,10 +653,18 @@
   id: LoadoutUniformCostumeNaota
   category: Uniform
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingCostumeNaota
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -469,10 +677,18 @@
   id: LoadoutUniformJumpsuitLoungewear
   category: Uniform
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformJumpsuitLoungewear
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -490,6 +706,12 @@
   items:
     - ClothingUniformJumpsuitBartender
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -507,6 +729,12 @@
   items:
     - ClothingUniformJumpskirtBartender
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -520,11 +748,19 @@
   id: LoadoutUniformKendoHakama
   category: Uniform
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   canBeHeirloom: true
   items:
     - ClothingUniformKendoHakama
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -542,6 +778,12 @@
   items:
     - ClothingUniformMartialGi
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -562,6 +804,12 @@
   items:
     - ClothingUniformJumpsuitKimono
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -574,11 +822,19 @@
   id: LoadoutClothingKimonoBlue
   category: Uniform
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   canBeHeirloom: true
   items:
     - ClothingKimonoBlue
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -591,11 +847,19 @@
   id: LoadoutClothingKimonoPink
   category: Uniform
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   canBeHeirloom: true
   items:
     - ClothingKimonoPink
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -608,11 +872,19 @@
   id: LoadoutClothingKimonoPurple
   category: Uniform
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   canBeHeirloom: true
   items:
     - ClothingKimonoPurple
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -625,11 +897,19 @@
   id: LoadoutClothingKimonoSky
   category: Uniform
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   canBeHeirloom: true
   items:
     - ClothingKimonoSky
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -642,11 +922,19 @@
   id: LoadoutClothingKimonoGreen
   category: Uniform
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   canBeHeirloom: true
   items:
     - ClothingKimonoGreen
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -660,11 +948,19 @@
   id: LoadoutUniformSchoolGakuranBlack
   category: Uniform
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   canBeHeirloom: true
   items:
     - ClothingUniformSchoolGakuranBlack
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -677,10 +973,18 @@
   id: LoadoutUniformSchoolgirlBlack
   category: Uniform
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - UniformSchoolgirlBlack
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -692,10 +996,18 @@
   id: LoadoutUniformSchoolgirlBlue
   category: Uniform
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - UniformSchoolgirlBlue
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -708,10 +1020,18 @@
   id: LoadoutUniformSchoolgirlCyan
   category: Uniform
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - UniformSchoolgirlCyan
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -724,10 +1044,18 @@
   id: LoadoutUniformSchoolgirlGreen
   category: Uniform
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - UniformSchoolgirlGreen
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -740,10 +1068,18 @@
   id: LoadoutUniformSchoolgirlOrange
   category: Uniform
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - UniformSchoolgirlOrange
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -756,10 +1092,18 @@
   id: LoadoutUniformSchoolgirlPink
   category: Uniform
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - UniformSchoolgirlPink
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -772,10 +1116,18 @@
   id: LoadoutUniformSchoolgirlPurple
   category: Uniform
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - UniformSchoolgirlPurple
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -788,10 +1140,18 @@
   id: LoadoutUniformSchoolgirlRed
   category: Uniform
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - UniformSchoolgirlRed
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -803,10 +1163,18 @@
   id: LoadoutUniformSchoolgirlDusk
   category: Uniform
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - UniformSchoolgirlDusk
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -819,10 +1187,18 @@
   id: LoadoutUniformSchoolgirlBlazerTan
   category: Uniform
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - UniformSchoolgirlBlazerTan
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -841,6 +1217,12 @@
   items:
     - ClothingUniformMNKOfficeSkirt
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -857,6 +1239,12 @@
   items:
     - ClothingUniformMNKUnderGarment
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -873,6 +1261,12 @@
   items:
     - ClothingUniformMNKGymBra
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -884,10 +1278,18 @@
   id: LoadoutClothingMNKDressBlack
   category: Uniform
   cost: 2
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformMNKDressBlack
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -899,10 +1301,18 @@
   id: LoadoutClothingMNKBlackOveralls
   category: Uniform
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformMNKBlackOveralls
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -914,10 +1324,18 @@
   id: LoadoutClothingMNKBlackShoulder
   category: Uniform
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformMNKBlackShoulder
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -929,10 +1347,18 @@
   id: LoadoutClothingMNKTracksuitBlack
   category: Uniform
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformMNKTracksuitBlack
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -950,6 +1376,12 @@
   items:
     - ClothingUniformJumpsuitSuitBlack
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -961,10 +1393,18 @@
   id: LoadoutClothingJumpsuitSuitBlackAlt
   category: Uniform
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformJumpsuitSuitBlackAlt
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -976,10 +1416,18 @@
   id: LoadoutClothingJumpsuitSuitBlackMob
   category: Uniform
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformJumpsuitSuitBlackMob
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -991,10 +1439,18 @@
   id: LoadoutClothingJumpsuitSuitBrown
   category: Uniform
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformJumpsuitSuitBrown
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -1007,10 +1463,18 @@
   id: LoadoutClothingJumpsuitSuitBrownAlt
   category: Uniform
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformJumpsuitSuitBrownAlt
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -1022,10 +1486,18 @@
   id: LoadoutClothingJumpsuitSuitBrownMob
   category: Uniform
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformJumpsuitSuitBrownMob
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -1042,6 +1514,12 @@
   items:
     - ClothingUniformJumpsuitSuitWhite
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -1059,6 +1537,12 @@
   items:
     - ClothingUniformJumpsuitSuitWhiteAlt
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -1075,6 +1559,12 @@
   items:
     - ClothingUniformJumpsuitSuitWhiteMob
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -1092,6 +1582,12 @@
   items:
     - ClothingUniformJumpskirtDressAsymmetric
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -1108,6 +1604,12 @@
   items:
     - ClothingUniformJumpskirtDressEvening
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -1124,6 +1626,12 @@
   items:
     - ClothingUniformJumpskirtDressMidi
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -1140,6 +1648,12 @@
   items:
     - ClothingUniformJumpskirtDressOpenShoulder
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -1156,6 +1670,12 @@
   items:
     - ClothingUniformJumpskirtDressTea
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -1172,6 +1692,12 @@
   items:
     - ClothingUniformJumpskirtDressSleeveless
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -1188,6 +1714,12 @@
   items:
     - ClothingUniformJumpskirtDressLongSleeve
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -1199,11 +1731,19 @@
   id: LoadoutUniformJumpskirtDressBlackAndGold
   category: Uniform
   cost: 2
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   canBeHeirloom: true
   items:
     - ClothingUniformJumpskirtDressBlackAndGold
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -1215,10 +1755,18 @@
   id: LoadoutUniformJumpskirtDressBlackTango
   category: Uniform
   cost: 2
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformJumpskirtDressBlackTango
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -1230,10 +1778,18 @@
   id: LoadoutUniformJumpskirtDressBlackTangoAlt
   category: Uniform
   cost: 2
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformJumpskirtDressBlackTangoAlt
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -1245,10 +1801,18 @@
   id: LoadoutUniformJumpskirtSuitBlueBlazer
   category: Uniform
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformJumpskirtSuitBlueBlazer
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -1261,10 +1825,18 @@
   id: LoadoutUniformJumpskirtDressBlueSundress
   category: Uniform
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformJumpskirtDressBlueSundress
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -1277,11 +1849,19 @@
   id: LoadoutUniformJumpskirtDressCheongsamBlue
   category: Uniform
   cost: 2
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   canBeHeirloom: true
   items:
     - ClothingUniformJumpskirtDressCheongsamBlue
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -1294,11 +1874,19 @@
   id: LoadoutUniformJumpskirtDressCheongsamGreen
   category: Uniform
   cost: 2
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   canBeHeirloom: true
   items:
     - ClothingUniformJumpskirtDressCheongsamGreen
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -1311,11 +1899,19 @@
   id: LoadoutUniformJumpskirtDressCheongsamPurple
   category: Uniform
   cost: 2
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   canBeHeirloom: true
   items:
     - ClothingUniformJumpskirtDressCheongsamPurple
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -1328,11 +1924,19 @@
   id: LoadoutUniformJumpskirtDressCheongsamRed
   category: Uniform
   cost: 2
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   canBeHeirloom: true
   items:
     - ClothingUniformJumpskirtDressCheongsamRed
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -1350,6 +1954,12 @@
   items:
     - ClothingUniformJumpskirtDressCheongsamWhite
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -1368,6 +1978,12 @@
   items:
     - ClothingUniformJumpskirtDressClub
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -1384,6 +2000,12 @@
   items:
     - ClothingUniformJumpskirtDressCoveter
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -1395,11 +2017,19 @@
   id: LoadoutUniformJumpskirtDressFlamenco
   category: Uniform
   cost: 2
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   canBeHeirloom: true
   items:
     - ClothingUniformJumpskirtDressFlamenco
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -1411,10 +2041,18 @@
   id: LoadoutUniformJumpskirtDressFire
   category: Uniform
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformJumpskirtDressFire
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -1427,10 +2065,18 @@
   id: LoadoutUniformJumpskirtDressOrange
   category: Uniform
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformJumpskirtDressOrange
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -1443,10 +2089,18 @@
   id: LoadoutUniformJumpskirtDressYellow
   category: Uniform
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformJumpskirtDressYellow
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -1464,6 +2118,12 @@
   items:
     - ClothingUniformJumpskirtDressFlowergirl
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -1480,6 +2140,12 @@
   items:
     - ClothingUniformJumpskirtDressFluffy
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -1491,10 +2157,18 @@
   id: LoadoutUniformJumpskirtDressFormalRed
   category: Uniform
   cost: 2
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformJumpskirtDressFormalRed
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -1506,10 +2180,18 @@
   id: LoadoutUniformJumpskirtDressGothic
   category: Uniform
   cost: 2
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformJumpskirtDressGothic
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -1527,6 +2209,12 @@
   items:
     - ClothingUniformJumpskirtKimonoColor
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -1543,6 +2231,12 @@
   items:
     - ClothingUniformJumpskirtDressLacyGown
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -1559,6 +2253,12 @@
   items:
     - ClothingUniformJumpskirtDressLong
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -1575,6 +2275,12 @@
   items:
     - ClothingUniformJumpskirtDressLongFlared
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -1591,6 +2297,12 @@
   items:
     - ClothingUniformJumpskirtQipao
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -1607,6 +2319,12 @@
   items:
     - ClothingUniformJumpskirtQipaoSlim
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -1618,10 +2336,18 @@
   id: LoadoutUniformJumpskirtDressRedSwept
   category: Uniform
   cost: 2
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformJumpskirtDressRedSwept
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -1638,6 +2364,12 @@
   items:
     - ClothingUniformJumpskirtPencilSkirtGymBra
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -1654,6 +2386,12 @@
   items:
     - ClothingUniformJumpskirtDressPuffy
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -1665,10 +2403,18 @@
   id: LoadoutUniformJumpskirtSailor
   category: Uniform
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformJumpskirtSailor
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -1680,10 +2426,18 @@
   id: LoadoutUniformJumpskirtDressSariGreen
   category: Uniform
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformJumpskirtDressSariGreen
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -1696,10 +2450,18 @@
   id: LoadoutUniformJumpskirtDressSariRed
   category: Uniform
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformJumpskirtDressSariRed
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -1716,6 +2478,12 @@
   items:
     - ClothingUniformJumpskirtDressShort
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -1727,11 +2495,19 @@
   id: LoadoutUniformJumpskirtDressSpider
   category: Uniform
   cost: 2
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   canBeHeirloom: true
   items:
     - ClothingUniformJumpskirtDressSpider
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -1743,10 +2519,18 @@
   id: LoadoutUniformJumpskirtDressStriped
   category: Uniform
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformJumpskirtDressStriped
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -1759,10 +2543,18 @@
   id: LoadoutUniformJumpskirtDressSundress
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformJumpskirtDressSundress
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -1780,6 +2572,12 @@
   items:
     - ClothingUniformJumpskirtDressSundressWhite
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -1791,10 +2589,18 @@
   id: LoadoutUniformJumpskirtDressVictorianBlack
   category: Uniform
   cost: 2
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformJumpskirtDressVictorianBlack
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -1806,10 +2612,18 @@
   id: LoadoutUniformJumpskirtDressVictorianRed
   category: Uniform
   cost: 2
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformJumpskirtDressVictorianRed
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -1821,10 +2635,18 @@
   id: LoadoutUniformJumpskirtWaitress
   category: Uniform
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformJumpskirtWaitress
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -1837,10 +2659,18 @@
   id: LoadoutUniformJumpskirtDressYellowSwoop
   category: Uniform
   cost: 2
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformJumpskirtDressYellowSwoop
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -1858,6 +2688,12 @@
   items:
     - ClothingUniformJumpsuitSuitAmish
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -1869,10 +2705,18 @@
   id: LoadoutUniformJumpsuitSuitAristocratic
   category: Uniform
   cost: 2
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformJumpsuitSuitAristocratic
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -1884,10 +2728,18 @@
   id: LoadoutUniformJumpsuitSuitAristocraticTuxedo
   category: Uniform
   cost: 2
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformJumpsuitSuitAristocraticTuxedo
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -1904,6 +2756,12 @@
   items:
     - ClothingUniformJumpsuitAscetic
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -1915,10 +2773,18 @@
   id: LoadoutUniformJumpsuitBarber
   category: Uniform
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformJumpsuitBarber
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -1930,10 +2796,18 @@
   id: LoadoutUniformJumpsuitSuitBlueBlazer
   category: Uniform
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformJumpsuitSuitBlueBlazer
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -1952,6 +2826,12 @@
   items:
     - ClothingUniformJumpsuitDisheveled
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -1963,10 +2843,18 @@
   id: LoadoutUniformJumpsuitSuitRegal
   category: Uniform
   cost: 2
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformJumpsuitSuitRegal
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -1978,10 +2866,18 @@
   id: LoadoutUniformJumpsuitSuitRegalTuxedo
   category: Uniform
   cost: 2
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformJumpsuitSuitRegalTuxedo
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -1993,11 +2889,19 @@
   id: LoadoutUniformJumpsuitRippedPunk
   category: Uniform
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   canBeHeirloom: true
   items:
     - ClothingUniformJumpsuitRippedPunk
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -2014,6 +2918,12 @@
   items:
     - ClothingUniformJumpsuitSailor
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -2025,10 +2935,18 @@
   id: LoadoutUniformJumpsuitSuitStriped
   category: Uniform
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformJumpsuitSuitStriped
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -2045,6 +2963,12 @@
   items:
     - ClothingUniformJumpsuitTrackpants
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -2061,6 +2985,12 @@
   items:
     - ClothingUniformJumpsuitTurtleneckGrey
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -2072,10 +3002,18 @@
   id: LoadoutUniformJumpsuitSuitVictorianRedBlack
   category: Uniform
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformJumpsuitSuitVictorianRedBlack
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -2087,10 +3025,18 @@
   id: LoadoutUniformJumpsuitSuitVictorianRedVest
   category: Uniform
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformJumpsuitSuitVictorianRedVest
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -2102,10 +3048,18 @@
   id: LoadoutUniformJumpsuitSuitVictorianVest
   category: Uniform
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformJumpsuitSuitVictorianVest
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -2117,10 +3071,18 @@
   id: LoadoutUniformJumpsuitWaiter
   category: Uniform
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformJumpsuitWaiter
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -2138,6 +3100,12 @@
   items:
     - ClothingUniformJumpsuitYogaGymBra
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -2150,10 +3118,18 @@
   id: LoadoutUniformJumpsuitSuitRolledSleeves
   category: Uniform
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformJumpsuitSuitRolledSleeves
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -2165,10 +3141,18 @@
   id: LoadoutUniformJumpsuitBartenderGrey
   category: Uniform
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformJumpsuitBartenderGrey
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -2180,10 +3164,18 @@
   id: LoadoutUniformJumpsuitCheckered
   category: Uniform
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformJumpsuitCheckered
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -2195,10 +3187,18 @@
   id: LoadoutUniformJumpsuitFlannelOveralls
   category: Uniform
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformJumpsuitFlannelOveralls
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -2210,10 +3210,18 @@
   id: LoadoutUniformJumpsuitCowboyBrown
   category: Uniform
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformJumpsuitCowboyBrown
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -2225,10 +3233,18 @@
   id: LoadoutUniformJumpsuitCowboyGrey
   category: Uniform
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformJumpsuitCowboyGrey
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -2240,10 +3256,18 @@
   id: LoadoutUniformJumpsuitCamouflageShirt
   category: Uniform
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformJumpsuitCamouflageShirt
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -2255,10 +3279,18 @@
   id: LoadoutUniformJumpsuitOliveSweater
   category: Uniform
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformJumpsuitOliveSweater
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -2271,10 +3303,18 @@
   id: LoadoutUniformJumpsuitDesertUniform
   category: Uniform
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformJumpsuitDesertUniform
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -2286,10 +3326,18 @@
   id: LoadoutUniformJumpsuitLumberjack
   category: Uniform
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformJumpsuitLumberjack
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -2301,10 +3349,18 @@
   id: LoadoutUniformJumpsuitLightBlueShirt
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformJumpsuitLightBlueShirt
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -2317,10 +3373,18 @@
   id: LoadoutUniformJumpsuitGreyShirt
   category: Uniform
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformJumpsuitGreyShirt
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -2333,10 +3397,18 @@
   id: LoadoutUniformJumpsuitFlannelJeans
   category: Uniform
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformJumpsuitFlannelJeans
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -2348,10 +3420,18 @@
   id: LoadoutUniformJumpsuitFlannelBlackJeans
   category: Uniform
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformJumpsuitFlannelBlackJeans
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -2363,10 +3443,18 @@
   id: LoadoutUniformJumpsuitFlannelKhakis
   category: Uniform
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformJumpsuitFlannelKhakis
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement
@@ -2378,10 +3466,18 @@
   id: LoadoutUniformJumpsuitFlannelBlackKhakis
   category: Uniform
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingUniformJumpsuitFlannelBlackKhakis
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutUniformsCivilian
     - !type:CharacterDepartmentRequirement

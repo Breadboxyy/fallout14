@@ -52,7 +52,8 @@
     entries:
     - { id: N14WeaponLaserRifleCrude, slot: Primary, tier: 1 }
     - { id: N14WeaponRifle556CarbineOld, slot: Primary, tier: 1 }
-    - { id: N14WeaponLaserRifle, slot: Primary, tier: 2 }
+    # #Cythisiax Fixed - AER-9 dropped to tier 1 so every Knight incl Lancers can grab it
+    - { id: N14WeaponLaserRifle, slot: Primary, tier: 1 }
     - { id: N14WeaponRifle556Carbine, slot: Primary, tier: 2 }
     - { id: N14WeaponShotgunNeosteadBoS, slot: Primary, tier: 3 }
     - { id: N14WeaponPistol12mm, slot: Secondary, tier: 1 }

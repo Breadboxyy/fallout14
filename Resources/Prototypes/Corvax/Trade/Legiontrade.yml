@@ -551,9 +551,15 @@
     price: 30
   - proto: N14WeaponSMG10mmPipe
     price: 21
+  # #Cythisiax Fixed - empty mapped copy sells the same as the normal one
+  - proto: N14WeaponSMG10mmPipeEmpty
+    price: 21
   - proto: N14WeaponSMGPPSh41
     price: 28
   - proto: N14WeaponSMG12mmPipe
+    price: 15
+  # #Cythisiax Fixed - empty mapped copy sells the same as the normal one
+  - proto: N14WeaponSMG12mmPipeEmpty
     price: 15
   - proto: N14WeaponHMGcanadian
     price: 210
@@ -592,6 +598,9 @@
   - proto: N14WeaponShotgunAuto
     price: 38
   - proto: N14WeaponShotgunSawedOff
+    price: 16
+  # #Cythisiax Fixed - empty mapped copy sells the same as the normal one
+  - proto: N14WeaponShotgunSawedOffEmpty
     price: 16
   - proto: N14WeaponShotgunRiot
     price: 38
@@ -647,6 +656,9 @@
     price: 7
   - proto: N14WeaponRevolver10mm
     price: 9
+  # #Cythisiax Fixed - empty mapped copy sells the same as the normal one
+  - proto: N14WeaponRevolver10mmEmpty
+    price: 9
   - proto: N14WeaponRevolver44TribalUpgraded
     price: 22
   - proto: N14WeaponRevolverWebley
@@ -656,6 +668,9 @@
   - proto: N14WeaponPistol9mm
     price: 5
   - proto: N14WeaponPistol10mmPipe
+    price: 4
+  # #Cythisiax Fixed - empty mapped copy sells the same as the normal one
+  - proto: N14WeaponPistol10mmPipeEmpty
     price: 4
   - proto: N14WeaponPistol10mm
     price: 5

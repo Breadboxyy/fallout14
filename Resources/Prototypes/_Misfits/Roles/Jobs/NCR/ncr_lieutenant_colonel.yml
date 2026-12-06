@@ -2,6 +2,8 @@
 
 - type: job
   id: NCRLTCol
+  # #Cythisiax Added - faction leader, needs a linked Discord
+  requiresDiscordLink: true
   tier: NCRAOfficer # #Cythisiax Added - tier row in the job lists
   setPreference: true
   whitelisted: true

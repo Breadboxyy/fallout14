@@ -8,6 +8,8 @@
   id: MisfitsLoadoutHeadHeadMarlowHat
   category: Head
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterDepartmentRequirement
@@ -21,6 +23,8 @@
   id: MisfitsLoadoutHeadHeadSchlimmHat
   category: Head
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterDepartmentRequirement
@@ -34,6 +38,8 @@
   id: MisfitsLoadoutHeadHeadAHPhelmet
   category: Head
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterDepartmentRequirement
@@ -48,6 +54,8 @@
   id: MisfitsLoadoutOuterMarkedMenCombatTribalArmor
   category: Outer
   cost: 6
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterItemGroupRequirement
@@ -69,6 +77,8 @@
   id: MisfitsLoadoutOuterMarkedMenCombatPatrolArmor
   category: Outer
   cost: 6
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterItemGroupRequirement
@@ -92,6 +102,8 @@
   id: MisfitsLoadoutOuterHighwayPatrolJacket
   category: Outer
   cost: 2
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterItemGroupRequirement
@@ -107,6 +119,8 @@
   id: MisfitsLoadoutOuterMarlowGangOvercoat
   category: Outer
   cost: 2
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterItemGroupRequirement
@@ -122,6 +136,8 @@
   id: MisfitsLoadoutOuterGunfightersOvercoat
   category: Outer
   cost: 2
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterItemGroupRequirement
@@ -137,6 +153,8 @@
   id: MisfitsLoadoutOuterVegabondsVest
   category: Outer
   cost: 2
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterItemGroupRequirement
@@ -154,6 +172,8 @@
   id: MisfitsLoadoutOuterCombatTalon
   category: Outer
   cost: 6
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterItemGroupRequirement
@@ -168,6 +188,8 @@
   id: MisfitsLoadoutOuterCombatTalonDuster
   category: Outer
   cost: 6
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterItemGroupRequirement
@@ -184,8 +206,16 @@
   id: MisfitsLoadoutOuterDeadHorsesArmor
   category: Outer
   cost: 4
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutOuter
     - !type:CharacterDepartmentRequirement
@@ -199,8 +229,16 @@
   id: MisfitsLoadoutOuterDeadHorsesLightArmor
   category: Outer
   cost: 4
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutOuter
     - !type:CharacterDepartmentRequirement
@@ -214,8 +252,16 @@
   id: MisfitsLoadoutOuterSorrowsArmor
   category: Outer
   cost: 4
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutOuter
     - !type:CharacterDepartmentRequirement
@@ -229,8 +275,16 @@
   id: MisfitsLoadoutOuterRustwalkersArmor
   category: Outer
   cost: 4
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutOuter
     - !type:CharacterDepartmentRequirement
@@ -244,8 +298,16 @@
   id: MisfitsLoadoutOuterRustwalkersLightArmor
   category: Outer
   cost: 4
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutOuter
     - !type:CharacterDepartmentRequirement
@@ -305,8 +367,16 @@
   id: MisfitsLoadoutOuterWhiteLegsArmor
   category: Outer
   cost: 4
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutOuter
     - !type:CharacterDepartmentRequirement
@@ -322,6 +392,8 @@
   id: MisfitsLoadoutUniformADPUniform
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterItemGroupRequirement
@@ -337,6 +409,8 @@
   id: MisfitsLoadoutUniformMarlowdudsUniform
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterItemGroupRequirement
@@ -352,6 +426,8 @@
   id: MisfitsLoadoutUniformIkedudsUniform
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterItemGroupRequirement
@@ -367,6 +443,8 @@
   id: MisfitsLoadoutUniformHelendudsUniform
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterItemGroupRequirement
@@ -382,6 +460,8 @@
   id: MisfitsLoadoutUniformMasondudsUniform
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterItemGroupRequirement
@@ -397,6 +477,8 @@
   id: MisfitsLoadoutUniformSchlimmUniform
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterItemGroupRequirement
@@ -412,8 +494,16 @@
   id: MisfitsLoadoutUniformDeadHorsesUniform
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutUniform
     - !type:CharacterDepartmentRequirement
@@ -427,8 +517,16 @@
   id: MisfitsLoadoutUniformSorrowsUniform
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutUniform
     - !type:CharacterDepartmentRequirement
@@ -442,8 +540,16 @@
   id: MisfitsLoadoutUniformRustwalkersUniform
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutUniform
     - !type:CharacterDepartmentRequirement
@@ -458,8 +564,16 @@
   id: MisfitsLoadoutUniformWhiteLegsUniform
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutUniform
     - !type:CharacterDepartmentRequirement
@@ -474,6 +588,8 @@
   id: MisfitsLoadoutUniformHospitaller
   category: Uniform
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterItemGroupRequirement
@@ -489,6 +605,8 @@
   id: MisfitsNeckHospitallerShemagh
   category: Neck
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterItemGroupRequirement

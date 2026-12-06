@@ -5,6 +5,12 @@
    exclusive: true
    customColorTint: true
    requirements:
+   # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+   - !type:CharacterSpeciesRequirement
+     inverted: true
+     species:
+     - SuperMutant
+     - Nightkin
    - !type:CharacterItemGroupRequirement
     group: N14LoadoutNeck
    - !type:CharacterDepartmentRequirement

@@ -124,6 +124,8 @@
   id: LoadoutMaskBoSMidwestLiner
   category: Mask
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterJobRequirement
@@ -150,6 +152,8 @@
   id: LoadoutMaskBoSMidwestLinerBlack
   category: Mask
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterJobRequirement
@@ -176,6 +180,8 @@
   id: LoadoutMaskBoSMidwestLinerElite
   category: Mask
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   requirements:
     - !type:CharacterJobRequirement

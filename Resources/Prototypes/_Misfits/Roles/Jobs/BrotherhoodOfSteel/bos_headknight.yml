@@ -52,6 +52,8 @@
 #Misfits Change /Add/: New consolidated Brotherhood Head Knight job.
 - type: job
   id: BoSHeadKnight
+  # #Cythisiax Added - faction leader, needs a linked Discord
+  requiresDiscordLink: true
   tier: BoSKnights # #Cythisiax Added - tier row in the job lists
   setPreference: true
   hideWithoutJobWhitelist: false # #Misfits Tweak - BoS Heads not whitelisted

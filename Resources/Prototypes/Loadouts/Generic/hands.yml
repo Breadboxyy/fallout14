@@ -8,6 +8,12 @@
   items:
     - ClothingHandsGlovesColorWhite
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutGloves
     - !type:CharacterSpeciesRequirement # Use the envirogloves that use the same sprite instead.
@@ -19,6 +25,8 @@
   id: LoadoutHandsColorYellowBudget
   category: Hands
   cost: 3
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   canBeHeirloom: true
   requirements:
@@ -34,10 +42,18 @@
   id: LoadoutHandsGlovesLeather
   category: Hands
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingHandsGlovesLeather
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutGloves
 
@@ -45,11 +61,19 @@
   id: LoadoutHandsGlovesPowerglove
   category: Hands
   cost: 1
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   canBeHeirloom: true
   items:
     - ClothingHandsGlovesPowerglove
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutGloves
 
@@ -57,10 +81,18 @@
   id: LoadoutHandsGlovesRobohands
   category: Hands
   cost: 0
+  # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+  customColorTint: true
   exclusive: true
   items:
     - ClothingHandsGlovesRobohands
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutGloves
 
@@ -73,6 +105,12 @@
   items:
     - ClothingHandsGlovesFingerlessWhite
   requirements:
+    # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+    - !type:CharacterSpeciesRequirement
+      inverted: true
+      species:
+      - SuperMutant
+      - Nightkin
     - !type:CharacterItemGroupRequirement
       group: LoadoutGloves
     - !type:CharacterSpeciesRequirement

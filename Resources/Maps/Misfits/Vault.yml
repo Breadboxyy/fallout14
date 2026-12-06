@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 11/23/2026 09:18:57
-  entityCount: 37754
+  entityCount: 37755
 maps:
 - 1
 grids:
@@ -87322,6 +87322,18 @@ entities:
       canCrush: False
     missingComponents:
     - Destructible
+- proto: MisfitsDoorVaultExteriorButton
+  entities:
+  - uid: 37755
+    components:
+    - type: Transform
+      parent: 2
+      pos: 25.5,-9.5
+    - type: DeviceLinkSource
+      linkedPorts:
+        14334:
+        - - Pressed
+          - Toggle
 - proto: MisfitsDoorVaultExteriorControls
   entities:
   - uid: 11483
@@ -110994,6 +111006,7 @@ entities:
       - Toggle
       links:
       - 14337
+      - 37755
 - proto: N14DoorVaultControls
   entities:
   - uid: 14335

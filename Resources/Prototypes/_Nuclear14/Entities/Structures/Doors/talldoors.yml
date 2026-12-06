@@ -478,6 +478,8 @@
     allowedSourcePrototypes:
     - N14DoorVaultControls
     - N14DoorVaultControlsLocked
+    # #Cythisiax Added - lets mappers link the new outside vault button too
+    - MisfitsDoorVaultExteriorButton
   - type: DeviceNetwork
     deviceNetId: Wireless
     receiveFrequencyId: BasicDevice

@@ -95425,7 +95425,7 @@ entities:
       canCollide: False
       angularDamping: 0
     - type: InsideEntityStorage
-- proto: N14WeaponTurretRobot
+- proto: N14WeaponTurretEnclaveSecureArea
   entities:
   - uid: 242
     components:

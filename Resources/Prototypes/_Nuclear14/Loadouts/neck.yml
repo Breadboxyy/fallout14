@@ -5,6 +5,12 @@
    exclusive: true
    customColorTint: true
    requirements:
+     # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+     - !type:CharacterSpeciesRequirement
+       inverted: true
+       species:
+       - SuperMutant
+       - Nightkin
      - !type:CharacterDepartmentRequirement
        inverted: true
        departments:
@@ -27,6 +33,12 @@
    exclusive: true
    customColorTint: true
    requirements:
+     # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+     - !type:CharacterSpeciesRequirement
+       inverted: true
+       species:
+       - SuperMutant
+       - Nightkin
      - !type:CharacterDepartmentRequirement
         inverted: true
         departments:
@@ -46,6 +58,8 @@
    id: MisfitsNeckTownNewCanaanShemagh
    category: Neck
    cost: 0
+   # #Cythisiax Added - lets players pick a paint colour for this in the lobby
+   customColorTint: true
    requirements:
    - !type:CharacterItemGroupRequirement
      group: N14LoadoutNeck
@@ -63,6 +77,12 @@
    exclusive: true
    customColorTint: true
    requirements:
+     # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+     - !type:CharacterSpeciesRequirement
+       inverted: true
+       species:
+       - SuperMutant
+       - Nightkin
      - !type:CharacterItemGroupRequirement
        group: N14LoadoutNeck
      - !type:CharacterJobRequirement # Forge-Change
@@ -81,6 +101,12 @@
    exclusive: true
    customColorTint: true
    requirements:
+     # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+     - !type:CharacterSpeciesRequirement
+       inverted: true
+       species:
+       - SuperMutant
+       - Nightkin
      - !type:CharacterItemGroupRequirement
        group: N14LoadoutNeck
      - !type:CharacterJobRequirement # Forge-Change
@@ -99,6 +125,12 @@
    exclusive: true
    customColorTint: true
    requirements:
+     # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+     - !type:CharacterSpeciesRequirement
+       inverted: true
+       species:
+       - SuperMutant
+       - Nightkin
      - !type:CharacterDepartmentRequirement
         inverted: true
         departments:
@@ -121,6 +153,12 @@
    exclusive: true
    customColorTint: true
    requirements:
+     # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+     - !type:CharacterSpeciesRequirement
+       inverted: true
+       species:
+       - SuperMutant
+       - Nightkin
      - !type:CharacterDepartmentRequirement
         inverted: true
         departments:
@@ -143,6 +181,12 @@
    exclusive: true
    customColorTint: true
    requirements:
+     # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+     - !type:CharacterSpeciesRequirement
+       inverted: true
+       species:
+       - SuperMutant
+       - Nightkin
      - !type:CharacterDepartmentRequirement
         inverted: true
         departments:
@@ -165,6 +209,12 @@
    exclusive: true
    customColorTint: true
    requirements:
+     # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+     - !type:CharacterSpeciesRequirement
+       inverted: true
+       species:
+       - SuperMutant
+       - Nightkin
      - !type:CharacterItemGroupRequirement
        group: N14LoadoutNeck
      - !type:CharacterJobRequirement # Forge-Change
@@ -183,6 +233,12 @@
    exclusive: true
    customColorTint: true
    requirements:
+     # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+     - !type:CharacterSpeciesRequirement
+       inverted: true
+       species:
+       - SuperMutant
+       - Nightkin
      - !type:CharacterItemGroupRequirement
        group: N14LoadoutNeck
      - !type:CharacterJobRequirement # Forge-Change
@@ -201,6 +257,12 @@
    exclusive: true
    customColorTint: true
    requirements:
+     # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+     - !type:CharacterSpeciesRequirement
+       inverted: true
+       species:
+       - SuperMutant
+       - Nightkin
      - !type:CharacterItemGroupRequirement
        group: N14LoadoutNeck
      - !type:CharacterJobRequirement # Forge-Change
@@ -219,6 +281,12 @@
    exclusive: true
    customColorTint: true
    requirements:
+     # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+     - !type:CharacterSpeciesRequirement
+       inverted: true
+       species:
+       - SuperMutant
+       - Nightkin
      - !type:CharacterItemGroupRequirement
        group: N14LoadoutNeck
      - !type:CharacterJobRequirement # Forge-Change
@@ -237,6 +305,12 @@
    exclusive: true
    customColorTint: true
    requirements:
+     # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+     - !type:CharacterSpeciesRequirement
+       inverted: true
+       species:
+       - SuperMutant
+       - Nightkin
      - !type:CharacterItemGroupRequirement
        group: N14LoadoutNeck
      - !type:CharacterJobRequirement # Forge-Change
@@ -255,6 +329,12 @@
    exclusive: true
    customColorTint: true
    requirements:
+     # #Cythisiax Fixed - super mutants cant wear human clothes here so hide it
+     - !type:CharacterSpeciesRequirement
+       inverted: true
+       species:
+       - SuperMutant
+       - Nightkin
      - !type:CharacterItemGroupRequirement
        group: N14LoadoutNeck
    items:
