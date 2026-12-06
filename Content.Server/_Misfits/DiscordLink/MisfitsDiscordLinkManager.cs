@@ -145,6 +145,13 @@ public sealed class MisfitsDiscordLinkManager
     {
         var now = _timing.RealTime;
 
+        // #Cythisiax Added - forget old wrong tries so the list doesn't keep growing
+        foreach (var (oldId, old) in _badTries.ToList())
+        {
+            if (now - old.Since > BadTryWindow)
+                _badTries.Remove(oldId);
+        }
+
         // #Cythisiax Added - too many wrong codes from this Discord account lately, make them wait
         if (_badTries.TryGetValue(discordId, out var tries))
         {
@@ -169,6 +176,15 @@ public sealed class MisfitsDiscordLinkManager
         var userId = entry.User;
         try
         {
+            // #Cythisiax Added - a game account already linked to a different Discord can't quietly move over,
+            // or the old Discord's rank would stay stuck on this account. Staff unlink it first
+            var current = await _db.GetPlayerDiscordIdAsync(userId);
+            if (!string.IsNullOrWhiteSpace(current) && current != discordId)
+            {
+                _codes[code] = entry; // give the code back, it's still good once staff unlink the old one
+                return (false, "That game account is already linked to a different Discord. Ask staff to unlink it first.", null);
+            }
+
             await _db.SetPlayerDiscordIdAsync(userId, discordId);
         }
         catch (InvalidOperationException)
@@ -191,7 +207,7 @@ public sealed class MisfitsDiscordLinkManager
         await SyncSupporterFromRoles(userId, roles, name);
 
         // #Cythisiax Added - their Discord staff or rep role sets their admin rank right away, that also reloads their powers
-        var rankChanged = await _roleSync.SyncAsync(userId, roles);
+        var (_, rankChanged) = await _roleSync.SyncAsync(userId, roles);
 
         if (_player.TryGetSessionById(userId, out var session))
         {
@@ -209,19 +225,20 @@ public sealed class MisfitsDiscordLinkManager
 
     /// <summary>
     /// Codsworth sends a linked member's Discord roles whenever they change, so supporter perks stay right.
-    /// False when that Discord account isn't linked to anyone.
+    /// Null when that Discord account isn't linked to anyone, false when the rank sync failed.
     /// </summary>
-    public async Task<bool> SyncRolesForDiscord(string discordId, IReadOnlyCollection<string> roles)
+    // #Cythisiax Changed - says when the sync failed, so Codsworth can try again instead of thinking it worked
+    public async Task<bool?> SyncRolesForDiscord(string discordId, IReadOnlyCollection<string> roles)
     {
         if (await _db.GetUserIdByDiscordIdAsync(discordId) is not { } userId)
-            return false;
+            return null;
 
         await SyncSupporterFromRoles(userId, roles, await NameOf(userId));
 
         // #Cythisiax Added - keeps their admin rank and rep whitelists right too
-        await _roleSync.SyncAsync(userId, roles);
+        var (ok, _) = await _roleSync.SyncAsync(userId, roles);
 
-        return true;
+        return ok;
     }
 
     private async void OnPlayerStatusChanged(object? sender, SessionStatusEventArgs args)
@@ -237,7 +254,8 @@ public sealed class MisfitsDiscordLinkManager
             if (args.NewStatus == SessionStatus.Connected)
             {
                 var discordId = await _db.GetPlayerDiscordIdAsync(args.Session.UserId);
-                if (!string.IsNullOrWhiteSpace(discordId))
+                // #Cythisiax Changed - skip it if they already left while the database was answering
+                if (!string.IsNullOrWhiteSpace(discordId) && args.Session.Status != SessionStatus.Disconnected)
                     _linked.Add(args.Session.UserId);
 
                 Send(args.Session.UserId, IsLinked(args.Session.UserId));

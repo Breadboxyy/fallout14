@@ -46,6 +46,7 @@ public sealed class DiscordRoleSyncManager
     // which whitelists this sync handed out, so taking a rep role away only takes back what we gave
     // and never touches a whitelist someone earned another way
     private static readonly ResPath GrantedPath = new("/ft14/rep_whitelists.json");
+    private static readonly ResPath GrantedTempPath = new("/ft14/rep_whitelists.json.tmp"); // #Cythisiax Added - saves go here first
 
     private ISawmill _sawmill = default!;
     private SyncConfig _config = new();
@@ -55,6 +56,24 @@ public sealed class DiscordRoleSyncManager
 
     // only one sync or clean up runs at a time, so two of them can't trip over each other
     private readonly SemaphoreSlim _lock = new(1, 1);
+
+    // #Cythisiax Added - the clean up also runs on a timer, so a rank changed by hand in the panel gets put back
+    // within a few minutes instead of waiting for someone's Discord roles to change
+    private static readonly TimeSpan CleanUpEvery = TimeSpan.FromMinutes(5);
+    private readonly CancellationTokenSource _cleanUpTimer = new();
+    private bool _cleanUpRunning;
+
+    /// <summary>True when the sync is running with a valid rules file.</summary>
+    public bool Enabled => _enabled;
+
+    /// <summary>
+    /// #Cythisiax Added - true for the one host account. The host always keeps the Host rank and never
+    /// needs a Discord link to get their powers, so they can always fix things from inside the game.
+    /// </summary>
+    public bool IsHost(NetUserId userId)
+    {
+        return _enabled && userId.UserId == _hostUser;
+    }
 
     public void Initialize()
     {
@@ -69,10 +88,18 @@ public sealed class DiscordRoleSyncManager
 
         // tidy the ranks right away so the panel shows the right ones from the start
         CleanUpAtStartup();
+
+        // #Cythisiax Added - and again every few minutes after that
+        Robust.Shared.Timing.Timer.SpawnRepeating(CleanUpEvery, CleanUpAtStartup, _cleanUpTimer.Token);
     }
 
     private async void CleanUpAtStartup()
     {
+        // #Cythisiax Added - if the last one is still going, skip this tick instead of piling them up
+        if (_cleanUpRunning)
+            return;
+
+        _cleanUpRunning = true;
         await _lock.WaitAsync();
         try
         {
@@ -85,17 +112,20 @@ public sealed class DiscordRoleSyncManager
         finally
         {
             _lock.Release();
+            _cleanUpRunning = false;
         }
     }
 
     /// <summary>
     /// Sets a linked player's admin rank and rep whitelists from their Discord role ids.
-    /// Runs on the main thread. True when their admin rank changed.
+    /// Runs on the main thread. Ok is false when the sync failed, so Codsworth knows to try again.
+    /// Changed is true when their admin rank changed.
     /// </summary>
-    public async Task<bool> SyncAsync(NetUserId userId, IReadOnlyCollection<string> roleIds)
+    // #Cythisiax Changed - gives back whether it worked too, it used to only say if the rank changed
+    public async Task<(bool Ok, bool Changed)> SyncAsync(NetUserId userId, IReadOnlyCollection<string> roleIds)
     {
         if (!_enabled)
-            return false;
+            return (true, false);
 
         await _lock.WaitAsync();
         try
@@ -106,9 +136,11 @@ public sealed class DiscordRoleSyncManager
             var roles = roleIds.Select(r => r.Trim()).ToHashSet();
 
             // staff ranks go top to bottom in the rules, the first one they have wins.
-            // The Host rank is skipped for everyone but the host account
-            var staff = _config.StaffRanks.FirstOrDefault(s =>
-                roles.Contains(s.RoleId) && (!IsHostRank(s.Name) || userId.UserId == _hostUser));
+            // The Host rank is skipped for everyone but the host account.
+            // #Cythisiax Changed - the host always gets the Host rank, whatever their Discord roles say
+            var staff = userId.UserId == _hostUser
+                ? _config.StaffRanks.First(s => IsHostRank(s.Name))
+                : _config.StaffRanks.FirstOrDefault(s => roles.Contains(s.RoleId) && !IsHostRank(s.Name));
 
             var reps = _config.RepFactions.Where(f => roles.Contains(f.RoleId)).ToList();
 
@@ -118,13 +150,13 @@ public sealed class DiscordRoleSyncManager
             if (changed && _player.TryGetSessionById(userId, out var session))
                 _admin.ReloadAdmin(session);
 
-            return changed;
+            return (true, changed);
         }
         catch (Exception ex)
         {
-            // never let a sync problem break linking, just log it and try again on the next role change
+            // never let a sync problem break linking, just log it. Codsworth tries again on its next resync
             _sawmill.Error($"Discord role sync failed for {userId}: {ex}");
-            return false;
+            return (false, false);
         }
         finally
         {
@@ -232,9 +264,18 @@ public sealed class DiscordRoleSyncManager
         {
             if (!keep.Contains(rank.Id))
             {
-                // hand made rank, Discord is the only way to get a rank now. Admins on it just lose the rank
-                await _db.RemoveAdminRankAsync(rank.Id);
-                _sawmill.Info($"Deleted the {rank.Name} admin rank, it isn't a Discord rank.");
+                // hand made rank, Discord is the only way to get a rank now. Admins on it just lose the rank.
+                // #Cythisiax Changed - one failed delete doesn't stop the rest of the clean up
+                try
+                {
+                    await _db.RemoveAdminRankAsync(rank.Id);
+                    _sawmill.Info($"Deleted the {rank.Name} admin rank, it isn't a Discord rank.");
+                }
+                catch (Exception ex)
+                {
+                    _sawmill.Error($"Couldn't delete the {rank.Name} admin rank: {ex.Message}");
+                }
+
                 continue;
             }
 
@@ -272,16 +313,46 @@ public sealed class DiscordRoleSyncManager
             }
         }
 
+        var hostSeen = false;
         foreach (var (admin, lastName) in admins)
         {
             var isHost = admin.UserId == _hostUser;
 
-            // not on a Discord rank, or on the Host rank without being the host, so no admin spot at all
-            if (admin.AdminRankId is not { } id || !keep.Contains(id) || (id == hostRankId && !isHost))
+            // #Cythisiax Added - the host's spot is never deleted. If it's on some other rank it gets moved to Host
+            if (isHost)
             {
-                await _db.RemoveAdminAsync(new NetUserId(admin.UserId));
-                reload.Add(admin.UserId);
-                _sawmill.Info($"Removed the admin spot of {lastName ?? admin.UserId.ToString()}, it didn't come from Discord.");
+                hostSeen = true;
+                if (admin.AdminRankId != hostRankId)
+                {
+                    await _db.UpdateAdminAsync(new Admin
+                    {
+                        UserId = admin.UserId,
+                        Title = admin.Title,
+                        AdminRankId = hostRankId,
+                        Flags = admin.Flags.Select(f => new AdminFlag { Flag = f.Flag, Negative = f.Negative }).ToList(),
+                    });
+                    reload.Add(admin.UserId);
+                    _sawmill.Info($"Put the host account on the {_config.HostRank} rank.");
+                }
+
+                continue;
+            }
+
+            // not on a Discord rank, or on the Host rank without being the host, so no admin spot at all
+            if (admin.AdminRankId is not { } id || !keep.Contains(id) || id == hostRankId)
+            {
+                // #Cythisiax Changed - one failed removal doesn't stop the rest of the clean up
+                try
+                {
+                    await _db.RemoveAdminAsync(new NetUserId(admin.UserId));
+                    reload.Add(admin.UserId);
+                    _sawmill.Info($"Removed the admin spot of {lastName ?? admin.UserId.ToString()}, it didn't come from Discord.");
+                }
+                catch (Exception ex)
+                {
+                    _sawmill.Error($"Couldn't remove the admin spot of {lastName ?? admin.UserId.ToString()}: {ex.Message}");
+                }
+
                 continue;
             }
 
@@ -301,6 +372,19 @@ public sealed class DiscordRoleSyncManager
                 reload.Add(admin.UserId);
                 _sawmill.Warning($"Took HOST off {lastName ?? admin.UserId.ToString()}, only the host account gets it.");
             }
+        }
+
+        // #Cythisiax Added - the host always has a spot on the Host rank, even before they link
+        if (!hostSeen)
+        {
+            await _db.AddAdminAsync(new Admin
+            {
+                UserId = _hostUser,
+                AdminRankId = hostRankId,
+                Flags = new List<AdminFlag>(),
+            });
+            reload.Add(_hostUser);
+            _sawmill.Info($"Gave the host account the {_config.HostRank} rank.");
         }
 
         foreach (var user in reload)
@@ -334,32 +418,52 @@ public sealed class DiscordRoleSyncManager
                 if (await _db.IsJobWhitelisted(userId.UserId, job))
                     continue;
 
-                await _jobWhitelist.AddWhitelistAsync(userId, job);
+                // #Cythisiax Changed - write it down as ours BEFORE giving it, so a crash halfway can't leave a
+                // whitelist we gave but forgot about. If giving it fails we only cross it off when it really isn't there
                 granted.Add(job);
+                StoreGranted(userId, granted);
                 dirty = true;
+                try
+                {
+                    await _jobWhitelist.AddWhitelistAsync(userId, job);
+                }
+                catch
+                {
+                    if (!await _db.IsJobWhitelisted(userId.UserId, job))
+                    {
+                        granted.Remove(job);
+                        StoreGranted(userId, granted);
+                    }
+
+                    throw;
+                }
             }
 
             foreach (var job in granted.Where(j => !wanted.Contains(j)).ToList())
             {
+                // taken off the database first, crossed off our list after, so a failure keeps it on the list to retry
                 await _jobWhitelist.RemoveWhitelistAsync(userId, job);
                 granted.Remove(job);
+                StoreGranted(userId, granted);
                 dirty = true;
             }
         }
         finally
         {
-            // save whatever did go through, even if a later one failed
             if (dirty)
-            {
-                if (granted.Count == 0)
-                    _granted.Remove(userId.UserId);
-                else
-                    _granted[userId.UserId] = granted;
-
-                SaveGranted();
                 _sawmill.Info($"Rep whitelists for {userId} are now {string.Join(", ", granted)}.");
-            }
         }
+    }
+
+    // #Cythisiax Added - updates our list of given whitelists for one player and saves it straight away
+    private void StoreGranted(NetUserId userId, HashSet<string> granted)
+    {
+        if (granted.Count == 0)
+            _granted.Remove(userId.UserId);
+        else
+            _granted[userId.UserId] = granted;
+
+        SaveGranted();
     }
 
     // every whitelisted job in that faction's departments. Super mutant and robot jobs show up in lots of
@@ -454,6 +558,26 @@ public sealed class DiscordRoleSyncManager
                 return;
             }
 
+            // #Cythisiax Added - an empty or broken rank list would make the clean up delete every rank and admin,
+            // so refuse to run unless the list has ranks and the Host rank is one of them
+            if (config.StaffRanks.Count == 0)
+            {
+                _sawmill.Error($"{ConfigPath} has no staff ranks, Discord role sync is off.");
+                return;
+            }
+
+            if (!config.StaffRanks.Any(s => string.Equals(s.Name, config.HostRank, StringComparison.OrdinalIgnoreCase)))
+            {
+                _sawmill.Error($"{ConfigPath} doesn't list the {config.HostRank} rank in its staff ranks, Discord role sync is off.");
+                return;
+            }
+
+            if (string.Equals(config.RepRank, config.HostRank, StringComparison.OrdinalIgnoreCase))
+            {
+                _sawmill.Error($"{ConfigPath} uses the {config.HostRank} rank as the rep rank, Discord role sync is off.");
+                return;
+            }
+
             _config = config;
             _hostUser = host;
             _enabled = true;
@@ -468,12 +592,18 @@ public sealed class DiscordRoleSyncManager
 
     private void LoadGranted()
     {
-        if (!_res.UserData.Exists(GrantedPath))
-            return;
+        // #Cythisiax Added - a crash in the middle of a save can leave only the spare copy, read that instead
+        var path = GrantedPath;
+        if (!_res.UserData.Exists(path))
+        {
+            path = GrantedTempPath;
+            if (!_res.UserData.Exists(path))
+                return;
+        }
 
         try
         {
-            using var reader = _res.UserData.OpenText(GrantedPath);
+            using var reader = _res.UserData.OpenText(path);
             _granted = JsonSerializer.Deserialize<Dictionary<Guid, HashSet<string>>>(reader.ReadToEnd()) ?? new();
         }
         catch (Exception ex)
@@ -487,8 +617,17 @@ public sealed class DiscordRoleSyncManager
         try
         {
             _res.UserData.CreateDir(ConfigDir);
-            using var writer = _res.UserData.OpenWriteText(GrantedPath);
-            writer.Write(JsonSerializer.Serialize(_granted, new JsonSerializerOptions { WriteIndented = true }));
+
+            // #Cythisiax Changed - written to a spare file first and swapped in, so a crash mid save can't wipe the list
+            var temp = GrantedTempPath;
+            using (var writer = _res.UserData.OpenWriteText(temp))
+            {
+                writer.Write(JsonSerializer.Serialize(_granted, new JsonSerializerOptions { WriteIndented = true }));
+            }
+
+            if (_res.UserData.Exists(GrantedPath))
+                _res.UserData.Delete(GrantedPath);
+            _res.UserData.Rename(temp, GrantedPath);
         }
         catch (Exception ex)
         {

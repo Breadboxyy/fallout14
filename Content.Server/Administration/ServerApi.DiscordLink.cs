@@ -66,9 +66,17 @@ public sealed partial class ServerApi
 
         await RunOnMainThread(async () =>
         {
-            if (!await _discordLink.SyncRolesForDiscord(discordId, body.Roles ?? []))
+            var result = await _discordLink.SyncRolesForDiscord(discordId, body.Roles ?? []);
+            if (result == null)
             {
                 await context.RespondJsonAsync(new { Error = "Not linked" }, HttpStatusCode.NotFound);
+                return;
+            }
+
+            // #Cythisiax Added - the rank sync failed, a 500 tells Codsworth it didn't land so it tries again later
+            if (result == false)
+            {
+                await context.RespondJsonAsync(new { Error = "Role sync failed" }, HttpStatusCode.InternalServerError);
                 return;
             }
 
