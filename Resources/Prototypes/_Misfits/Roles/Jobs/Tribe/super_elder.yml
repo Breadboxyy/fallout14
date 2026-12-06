@@ -6,6 +6,7 @@
 - type: job
   id: SuperElder
   setPreference: true
+  whitelisted: true # #Cythisiax Added - the Elder is a whitelisted role now, Willower reps hand it out
   jobWhitelistBypassesRoleTimers: true
   weight: 50
   showBorder: true

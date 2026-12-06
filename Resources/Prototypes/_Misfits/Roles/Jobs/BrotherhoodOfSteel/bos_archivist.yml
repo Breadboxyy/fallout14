@@ -1,6 +1,7 @@
 - type: job
   id: BoSArchivist
   setPreference: true
+  whitelisted: true # #Cythisiax Added - it already hid without a whitelist but never actually needed one
   hideWithoutJobWhitelist: true # Whitelist only role for records management
   hideIfPlaytimeRequirementsNotMet: false # #Misfits Tweak - all jobs visible in selection
   jobWhitelistBypassesRoleTimers: true # #Misfits Change
