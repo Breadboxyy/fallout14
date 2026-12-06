@@ -58,6 +58,27 @@ public sealed class JobWhitelistManager : IPostInjectInit
             SendJobWhitelist(session);
     }
 
+    // #Cythisiax Added - same as AddWhitelist and RemoveWhitelist but they wait for the database,
+    // so the Discord rep sync knows the write really went through before it writes that down
+    public async Task AddWhitelistAsync(NetUserId player, ProtoId<JobPrototype> job)
+    {
+        await _db.AddJobWhitelist(player, job);
+        _whitelists.GetValueOrDefault(player)?.Add(job);
+
+        if (_player.TryGetSessionById(player, out var session))
+            SendJobWhitelist(session);
+    }
+
+    // #Cythisiax Added - see AddWhitelistAsync
+    public async Task RemoveWhitelistAsync(NetUserId player, ProtoId<JobPrototype> job)
+    {
+        await _db.RemoveJobWhitelist(player, job);
+        _whitelists.GetValueOrDefault(player)?.Remove(job);
+
+        if (_player.TryGetSessionById(player, out var session))
+            SendJobWhitelist(session);
+    }
+
     public bool IsAllowed(ICommonSession session, ProtoId<JobPrototype> job)
     {
         if (!_config.GetCVar(CCVars.GameRoleWhitelist))

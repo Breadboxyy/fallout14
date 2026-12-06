@@ -2,6 +2,7 @@
 // A player presses Link Discord in the lobby and gets a short code, types /link CODE in the Discord,
 // and Codsworth posts the code here with their Discord id and roles. Roles also come in whenever they change
 // so supporter perks stay in step. Same admin.api_token check as the rest of the server API.
+// The role ids also set admin ranks and faction rep whitelists, see DiscordRoleSyncManager.
 using System.Collections.Generic;
 using System.Net;
 using System.Net.Http;
@@ -27,15 +28,18 @@ public sealed partial class ServerApi
         if (body == null)
             return;
 
-        if (string.IsNullOrWhiteSpace(body.Code) || !ulong.TryParse(body.DiscordId, out _))
+        if (string.IsNullOrWhiteSpace(body.Code) || !ulong.TryParse(body.DiscordId, out var discordNum))
         {
             await context.RespondJsonAsync(new { Error = "Missing code or Discord id" }, HttpStatusCode.BadRequest);
             return;
         }
 
+        // the same id always saves the same way, so "0123" and "123" can't count as two accounts
+        var discordId = discordNum.ToString();
+
         await RunOnMainThread(async () =>
         {
-            var (ok, message, userId) = await _discordLink.TryRedeemCode(body.Code, body.DiscordId, body.Roles ?? []);
+            var (ok, message, userId) = await _discordLink.TryRedeemCode(body.Code, discordId, body.Roles ?? []);
             if (!ok)
             {
                 await context.RespondJsonAsync(new { Error = message }, HttpStatusCode.Conflict);
@@ -52,15 +56,17 @@ public sealed partial class ServerApi
         if (body == null)
             return;
 
-        if (!ulong.TryParse(body.DiscordId, out _))
+        if (!ulong.TryParse(body.DiscordId, out var discordNum))
         {
             await context.RespondJsonAsync(new { Error = "Missing Discord id" }, HttpStatusCode.BadRequest);
             return;
         }
 
+        var discordId = discordNum.ToString();
+
         await RunOnMainThread(async () =>
         {
-            if (!await _discordLink.SyncRolesForDiscord(body.DiscordId, body.Roles ?? []))
+            if (!await _discordLink.SyncRolesForDiscord(discordId, body.Roles ?? []))
             {
                 await context.RespondJsonAsync(new { Error = "Not linked" }, HttpStatusCode.NotFound);
                 return;

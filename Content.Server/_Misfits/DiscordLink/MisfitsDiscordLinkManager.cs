@@ -13,6 +13,7 @@ using Content.Server.Administration.Managers;
 using Content.Server.Chat.Managers;
 using Content.Server.Database;
 using Content.Server._Misfits.Supporter;
+using Content.Server._ft14.DiscordLink; // #Cythisiax Added - Discord roles to admin ranks and rep whitelists
 using Content.Shared.CCVar;
 using Content.Shared._Misfits.DiscordLink;
 using Content.Shared._Misfits.Supporter; // #Cythisiax Add - Patreon supporter tier
@@ -37,6 +38,7 @@ public sealed class MisfitsDiscordLinkManager
     [Dependency] private readonly IResourceManager _res = default!;
     [Dependency] private readonly IChatManager _chat = default!;
     [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private readonly DiscordRoleSyncManager _roleSync = default!; // #Cythisiax Added - Discord roles to admin ranks and rep whitelists
 
     private static readonly ResPath SupporterRoleMappingsPath = new("/_Misfits/Supporter/discord_role_mappings.json");
 
@@ -52,6 +54,11 @@ public sealed class MisfitsDiscordLinkManager
 
     // codes waiting for Codsworth, code to player and when it runs out
     private readonly Dictionary<string, (NetUserId User, TimeSpan Expires)> _codes = new();
+
+    // #Cythisiax Added - wrong code tries per Discord account, so nobody can just guess codes over and over
+    private readonly Dictionary<string, (int Count, TimeSpan Since)> _badTries = new();
+    private const int MaxBadTries = 5;
+    private static readonly TimeSpan BadTryWindow = TimeSpan.FromMinutes(10);
 
     /// <summary>Fires on the main thread when a player finishes linking.</summary>
     public event Action<NetUserId>? Linked;
@@ -70,6 +77,7 @@ public sealed class MisfitsDiscordLinkManager
         _net.RegisterNetMessage<MsgMisfitsDiscordLinkStatus>();
 
         _player.PlayerStatusChanged += OnPlayerStatusChanged;
+        _roleSync.Initialize(); // #Cythisiax Added - Discord roles to admin ranks and rep whitelists
     }
 
     /// <summary>True when this player has a Discord account linked. Only known for players who joined this round.</summary>
@@ -135,12 +143,28 @@ public sealed class MisfitsDiscordLinkManager
     /// </summary>
     public async Task<(bool Ok, string Message, NetUserId? UserId)> TryRedeemCode(string code, string discordId, IReadOnlyCollection<string> roles)
     {
+        var now = _timing.RealTime;
+
+        // #Cythisiax Added - too many wrong codes from this Discord account lately, make them wait
+        if (_badTries.TryGetValue(discordId, out var tries))
+        {
+            if (now - tries.Since > BadTryWindow)
+                _badTries.Remove(discordId);
+            else if (tries.Count >= MaxBadTries)
+                return (false, "Too many wrong codes. Wait a few minutes and try again.", null);
+        }
+
         code = code.Trim().ToUpperInvariant();
-        if (!_codes.TryGetValue(code, out var entry) || entry.Expires <= _timing.RealTime)
+        if (!_codes.TryGetValue(code, out var entry) || entry.Expires <= now)
         {
             _codes.Remove(code);
+            var bad = _badTries.GetValueOrDefault(discordId, (0, now));
+            _badTries[discordId] = (bad.Count + 1, bad.Since);
             return (false, "That code is wrong or ran out. Press Link Discord in the game lobby for a new one.", null);
         }
+
+        // #Cythisiax Fixed - take the code out before waiting on the database, so the same code can't be used twice at once
+        _codes.Remove(code);
 
         var userId = entry.User;
         try
@@ -151,8 +175,14 @@ public sealed class MisfitsDiscordLinkManager
         {
             return (false, "That Discord account is already linked to another game account. Ask staff if this is wrong.", null);
         }
+        catch
+        {
+            // something else went wrong, give the code back so they can try again
+            _codes[code] = entry;
+            throw;
+        }
 
-        _codes.Remove(code);
+        _badTries.Remove(discordId);
         _linked.Add(userId);
 
         var name = await NameOf(userId);
@@ -160,13 +190,17 @@ public sealed class MisfitsDiscordLinkManager
 
         await SyncSupporterFromRoles(userId, roles, name);
 
+        // #Cythisiax Added - their Discord staff or rep role sets their admin rank right away, that also reloads their powers
+        var rankChanged = await _roleSync.SyncAsync(userId, roles);
+
         if (_player.TryGetSessionById(userId, out var session))
         {
             Send(userId, linked: true);
             _chat.DispatchServerMessage(session, Loc.GetString("discord-link-done-message"));
 
             // admins waiting on a link get their powers now
-            IoCManager.Resolve<IAdminManager>().ReloadAdmin(session);
+            if (!rankChanged) // #Cythisiax Edited - the role sync already reloaded them
+                IoCManager.Resolve<IAdminManager>().ReloadAdmin(session);
         }
 
         Linked?.Invoke(userId);
@@ -183,6 +217,10 @@ public sealed class MisfitsDiscordLinkManager
             return false;
 
         await SyncSupporterFromRoles(userId, roles, await NameOf(userId));
+
+        // #Cythisiax Added - keeps their admin rank and rep whitelists right too
+        await _roleSync.SyncAsync(userId, roles);
+
         return true;
     }
 

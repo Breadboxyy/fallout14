@@ -105,3 +105,14 @@
 
 # Physics Stuff
 /Content.*/Atmos @VMSolidus
+
+# #Cythisiax Added - admin powers, Discord role sync and this file itself need Cythisiax to sign off.
+# Only blocks merging once master's branch protection has Require review from Code Owners turned on
+/Content.Server/_ft14/ @Cythisiax
+/Content.Server/_Misfits/DiscordLink/ @Cythisiax
+/Content.Server/Administration/ @Cythisiax
+/Content.Shared/Administration/ @Cythisiax
+/Content.Server/Database/ @Cythisiax
+/Content.Server/IoC/ @Cythisiax
+/Resources/_Misfits/Supporter/ @Cythisiax
+/.github/ @Cythisiax

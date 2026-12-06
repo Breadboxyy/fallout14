@@ -90,8 +90,10 @@ public sealed partial class JobRequirementsManager : ISharedPlaytimeManager
     {
         reason = default;
 
-        // #Cythisiax Added - faction leader jobs need a linked Discord
-        if (job.RequiresDiscordLink && !IoCManager.Resolve<Content.Client._Misfits.DiscordLink.MisfitsDiscordLinkManager>().IsLinked)
+        // #Cythisiax Added - faction leader jobs need a linked Discord, unless they already have enough hours in that job
+        if (job.RequiresDiscordLink
+            && !IoCManager.Resolve<Content.Client._Misfits.DiscordLink.MisfitsDiscordLinkManager>().IsLinked
+            && !HasGrandfatherHours(job))
         {
             reason = FormattedMessage.FromUnformatted(Loc.GetString("discord-link-role-needs-link"));
             return false;
@@ -121,6 +123,15 @@ public sealed partial class JobRequirementsManager : ISharedPlaytimeManager
     public bool IsJobWhitelisted(string jobId) // #Misfits Change
     {
         return _jobWhitelists.Contains(jobId);
+    }
+
+    // #Cythisiax Added - same hours check the server does for faction leader jobs
+    private bool HasGrandfatherHours(JobPrototype job)
+    {
+        var hours = _cfg.GetCVar(CCVars.MisfitsDiscordLinkGrandfatherHours);
+        return hours > 0
+               && _roles.TryGetValue(job.PlayTimeTracker, out var played)
+               && played >= TimeSpan.FromHours(hours);
     }
 
     public TimeSpan FetchOverallPlaytime()

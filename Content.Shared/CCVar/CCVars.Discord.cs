@@ -86,6 +86,11 @@ public sealed partial class CCVars
     public static readonly CVarDef<bool> MisfitsDiscordLinkRequiredForAdmins =
         CVarDef.Create("misfits.discord_link_required_for_admins", true, CVar.SERVERONLY);
 
+    // #Cythisiax Added - players with at least this many hours in a faction leader job can keep playing it
+    // without linking their Discord. Newer players have to link. 0 makes everyone link
+    public static readonly CVarDef<float> MisfitsDiscordLinkGrandfatherHours =
+        CVarDef.Create("misfits.discord_link_grandfather_hours", 10f, CVar.SERVER | CVar.REPLICATED);
+
     // #Cythisiax Added - Discord invite shown to players who still need to link, leave empty to hide it
     public static readonly CVarDef<string> MisfitsDiscordLinkInvite =
         CVarDef.Create("misfits.discord_link_invite", "", CVar.SERVERONLY);

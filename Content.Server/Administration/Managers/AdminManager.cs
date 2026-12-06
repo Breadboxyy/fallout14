@@ -468,6 +468,12 @@ namespace Content.Server.Administration.Managers
                     }
                 }
 
+                // #Cythisiax Added - a rank with no powers at all (like Faction Representative) isn't admin in game.
+                // Lots of things only ask "are they admin" without checking a power, so a zero power admin
+                // would still get drag teleport, Lore Master tools and the like. They stay listed in the permissions panel
+                if (flags == AdminFlags.None)
+                    return null;
+
                 var data = new AdminData
                 {
                     Flags = flags
