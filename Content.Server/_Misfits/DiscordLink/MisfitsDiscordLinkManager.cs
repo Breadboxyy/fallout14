@@ -158,7 +158,7 @@ public sealed class MisfitsDiscordLinkManager
         if (!_codes.TryGetValue(code, out var entry) || entry.Expires <= now)
         {
             _codes.Remove(code);
-            var bad = _badTries.GetValueOrDefault(discordId, (0, now));
+            var bad = _badTries.TryGetValue(discordId, out var seen) ? seen : (Count: 0, Since: now);
             _badTries[discordId] = (bad.Count + 1, bad.Since);
             return (false, "That code is wrong or ran out. Press Link Discord in the game lobby for a new one.", null);
         }
