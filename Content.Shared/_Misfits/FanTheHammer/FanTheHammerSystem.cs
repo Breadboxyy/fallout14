@@ -94,13 +94,14 @@ public sealed class FanTheHammerSystem : EntitySystem
     }
 
     // a revolver grabbed mid burst gets the boost too
-    private void OnPickedUp(Entity<FanTheHammerActiveComponent> ent, DidEquipHandEvent args)
+    // hand events are classes, so they take the plain (uid, component, args) shape, not Entity and ref
+    private void OnPickedUp(EntityUid uid, FanTheHammerActiveComponent comp, DidEquipHandEvent args)
     {
         RefreshGun(args.Equipped);
     }
 
     // and one that gets put away goes back to normal
-    private void OnPutDown(Entity<FanTheHammerActiveComponent> ent, DidUnequipHandEvent args)
+    private void OnPutDown(EntityUid uid, FanTheHammerActiveComponent comp, DidUnequipHandEvent args)
     {
         RefreshGun(args.Unequipped);
     }
