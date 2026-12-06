@@ -5,18 +5,57 @@ concurrency:
 on:
   workflow_dispatch:
 
-# #Cythisiax Changed - GitHub doesn't build anything here. The client build is over a gigabyte and our cdn sits behind
-# Cloudflare, which turns down uploads over 100 MB and puts a bot check in front of GitHub's servers. So pressing
-# Run workflow is the whole signal: the panel on our server (host.fallout14.com) checks GitHub every 90 seconds, sees
-# this run, and builds the branch you picked, then publishes it to the cdn. The cdn tells the watchdog, and in game
-# Deploy Published Build / Restart Server puts it live. Watch the build on the Console tab of host.fallout14.com.
+# #Cythisiax Changed - GitHub does the heavy build now so the game box doesn't have to. It packs the linux server and the
+# client, locks them with BUILD_KEY and leaves them on this run for a day. Nothing goes up as a public release.
+# The panel on host.fallout14.com checks GitHub every 90 seconds. Once this run passes it downloads the files, unlocks
+# them and publishes them to the cdn. If the build breaks here, nothing gets published and the live server is untouched.
+# Then Deploy Published Build or Restart Server in game (F7, Server tab) puts it live, same as before.
 jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
-    - name: Ask the Fallout14 server to build and publish
+    - name: Make sure the build key is set
+      env:
+        BUILD_KEY: ${{ secrets.BUILD_KEY }}
       run: |
-        echo "Publish requested for ${{ github.ref_name }}."
-        echo "The Fallout14 server picks this up within 90 seconds and builds it (the first build takes a while)."
-        echo "Watch it on the Console tab of host.fallout14.com (builder). When it's done, use Deploy Published Build"
-        echo "or Restart Server in game (F7, Server tab) to put it live."
+        if [ -z "$BUILD_KEY" ]; then echo "BUILD_KEY repo secret is missing, the panel couldn't unlock the build"; exit 1; fi
+
+    - name: Checkout
+      uses: actions/checkout@v4
+      with:
+        submodules: recursive
+
+    - name: Engine tags
+      run: cd RobustToolbox && git fetch --tags --quiet
+
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: 10.0.x
+
+    - name: Build
+      run: |
+        dotnet restore
+        dotnet build Content.Packaging --configuration Release --no-restore /m
+
+    - name: Package the linux server and the client
+      run: |
+        dotnet run --project Content.Packaging server --platform linux-x64
+        dotnet run --project Content.Packaging client --no-wipe-release
+        ls -la release
+
+    - name: Lock the files
+      env:
+        BUILD_KEY: ${{ secrets.BUILD_KEY }}
+      run: |
+        tar -C release -cf - . | openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -pass env:BUILD_KEY -out build.enc
+        ls -la build.enc
+
+    - name: Keep it on this run for a day
+      uses: actions/upload-artifact@v4
+      with:
+        name: fallout14-build
+        path: build.enc
+        retention-days: 1
+        compression-level: 0
+        if-no-files-found: error
