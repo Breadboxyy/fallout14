@@ -24,6 +24,7 @@ using Content.Shared.Mobs.Components;
 using Content.Shared.NPC.Components;
 using Content.Shared.NPC.Systems;
 using Content.Shared.Popups;
+using Content.Shared.StatusEffect; // #Cythisiax Added - to take the surrender freeze back off
 using Content.Shared.Standing;
 using Content.Shared.Stunnable;
 using Content.Shared.Verbs;
@@ -64,6 +65,7 @@ public sealed class FactionWarSystem : EntitySystem
     [Dependency] private readonly GroupSystem       _groupSystem   = default!;
     [Dependency] private readonly SharedPopupSystem _popup         = default!;
     [Dependency] private readonly SharedStunSystem  _stun          = default!;
+    [Dependency] private readonly StatusEffectsSystem _statusEffects = default!; // #Cythisiax Added
 
     // ── Constants ──────────────────────────────────────────────────────────
 
@@ -131,6 +133,14 @@ public sealed class FactionWarSystem : EntitySystem
 
     /// <summary>Activation times for pending wars. Key = WarKey (canonical player pair).</summary>
     private readonly Dictionary<string, TimeSpan> _warActivationTimes = new();
+
+    // #Cythisiax Added - when one of the two people who started a war went missing (logged off, died,
+    // ghosted or left their body). Wars used to only end by ceasefire, so a missing starter meant the
+    // war ran all round long. Now it ends by itself once they've been gone long enough
+    private readonly Dictionary<string, TimeSpan> _starterGoneSince = new();
+
+    // #Cythisiax Added - how long a war starter can be gone before the war ends on its own
+    private static readonly TimeSpan StarterGoneEndAfter = TimeSpan.FromMinutes(10);
 
     /// <summary>
     /// War acceptance prompts pending from target players.
@@ -313,6 +323,10 @@ public sealed class FactionWarSystem : EntitySystem
                 ActivateWar(war);
             }
         }
+
+        // #Cythisiax Added - end wars whose starter has been gone too long
+        if (_activeWars.Count > 0)
+            EndWarsWithGoneStarters(now);
 
         // ── Death-triggered ceasefire ─────────────────────────────────────
         // Check if either original war principal has died; end the war if so.
@@ -1754,6 +1768,7 @@ public sealed class FactionWarSystem : EntitySystem
     {
         _activeWars.Clear();
         _warActivationTimes.Clear();
+        _starterGoneSince.Clear(); // #Cythisiax Added
         _warParticipants.Clear();
         _surrenderedParticipants.Clear();
         _playerWarCooldowns.Clear();
@@ -1949,9 +1964,66 @@ public sealed class FactionWarSystem : EntitySystem
 
     // ── Helpers ────────────────────────────────────────────────────────────
 
+    // #Cythisiax Added - checks both war starters and ends the war if either has been gone 10 minutes straight
+    private void EndWarsWithGoneStarters(TimeSpan now)
+    {
+        foreach (var war in _activeWars.Values.ToList())
+        {
+            if (war.Phase != WarPhase.Active)
+            {
+                _starterGoneSince.Remove(war.WarKey);
+                continue;
+            }
+
+            string? goneName = null;
+            if (IsStarterGone(war.DeclaredByEntity, war.DeclaredByPlayer))
+                goneName = war.DeclaredByCharacterName;
+            else if (IsStarterGone(war.DeclaredAgainstEntity, war.DeclaredAgainstPlayer))
+                goneName = war.DeclaredAgainstCharacterName;
+
+            // they're back, reset the clock
+            if (goneName == null)
+            {
+                _starterGoneSince.Remove(war.WarKey);
+                continue;
+            }
+
+            if (!_starterGoneSince.TryGetValue(war.WarKey, out var goneSince))
+            {
+                _starterGoneSince[war.WarKey] = now;
+                continue;
+            }
+
+            if (now - goneSince < StarterGoneEndAfter)
+                continue;
+
+            RemoveWar(war);
+            DispatchWarAnnouncement(
+                $"WAR ENDED\n" +
+                $"{goneName} has been gone for {FormatDuration(StarterGoneEndAfter)}. " +
+                $"The war between {war.SideName1} and {war.SideName2} is over.",
+                Color.Gray);
+        }
+    }
+
+    // #Cythisiax Added - gone means their character is deleted or dead, or the player isn't in it anymore
+    private bool IsStarterGone(NetEntity netEntity, NetUserId userId)
+    {
+        if (!TryGetEntity(netEntity, out var entity) || TerminatingOrDeleted(entity.Value))
+            return true;
+
+        if (TryComp<MobStateComponent>(entity, out var mobState) && mobState.CurrentState == MobState.Dead)
+            return true;
+
+        return !TryComp<ActorComponent>(entity, out var actor)
+            || actor.PlayerSession.UserId != userId
+            || actor.PlayerSession.Status != SessionStatus.InGame;
+    }
+
     private void RemoveWar(PlayerWarEntry war)
     {
         _activeWars.Remove(war.WarKey);
+        _starterGoneSince.Remove(war.WarKey); // #Cythisiax Added
         _warActivationTimes.Remove(war.WarKey);
         _pendingCeasefireProposals.Remove(war.WarKey);
         _pendingAcceptancePrompts.Remove(war.WarKey);
@@ -1970,7 +2042,12 @@ public sealed class FactionWarSystem : EntitySystem
         foreach (var entity in toRemove)
         {
             _warParticipants.Remove(entity);
-            _surrenderedParticipants.Remove(entity);
+
+            // #Cythisiax Fixed - surrendering froze you for 15 minutes and the war ending never undid it,
+            // so people stayed stuck after the war was over. Now they get let go when the war ends
+            if (_surrenderedParticipants.Remove(entity) && TryGetEntity(entity, out var surrendered))
+                _statusEffects.TryRemoveStatusEffect(surrendered.Value, "Stun");
+
             _observerParticipants.Remove(entity); // #Misfits Add - clean up observer tracking
         }
 
@@ -1987,6 +2064,10 @@ public sealed class FactionWarSystem : EntitySystem
         BroadcastWarState();
         BroadcastParticipants();
         SendPanelDataToAll();
+
+        // #Cythisiax Added - tell the raid system so raids from this war end too
+        var ended = new FactionWarEndedEvent(war.WarKey);
+        RaiseLocalEvent(ref ended);
     }
 
     private void BroadcastWarState()
@@ -2423,6 +2504,19 @@ public sealed class FactionWarSystem : EntitySystem
             && war.Phase == WarPhase.Active;
     }
 
+    // #Cythisiax Added - which war this character is fighting in, if any
+    public bool TryGetParticipantWarKey(NetEntity entity, out string warKey)
+    {
+        if (_warParticipants.TryGetValue(entity, out var participant))
+        {
+            warKey = participant.WarKey;
+            return true;
+        }
+
+        warKey = string.Empty;
+        return false;
+    }
+
     public bool TryGetActiveWarForOriginalParticipant(NetEntity entity, out PlayerWarEntry war)
     {
         foreach (var entry in _activeWars.Values)
@@ -2507,3 +2601,7 @@ public sealed class FactionWarSystem : EntitySystem
         public TimeSpan ExpiresAt;
     }
 }
+
+// #Cythisiax Added - sent out whenever a war ends, for any reason
+[ByRefEvent]
+public readonly record struct FactionWarEndedEvent(string WarKey);
