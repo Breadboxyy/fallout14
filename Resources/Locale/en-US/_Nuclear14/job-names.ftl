@@ -121,7 +121,11 @@ job-description-tribal-elder = Lead the Willowers through good times and bad tim
 job-name-tribal-farmer = Willowers Farmer
 job-description-tribal-farmer = Produce food and goods for the Willowers to sustain your living.
 job-name-tribal-shaman = Willowers Shaman
+# #Cythisiax Added - the Great Shaman
+job-name-tribal-great-shaman = Willowers Great Shaman
 job-description-tribal-shaman = Produce medicines and compounds for the Willowers, as is tradition.
+# #Cythisiax Added - the Great Shaman
+job-description-tribal-great-shaman = You are the Great Shaman of the Willowers, the tribe's most revered healer and the one who speaks with the spirits. Guide the other Shamans, keep the tribe's traditions and answer to the Chieftan.
 
 # Vault
 job-name-overseer = Vault Overseer

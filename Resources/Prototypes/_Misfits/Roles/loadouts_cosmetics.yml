@@ -475,6 +475,7 @@
         - Tribal
         - TribalFarmer
         - TribalShaman
+        - TribalGreatShaman # #Cythisiax Added
         - TribalElder
   items:
     - N14ClothingHandsGlovesTribal
@@ -1277,6 +1278,7 @@
         - Tribal
         - TribalFarmer
         - TribalShaman
+        - TribalGreatShaman # #Cythisiax Added
         - TribalElder
   items:
     - N14ClothingShoesTribal
@@ -1744,6 +1746,7 @@
         - Tribal
         - TribalFarmer
         - TribalShaman
+        - TribalGreatShaman # #Cythisiax Added
         - TribalElder
   items:
     - N14ClothingNeckCloakTribal

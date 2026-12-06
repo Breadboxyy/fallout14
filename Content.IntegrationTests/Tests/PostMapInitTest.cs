@@ -257,9 +257,10 @@ namespace Content.IntegrationTests.Tests
 
                     // Test all availableJobs have spawnPoints
                     // This is done inside gamemap test because loading the map takes ages and we already have it.
+                    // #Cythisiax Changed - a spawn point's extra jobs count as having a spawn point too
                     var spawnPoints = entManager.EntityQuery<SpawnPointComponent>()
                         .Where(x => x.SpawnType == SpawnPointType.Job)
-                        .Select(x => x.Job!.ID);
+                        .SelectMany(x => x.ExtraJobs.Select(j => j.Id).Append(x.Job!.ID));
 
                     jobs.ExceptWith(spawnPoints);
 

@@ -467,6 +467,7 @@
         - Tribal
         - TribalFarmer
         - TribalShaman # #Misfits Change - renamed from TribalHealer
+        - TribalGreatShaman # #Cythisiax Added - same as the Shaman
         # Forge-Change-Start
         - BoSWestElderCommander
         - FollowerHead    # #Misfits Change - Followers job replaced by ranked hierarchy

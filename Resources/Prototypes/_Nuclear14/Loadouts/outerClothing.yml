@@ -578,6 +578,7 @@
       - TribalElder
       - TribalFarmer
       - TribalShaman
+      - TribalGreatShaman # #Cythisiax Added
 
   items:
     - N14ClothingOuterTribalArmor

@@ -1,0 +1,55 @@
+# #Cythisiax Added - the Willowers Great Shaman. The tribe's most revered healer and spirit talker,
+# above the regular Shamans. Whitelisted, so Willower reps hand it out. Uses the Shaman's gear and
+# spawns at the Shaman's spot on the map
+- type: job
+  id: TribalGreatShaman
+  setPreference: true
+  whitelisted: true
+  jobWhitelistBypassesRoleTimers: true
+  weight: 45
+  showBorder: true
+  overrideConsoleVisibility: false
+  canBeAntag: false
+  name: job-name-tribal-great-shaman
+  description: job-description-tribal-great-shaman
+  playTimeTracker: TribalGreatShaman
+  requirements:
+    - !type:CharacterSpeciesRequirement
+      species:
+      - Human
+      - Ghoul
+  startingGear: TribalShamanGear
+  alwaysUseSpawner: true
+  icon: "JobIconTribalMedic"
+  supervisors: job-supervisors-tribal
+  access:
+  - TribeMember
+  special:
+  - !type:AddComponentSpecial
+    components:
+      - type: NpcFactionMember
+        factions:
+          - Wastelander
+          - Tribal
+      - type: CPRTraining
+      - type: Warcry
+        action: ActionTribalWarcry
+        targetDepartment: Tribe
+        range: 6
+        speedBonus: 0.30
+        duration: 10
+        overlayColor: "#3FAF63"
+        speechVerb: MisfitsTribalWarcry
+        warcryMessage: warcry-message-tribal
+        warcryMessageCount: 6
+        buffPopup: warcry-popup-buffed-tribal
+        excludedJobs:
+        - SuperMutantTribal
+        - SyntheticProtectronTribal
+      - type: TribalHuntParticipant
+        targetDepartment: Tribe
+  - !type:AddTraitSpecial
+    traits: [ LanguageTribal ]
+
+- type: playTimeTracker
+  id: TribalGreatShaman

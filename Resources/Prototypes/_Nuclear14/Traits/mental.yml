@@ -124,6 +124,7 @@
       inverted: true
       jobs:
         - TribalShaman # #Misfits Change - renamed from TribalHealer
+        - TribalGreatShaman # #Cythisiax Added - same as the Shaman
         #- TownDoctor # Misfits Change - Removed Town Doctor
         - NCRDoctor
         - NCRMedic
