@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 11/29/2026 06:31:29
-  entityCount: 297358
+  entityCount: 297359
 maps:
 - 1
 grids:
@@ -1406509,6 +1406509,13 @@ entities:
 - proto: MisfitsSpawnPointSyntheticProtectron
   entities:
   - uid: 78443
+    components:
+    - type: Transform
+      parent: 1
+      pos: 320.5,105.5
+- proto: MisfitsSpawnPointSyntheticSecuritron
+  entities:
+  - uid: 297359
     components:
     - type: Transform
       parent: 1

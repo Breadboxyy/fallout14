@@ -905,6 +905,15 @@
   - type: SpawnPoint
     job_id: SyntheticProtectron
 
+# #Cythisiax Added - spawn point for the new Securitron job, placed right on top of the Protectron one
+- type: entity
+  parent: MisfitsSpawnPointSyntheticProtectron
+  id: MisfitsSpawnPointSyntheticSecuritron
+  name: Synthetic Securitron
+  components:
+  - type: SpawnPoint
+    job_id: SyntheticSecuritron
+
 - type: entity
   parent: MisfitsSpawnPointSyntheticProtectron
   id: MisfitsSpawnPointSyntheticProtectronTribal

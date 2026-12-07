@@ -7,6 +7,7 @@
   roles:
   - SyntheticAssaultron  # combat robots — no vault access
   - SyntheticSentryBot   # combat robots — no vault access
+  - SyntheticSecuritron  # #Cythisiax Added - Securitron has its own whitelist now, no vault access
   # #Misfits Change - reorder: vault-assigned robots grouped below (showBorder separator on MrGutsy — sorts first alphabetically)
   - SyntheticMrHandy
   - SyntheticProtectron

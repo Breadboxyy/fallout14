@@ -72,7 +72,8 @@ faction-war-preview-no-targets = There is nobody you can declare war on right no
 faction-war-preview-pick-target = Pick a faction or group to declare war on.
 faction-war-preview-need-reason = You will declare war on [bold]{ $target }[/bold]. Give a reason of at least { $min } words.
 faction-war-preview-ready = You will declare war on [bold]{ $target }[/bold], because: [italic]"{ $reason }"[/italic]
-faction-war-rules = What happens next: the war gathers sides for 5 minutes and anyone may join a side from the Wars tab. Then each side's leader reviews who joined, and the war goes live.
+# #Cythisiax Changed - war prep is 1 minute now
+faction-war-rules = What happens next: the war gathers sides for 1 minute and anyone may join a side from the Wars tab. Then each side's leader reviews who joined, and the war goes live.
 faction-war-declare-button = Declare war
 faction-war-declare-confirm = Press again to declare war
 faction-war-confirm-prompt = Press Declare again to declare war on { $target }.

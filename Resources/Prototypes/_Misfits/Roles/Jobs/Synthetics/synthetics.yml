@@ -136,11 +136,49 @@
           - PlayerRobot
           - Wastelander
 
+# #Cythisiax Added - Securitron gets its own whitelisted job. It used to ride on the Protectron
+# whitelist, now each whitelist only unlocks its own robot
+- type: job
+  id: SyntheticSecuritron
+  name: job-name-synthetic-securitron
+  description: job-description-synthetic-securitron
+  playTimeTracker: SyntheticSecuritron
+  icon: JobIconBorg
+  supervisors: job-supervisors-synthetic
+  canBeAntag: false
+  overwatchCategory: OverwatchRobotics
+  setPreference: true
+  overrideConsoleVisibility: true
+  whitelisted: true
+  hideWithoutWhitelist: true
+  startingGear: SyntheticGear
+  spawnLoadout: false
+  applyTraits: true
+  requirements:
+  - !type:CharacterSpeciesRequirement
+    species:
+    - RobotSecuritron
+    - RobotSecuritronBlue
+    - RobotSecuritronBrown
+    - RobotSecuritronRed
+    - RobotSecuritronYellow
+  special:
+  - !type:AddComponentSpecial
+    components:
+      - type: NpcFactionMember
+        factions:
+          - PlayerRobot
+          - Wastelander
+
 - type: playTimeTracker
   id: SyntheticMrHandy
 
 - type: playTimeTracker
   id: SyntheticProtectron
+
+# #Cythisiax Added - playtime for the new Securitron job
+- type: playTimeTracker
+  id: SyntheticSecuritron
 
 - type: playTimeTracker
   id: SyntheticMrGutsy

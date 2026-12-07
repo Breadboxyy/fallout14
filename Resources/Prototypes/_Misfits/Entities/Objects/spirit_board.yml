@@ -17,6 +17,7 @@
     targetDepartment: Tribe
     activatorJobs:
     - TribalShaman
+    - TribalGreatShaman # #Cythisiax Added
     - TribalElder
     ghostRange: 6.0
     broadcastRange: 9.0

@@ -20,6 +20,20 @@ public sealed partial class SpawnPointComponent : Component, ISpawnPoint
 
     public JobPrototype? Job => string.IsNullOrEmpty(_jobId) ? null : _prototypeManager.Index<JobPrototype>(_jobId);
 
+    // #Cythisiax Added - other jobs that can spawn on this same point, so a new job can share an
+    // existing spawn spot without anyone having to edit the map
+    [DataField("extra_jobs")]
+    public List<ProtoId<JobPrototype>> ExtraJobs = new();
+
+    // #Cythisiax Added - true if this point is for that job, either as its main job or one of the extras
+    public bool IsForJob(ProtoId<JobPrototype>? jobId)
+    {
+        if (jobId is not { } id)
+            return false;
+
+        return _jobId == id.Id || ExtraJobs.Contains(id);
+    }
+
     public override string ToString()
     {
         return $"{_jobId} {SpawnType}";

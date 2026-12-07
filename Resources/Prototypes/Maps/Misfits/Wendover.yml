@@ -56,6 +56,7 @@
           Tribal: [ 8, 8 ]
           TribalFarmer: [ 4, 4 ]
           TribalShaman: [ 3, 3 ] # #Misfits Change - renamed from TribalHealer
+          TribalGreatShaman: [ 1, 1 ] # #Cythisiax Added - one Great Shaman a round
           SyntheticProtectronTribal: [1, 1]
           Ambassador: [1, 1]
           TownMayor: [ 1, 1 ]
@@ -169,6 +170,7 @@
           SyntheticProtectron: [ 4, 4 ] # #Cythisiax Edited - four round-start and late-join slots for the open non-faction Protectron role.
           SyntheticMrGutsy: [ 1, 3 ]
           SyntheticAssaultron: [ 1, 3 ]
+          SyntheticSecuritron: [ 1, 3 ] # #Cythisiax Added - slots for the new Securitron job
           SyntheticSentryBot: [ 0, 0 ] # #Misfits Add: sentry bot late join slots
           SyntheticRobobrain: [ 1, 3 ] # #Misfits Add: robobrain late join slots
           # #Misfits Add - Enclave faction activation: whitelist-only roles. Spawns at Vault bunker (~-92.5, 50.5).

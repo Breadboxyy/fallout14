@@ -65,6 +65,19 @@ public sealed class RaidRequestSystem : EntitySystem
     // leader's UserId so we can reject impersonators when the popup decision returns.
     private readonly Dictionary<int, NetUserId> _pendingPeerPrompts = new();
 
+    // #Cythisiax Added - when the leader we asked has to answer by. If they sit on it, the next
+    // highest ranked person on their side gets asked instead, so one AFK leader can't stall a raid forever
+    private readonly Dictionary<int, TimeSpan> _peerPromptDeadlines = new();
+
+    // #Cythisiax Added - everyone already asked about a raid, so we don't keep asking the same person
+    private readonly Dictionary<int, HashSet<NetUserId>> _peerPromptAsked = new();
+
+    // #Cythisiax Added - which war each raid was asked for, so the raid can end when that war ends
+    private readonly Dictionary<int, string> _raidWarKeys = new();
+
+    // #Cythisiax Added - how long a leader gets to answer before it's passed on
+    private static readonly TimeSpan PeerPromptTimeout = TimeSpan.FromMinutes(2);
+
     // #Misfits Add - Players who volunteered for a side of an approved raid via /raid, like /warjoin.
     // Request id → (character entity → side). Side 1 = raiders, 2 = defenders.
     private readonly Dictionary<int, Dictionary<NetEntity, byte>> _raidVolunteers = new();
@@ -95,7 +108,7 @@ public sealed class RaidRequestSystem : EntitySystem
     private static readonly TimeSpan RaidAutoEndDuration = TimeSpan.FromMinutes(15);
 
     /// <summary>5-minute prep period between Approved decision and Active overlay activation.</summary>
-    private static readonly TimeSpan RaidPrepDuration = TimeSpan.FromMinutes(5);
+    private static readonly TimeSpan RaidPrepDuration = TimeSpan.FromMinutes(1); // #Cythisiax Changed - was 5 minutes, felt way too long
 
     // #Misfits Tweak - Safety resync: re-sends participant dict every 30 s to catch mid-round
     // entity spawns. All real state changes call BroadcastParticipants() directly; the old
@@ -123,6 +136,8 @@ public sealed class RaidRequestSystem : EntitySystem
         SubscribeNetworkEvent<RaidRequestJoinMsg>(OnJoinRaid);
 
         SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestart);
+        // #Cythisiax Added - end raids when the war they belong to ends
+        SubscribeLocalEvent<FactionWarEndedEvent>(OnWarEnded);
 
         _playerManager.PlayerStatusChanged += OnPlayerStatusChanged;
     }
@@ -143,6 +158,10 @@ public sealed class RaidRequestSystem : EntitySystem
         if (_updateAccumulator < UpdateInterval)
             return;
         _updateAccumulator -= UpdateInterval;
+
+        // #Cythisiax Added - leader took too long to answer, pass it to the next one down
+        if (_peerPromptDeadlines.Count > 0)
+            PassOnSlowPeerPrompts();
 
         // #Misfits Add - Prep → Active sweep: flip approved raids whose 5-min prep ran out.
         // Mirrors FactionWarSystem.Update's pending-war activation sweep.
@@ -231,6 +250,10 @@ public sealed class RaidRequestSystem : EntitySystem
         _raidActivationTimes.Clear();
         _pendingPeerPrompts.Clear();
         _raidVolunteers.Clear();
+        // #Cythisiax Added - clear the new raid bookkeeping too
+        _peerPromptDeadlines.Clear();
+        _peerPromptAsked.Clear();
+        _raidWarKeys.Clear();
 
         // Push an empty participant dict so any client overlay caches from the previous round are wiped.
         BroadcastParticipants();
@@ -479,6 +502,10 @@ public sealed class RaidRequestSystem : EntitySystem
 
         _requests[entry.Id] = entry;
 
+        // #Cythisiax Added - remember which war this raid is for so it ends with the war
+        if (_factionWar.TryGetParticipantWarKey(GetNetEntity(playerEntity), out var raidWarKey))
+            _raidWarKeys[entry.Id] = raidWarKey;
+
         SendSubmitResult(session, true,
             $"Raid request submitted (#{entry.Id}). Awaiting admin review.");
 
@@ -497,7 +524,76 @@ public sealed class RaidRequestSystem : EntitySystem
         // into the same RaidRequest history. If nobody qualifies (e.g. nobody online), request stays
         // Pending and admins decide via the bwoink tab.
         if (!isIndividual)
-            TrySendPeerPrompt(entry);
+        {
+            // #Cythisiax Fixed - only the top leader used to hear about a raid request, so the rest of
+            // their side had no idea one was coming. Now everyone on the target side is told about it
+            var asked = TrySendPeerPrompt(entry);
+            TellTargetSideAboutRequest(entry, asked);
+        }
+    }
+
+    // #Cythisiax Added - lets the whole defending side know a raid request came in and who is answering it
+    private void TellTargetSideAboutRequest(RaidRequestEntry entry, ICommonSession? asked)
+    {
+        var from = RaidRequestConfig.FactionDisplayName(entry.RequesterFaction);
+        var loc = string.IsNullOrWhiteSpace(entry.LocationNotes) ? "" : $" at {entry.LocationNotes}";
+        var who = asked?.AttachedEntity is { } leaderEnt
+            ? $"{Name(leaderEnt)} has been asked to approve or deny it."
+            : "No leader of yours is online to answer it, so an admin will decide.";
+
+        foreach (var session in EnumerateTargetMembers(entry))
+        {
+            _chat.DispatchServerMessage(session,
+                $"[Raid Request #{entry.Id}] {from} wants to raid {GetTargetDisplayName(entry)}{loc}.\n" +
+                $"Reason: {entry.Reason}\n{who}");
+        }
+    }
+
+    // #Cythisiax Added - any leader who sat on a raid prompt too long loses it to the next highest rank
+    private void PassOnSlowPeerPrompts()
+    {
+        var now = _gameTiming.CurTime;
+        foreach (var (id, deadline) in _peerPromptDeadlines.ToArray())
+        {
+            if (now < deadline)
+                continue;
+
+            _peerPromptDeadlines.Remove(id);
+            _pendingPeerPrompts.Remove(id);
+
+            if (!_requests.TryGetValue(id, out var entry) || entry.Status != RaidRequestStatus.Pending)
+                continue;
+
+            var next = TrySendPeerPrompt(entry);
+            var line = next?.AttachedEntity is { } nextEnt
+                ? $"[Raid Request #{entry.Id}] Your leader didn't answer in time. {Name(nextEnt)} has been asked instead."
+                : $"[Raid Request #{entry.Id}] Nobody on your side answered in time. An admin will decide.";
+
+            foreach (var session in EnumerateTargetMembers(entry))
+                _chat.DispatchServerMessage(session, line);
+
+            if (next == null)
+                _chat.SendAdminAnnouncement(
+                    $"[RaidRequest #{entry.Id}] No target leader answered in time, it needs an admin decision.");
+        }
+    }
+
+    // #Cythisiax Added - the war is over, so any raid that came out of it is over too
+    private void OnWarEnded(ref FactionWarEndedEvent ev)
+    {
+        foreach (var (id, warKey) in _raidWarKeys.ToArray())
+        {
+            if (warKey != ev.WarKey)
+                continue;
+
+            _raidWarKeys.Remove(id);
+
+            if (!_requests.TryGetValue(id, out var entry))
+                continue;
+
+            if (entry.Status is RaidRequestStatus.Pending or RaidRequestStatus.Approved or RaidRequestStatus.Active)
+                ConcludeRaid(entry, "War Ended");
+        }
     }
 
     // ── Admin: subscribe ───────────────────────────────────────────────────
@@ -549,7 +645,7 @@ public sealed class RaidRequestSystem : EntitySystem
         ApplyDecision(entry, msg.Approve, session.Name, comment);
 
         SendDecisionResult(session, msg.RequestId, true,
-            entry.Status == RaidRequestStatus.Approved ? "Raid approved (5-minute prep)." : "Raid denied.");
+            entry.Status == RaidRequestStatus.Approved ? "Raid approved (1 minute prep)." /* #Cythisiax Changed - prep is 1 minute now */ : "Raid denied.");
     }
 
     /// <summary>
@@ -570,6 +666,7 @@ public sealed class RaidRequestSystem : EntitySystem
         // Whichever path decided first wins; any pending peer-approval popup must be invalidated
         // so a late click from the target leader gets a clean rejection rather than double-firing.
         _pendingPeerPrompts.Remove(entry.Id);
+        _peerPromptDeadlines.Remove(entry.Id); // #Cythisiax Added - it's decided, stop the pass on timer
 
         // Faction-tier approvals enter a 5-minute prep window before the overlay turns on.
         // Individual (Wastelander) approvals never drive the overlay, so no timers needed for them.
@@ -581,7 +678,7 @@ public sealed class RaidRequestSystem : EntitySystem
             DispatchRaidAnnouncement(entry,
                 $"INCOMING RAID — {RaidRequestConfig.FactionDisplayName(entry.RequesterFaction)} → " +
                 $"{GetTargetDisplayName(entry)}.\n" +
-                $"Raid may begin in 5 minutes. Prepare accordingly.",
+                $"Raid may begin in 1 minute. Prepare accordingly.", // #Cythisiax Changed - prep is 1 minute now
                 Color.OrangeRed);
         }
 
@@ -659,15 +756,17 @@ public sealed class RaidRequestSystem : EntitySystem
     /// them a peer-approval popup. No-op when no eligible leader is online; the request then
     /// remains Pending for admin review.
     /// </summary>
-    private void TrySendPeerPrompt(RaidRequestEntry entry)
+    // #Cythisiax Changed - now hands back who got asked, and skips anyone already asked about this raid
+    private ICommonSession? TrySendPeerPrompt(RaidRequestEntry entry)
     {
         ICommonSession? topSession = null;
         var topWeight = 0;
+        _peerPromptAsked.TryGetValue(entry.Id, out var alreadyAsked);
 
         if (entry.TargetKind == RaidRequestTargetKind.Group)
         {
             if (!TryGetTargetGroupInfo(entry, out var targetGroup))
-                return;
+                return null;
 
             foreach (var member in targetGroup.Members.OrderByDescending(m => (int)m.Role))
             {
@@ -675,6 +774,8 @@ public sealed class RaidRequestSystem : EntitySystem
                 if (!Exists(memberEntity) || !TryComp<ActorComponent>(memberEntity, out var actor))
                     continue;
                 if (actor.PlayerSession.Status != SessionStatus.InGame)
+                    continue;
+                if (alreadyAsked != null && alreadyAsked.Contains(actor.PlayerSession.UserId)) // #Cythisiax Added
                     continue;
                 if (!_minds.TryGetMind(memberEntity, out var mindId, out _))
                     continue;
@@ -693,6 +794,8 @@ public sealed class RaidRequestSystem : EntitySystem
             {
                 if (session.AttachedEntity is not { } ent)
                     continue;
+                if (alreadyAsked != null && alreadyAsked.Contains(session.UserId)) // #Cythisiax Added
+                    continue;
                 if (!_minds.TryGetMind(ent, out var mindId, out _))
                     continue;
 
@@ -706,10 +809,17 @@ public sealed class RaidRequestSystem : EntitySystem
         }
 
         if (topSession == null)
-            return;
+            return null;
 
         _pendingPeerPrompts[entry.Id] = topSession.UserId;
+        // #Cythisiax Added - start their answer clock and remember we asked them
+        _peerPromptDeadlines[entry.Id] = _gameTiming.CurTime + PeerPromptTimeout;
+        if (!_peerPromptAsked.TryGetValue(entry.Id, out var asked))
+            _peerPromptAsked[entry.Id] = asked = new HashSet<NetUserId>();
+        asked.Add(topSession.UserId);
+
         RaiseNetworkEvent(new RaidRequestPeerPromptMsg { Entry = entry }, topSession);
+        return topSession;
     }
 
     private void OnPeerDecision(RaidRequestPeerDecisionMsg msg, EntitySessionEventArgs args)
@@ -736,8 +846,12 @@ public sealed class RaidRequestSystem : EntitySystem
         if (!_pendingPeerPrompts.TryGetValue(msg.RequestId, out var expectedUserId)
             || expectedUserId != session.UserId)
         {
-            SendPeerResult(session, msg.RequestId, false,
-                "You are not authorized to decide this request.");
+            // #Cythisiax Added - clearer message for a leader who answered after it was passed on
+            var tooLate = _peerPromptAsked.TryGetValue(msg.RequestId, out var askedBefore)
+                && askedBefore.Contains(session.UserId);
+            SendPeerResult(session, msg.RequestId, false, tooLate
+                ? "You took too long to answer, so the decision was passed to someone else."
+                : "You are not authorized to decide this request.");
             return;
         }
 
@@ -792,6 +906,8 @@ public sealed class RaidRequestSystem : EntitySystem
         _raidActivationTimes.Remove(entry.Id);
         // And invalidate any outstanding peer-approval popup for this raid.
         _pendingPeerPrompts.Remove(entry.Id);
+        _peerPromptDeadlines.Remove(entry.Id); // #Cythisiax Added - same for the pass on timer
+        _raidWarKeys.Remove(entry.Id);
 
         BroadcastEntryToAdmins(entry);
         BroadcastParticipants();

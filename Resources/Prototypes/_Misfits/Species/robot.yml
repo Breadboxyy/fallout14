@@ -40,7 +40,7 @@
   - TraitsSpeechUncategorized
   - TraitsSpeechAccents
   - TraitsSpeechLanguages
-  jobWhitelistUnlock: SyntheticMrHandy
+  jobWhitelistUnlock: C27ZAX # #Cythisiax Changed - ZAX models only come with the ZAX whitelist, never with a normal robot whitelist
   restrictedJobs:
   - SyntheticMrHandy
   sprites: RobotSprites
@@ -160,7 +160,7 @@
   - TraitsSpeechUncategorized
   - TraitsSpeechAccents
   - TraitsSpeechLanguages
-  jobWhitelistUnlock: SyntheticProtectron
+  jobWhitelistUnlock: C27ZAX # #Cythisiax Changed - ZAX models only come with the ZAX whitelist, never with a normal robot whitelist
   restrictedJobs:
   - SyntheticProtectron
   sprites: RobotSprites
@@ -184,7 +184,7 @@
   - TraitsSpeechUncategorized
   - TraitsSpeechAccents
   - TraitsSpeechLanguages
-  jobWhitelistUnlock: SyntheticProtectron
+  jobWhitelistUnlock: C27ZAX # #Cythisiax Changed - ZAX models only come with the ZAX whitelist, never with a normal robot whitelist
   restrictedJobs:
   - SyntheticProtectron
   sprites: RobotSprites
@@ -208,7 +208,7 @@
   - TraitsSpeechUncategorized
   - TraitsSpeechAccents
   - TraitsSpeechLanguages
-  jobWhitelistUnlock: SyntheticProtectron
+  jobWhitelistUnlock: C27ZAX # #Cythisiax Changed - ZAX models only come with the ZAX whitelist, never with a normal robot whitelist
   restrictedJobs:
   - SyntheticProtectron
   sprites: RobotSprites
@@ -256,9 +256,9 @@
   - TraitsSpeechUncategorized
   - TraitsSpeechAccents
   - TraitsSpeechLanguages
-  jobWhitelistUnlock: SyntheticProtectron
+  jobWhitelistUnlock: SyntheticSecuritron # #Cythisiax Changed - Securitron has its own whitelist now, not riding on Protectron
   restrictedJobs:
-  - SyntheticProtectron
+  - SyntheticSecuritron # #Cythisiax Changed - its own job now
   sprites: RobotSprites
   markingLimits: RobotMarkingLimits
   prototype: N14PlayerSyntheticSecuritronGray
@@ -280,9 +280,9 @@
   - TraitsSpeechUncategorized
   - TraitsSpeechAccents
   - TraitsSpeechLanguages
-  jobWhitelistUnlock: SyntheticProtectron
+  jobWhitelistUnlock: SyntheticSecuritron # #Cythisiax Changed - Securitron has its own whitelist now, not riding on Protectron
   restrictedJobs:
-  - SyntheticProtectron
+  - SyntheticSecuritron # #Cythisiax Changed - its own job now
   sprites: RobotSprites
   markingLimits: RobotMarkingLimits
   prototype: N14PlayerSyntheticSecuritronBlue
@@ -304,9 +304,9 @@
   - TraitsSpeechUncategorized
   - TraitsSpeechAccents
   - TraitsSpeechLanguages
-  jobWhitelistUnlock: SyntheticProtectron
+  jobWhitelistUnlock: SyntheticSecuritron # #Cythisiax Changed - Securitron has its own whitelist now, not riding on Protectron
   restrictedJobs:
-  - SyntheticProtectron
+  - SyntheticSecuritron # #Cythisiax Changed - its own job now
   sprites: RobotSprites
   markingLimits: RobotMarkingLimits
   prototype: N14PlayerSyntheticSecuritronBrown
@@ -328,9 +328,9 @@
   - TraitsSpeechUncategorized
   - TraitsSpeechAccents
   - TraitsSpeechLanguages
-  jobWhitelistUnlock: SyntheticProtectron
+  jobWhitelistUnlock: SyntheticSecuritron # #Cythisiax Changed - Securitron has its own whitelist now, not riding on Protectron
   restrictedJobs:
-  - SyntheticProtectron
+  - SyntheticSecuritron # #Cythisiax Changed - its own job now
   sprites: RobotSprites
   markingLimits: RobotMarkingLimits
   prototype: N14PlayerSyntheticSecuritronRed
@@ -352,9 +352,9 @@
   - TraitsSpeechUncategorized
   - TraitsSpeechAccents
   - TraitsSpeechLanguages
-  jobWhitelistUnlock: SyntheticProtectron
+  jobWhitelistUnlock: SyntheticSecuritron # #Cythisiax Changed - Securitron has its own whitelist now, not riding on Protectron
   restrictedJobs:
-  - SyntheticProtectron
+  - SyntheticSecuritron # #Cythisiax Changed - its own job now
   sprites: RobotSprites
   markingLimits: RobotMarkingLimits
   prototype: N14PlayerSyntheticSecuritronYellow
@@ -400,7 +400,7 @@
   - TraitsSpeechUncategorized
   - TraitsSpeechAccents
   - TraitsSpeechLanguages
-  jobWhitelistUnlock: SyntheticMrGutsy
+  jobWhitelistUnlock: C27ZAX # #Cythisiax Changed - ZAX models only come with the ZAX whitelist, never with a normal robot whitelist
   restrictedJobs:
   - SyntheticMrGutsy
   sprites: RobotSprites
@@ -472,7 +472,7 @@
   - TraitsSpeechUncategorized
   - TraitsSpeechAccents
   - TraitsSpeechLanguages
-  jobWhitelistUnlock: SyntheticAssaultron
+  jobWhitelistUnlock: C27ZAX # #Cythisiax Changed - ZAX models only come with the ZAX whitelist, never with a normal robot whitelist
   restrictedJobs:
   - SyntheticAssaultron
   sprites: RobotSprites
@@ -496,7 +496,7 @@
   - TraitsSpeechUncategorized
   - TraitsSpeechAccents
   - TraitsSpeechLanguages
-  jobWhitelistUnlock: SyntheticAssaultron
+  jobWhitelistUnlock: C27ZAX # #Cythisiax Changed - ZAX models only come with the ZAX whitelist, never with a normal robot whitelist
   restrictedJobs:
   - SyntheticAssaultron
   sprites: RobotSprites
@@ -582,7 +582,7 @@
   - TraitsSpeechUncategorized
   - TraitsSpeechAccents
   - TraitsSpeechLanguages
-  jobWhitelistUnlock: SyntheticSentryBot
+  jobWhitelistUnlock: C27ZAX # #Cythisiax Changed - ZAX models only come with the ZAX whitelist, never with a normal robot whitelist
   restrictedJobs:
   - SyntheticSentryBot
   sprites: RobotSprites
@@ -612,7 +612,7 @@
   - TraitsSpeechUncategorized
   - TraitsSpeechAccents
   - TraitsSpeechLanguages
-  jobWhitelistUnlock: SyntheticSentryBot
+  jobWhitelistUnlock: C27ZAX # #Cythisiax Changed - ZAX models only come with the ZAX whitelist, never with a normal robot whitelist
   restrictedJobs:
   - SyntheticSentryBot
   sprites: RobotSprites
@@ -690,7 +690,7 @@
   - TraitsSpeechUncategorized
   - TraitsSpeechAccents
   - TraitsSpeechLanguages
-  jobWhitelistUnlock: SyntheticRobobrain
+  jobWhitelistUnlock: C27ZAX # #Cythisiax Changed - ZAX models only come with the ZAX whitelist, never with a normal robot whitelist
   restrictedJobs:
   - SyntheticRobobrain
   sprites: RobotSprites
@@ -714,7 +714,7 @@
   - TraitsSpeechUncategorized
   - TraitsSpeechAccents
   - TraitsSpeechLanguages
-  jobWhitelistUnlock: SyntheticRobobrain
+  jobWhitelistUnlock: C27ZAX # #Cythisiax Changed - ZAX models only come with the ZAX whitelist, never with a normal robot whitelist
   restrictedJobs:
   - SyntheticRobobrain
   sprites: RobotSprites

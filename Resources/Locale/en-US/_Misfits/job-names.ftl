@@ -81,6 +81,9 @@ job-name-synthetic-mr-gutsy = Mr. Gutsy
 job-description-synthetic-mr-gutsy = You are a General Atomics Mr. Gutsy military combat robot. Pre-loaded with a plasma caster and an aggressive attitude, you were built to fight. Choose your battles wisely.
 job-name-synthetic-protectron = Protectron
 job-description-synthetic-protectron = You are a RobCo Industries Protectron security and utility robot. Slow but sturdy, your chassis can take a beating. Ensure order, protect the community, or simply find your own purpose.
+# #Cythisiax Added - the new Securitron job
+job-name-synthetic-securitron = Securitron
+job-description-synthetic-securitron = You are a Securitron, a RobCo security robot on a single wheel with a screen for a face and guns built right in. Keep the peace, or don't. Choose your allegiances wisely.
 job-name-synthetic-assaultron = Assaultron
 job-description-synthetic-assaultron = You are a RobCo Industries Assaultron combat robot, built for speed and destruction. Your laser systems and melee capabilities make you a formidable force. Choose your allegiances wisely.
 job-name-synthetic-sentrybot = Sentry Bot

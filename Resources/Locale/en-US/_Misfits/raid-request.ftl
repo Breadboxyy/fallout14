@@ -33,8 +33,9 @@ raid-request-preview-no-targets = There is nobody you can raid right now.
 raid-request-preview-pick-target = Pick a faction or group to raid.
 raid-request-preview-need-reason = You will request a raid on [bold]{ $target }[/bold]. Give a reason of at least { $min } words.
 raid-request-preview-ready = You will request a raid on [bold]{ $target }[/bold] at { $location }, because: [italic]"{ $reason }"[/italic]
-raid-request-process-faction = What happens next: the admins and the target's highest-ranking member online are asked. The first answer decides. If approved, there are 5 minutes of prep before the raid goes live for up to 15 minutes.
-raid-request-process-individual = What happens next: the admins review your request. If approved, there are 5 minutes of prep before the raid goes live for up to 15 minutes.
+# #Cythisiax Changed - raid prep is 1 minute now, same for the two lines below
+raid-request-process-faction = What happens next: the admins and the target's highest-ranking member online are asked. The first answer decides. If approved, there is 1 minute of prep before the raid goes live for up to 15 minutes.
+raid-request-process-individual = What happens next: the admins review your request. If approved, there is 1 minute of prep before the raid goes live for up to 15 minutes.
 raid-request-submit-button = Submit request
 raid-request-submit-confirm = Press again to submit
 raid-request-confirm-prompt = Press Submit again to send this request.
@@ -72,7 +73,8 @@ raid-request-card-decided-by = Decided by { $name }:
 raid-request-status-pending = Waiting
 raid-request-status-pending-hint = Waiting for an admin or the target's leader to answer.
 raid-request-status-approved = Approved
-raid-request-status-approved-hint = Approved. Prep is underway; the raid goes live after 5 minutes.
+# #Cythisiax Changed - raid prep is 1 minute now
+raid-request-status-approved-hint = Approved. Prep is underway; the raid goes live after 1 minute.
 raid-request-status-active = Live
 raid-request-status-active-hint = The raid is live. Ally and enemy tags are shown.
 raid-request-status-denied = Denied
