@@ -44,7 +44,7 @@ public enum WarPhase : byte
     Pending,
     /// <summary>War prep ended. Original participants are reviewing their side lists.</summary>
     Review,
-    /// <summary>War is active. /warjoin is closed.</summary>
+    /// <summary>War is active. /warjoin stays open for the rest of the war.</summary>
     Active,
 }
 

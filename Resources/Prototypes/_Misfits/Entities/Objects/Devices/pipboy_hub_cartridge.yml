@@ -112,3 +112,27 @@
       sprite: _Nuclear14/Objects/Misc/pipboy.rsi
       state: pda
   - type: PipBoyHubCartridge
+
+# ── Radio: opens the jukebox player when selected ──
+- type: entity
+  parent: BaseItem
+  id: PipBoyRadioCartridge
+  name: Pip-Boy radio cartridge
+  description: A Pip-Boy music program. Select it to open the radio player.
+  components:
+  - type: Sprite
+    sprite: DeltaV/Objects/Devices/cartridge.rsi
+    state: cart-chat
+  - type: Icon
+    sprite: DeltaV/Objects/Devices/cartridge.rsi
+    state: cart-chat
+  - type: Cartridge
+    programName: pipboy-radio-program-name
+    icon:
+      sprite: _Nuclear14/Objects/Misc/pipboy.rsi
+      state: pda
+  - type: Jukebox
+  - type: UserInterface
+    interfaces:
+      enum.JukeboxUiKey.Key:
+        type: JukeboxBoundUserInterface

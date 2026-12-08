@@ -64,17 +64,31 @@ public sealed class FactionWarClientSystem : EntitySystem
         SubscribeNetworkEvent<WarInviteResultEvent>(OnWarInviteResult);
         SubscribeNetworkEvent<FactionWarForceObserveResultEvent>(OnForceObserveResult); // #Misfits Add
 
+        // #F14 - the war system is now reached through /raid. The old /war entry points are
+        // soft-disabled and only print the retirement notice.
         _conHost.RegisterCommand(
-            "war",
+            "raid",
             Loc.GetString("faction-war-cmd-desc"),
-            "war",
+            "raid",
             OpenWarPanel);
 
         _conHost.RegisterCommand(
-            "warjoin",
+            "raidjoin",
             Loc.GetString("faction-war-join-cmd-desc"),
-            "warjoin",
+            "raidjoin",
             OpenWarJoinPanel);
+
+        _conHost.RegisterCommand(
+            "war",
+            "Removed. Use /raid.",
+            "war",
+            RemovedWarCommand);
+
+        _conHost.RegisterCommand(
+            "warjoin",
+            "Removed. Use /raid.",
+            "warjoin",
+            RemovedWarCommand);
 
         _conHost.RegisterCommand(
             "forcewar",
@@ -243,6 +257,13 @@ public sealed class FactionWarClientSystem : EntitySystem
         RequestPanelData();
     }
 
+    // ── /war and /warjoin are retired ──────────────────────────────────────
+
+    private static void RemovedWarCommand(IConsoleShell shell, string argStr, string[] args)
+    {
+        shell.WriteLine("The old war system is removed, escalate accordingly.");
+    }
+
     /// <summary>The /war panel shows both the war list and join options, so ask for both.</summary>
     private void RequestPanelData()
     {
@@ -409,8 +430,18 @@ public sealed class FactionWarClientSystem : EntitySystem
 
     // ── Overlay lifecycle ──────────────────────────────────────────────────
 
+    // #F14 - soft disable for the faction [ALLY]/[NEUTRAL]/[ENEMY] overlay (and the [SURRENDERED]
+    // tag it draws). Set this back to true to restore it; nothing else needs to change.
+    private static readonly bool AllyTagOverlayEnabled = false;
+
     private void UpdateOverlayVisibility()
     {
+        if (!AllyTagOverlayEnabled)
+        {
+            RemoveOverlay();
+            return;
+        }
+
         if (_activeWars.Count == 0 || _warParticipants.Count == 0)
         {
             RemoveOverlay();

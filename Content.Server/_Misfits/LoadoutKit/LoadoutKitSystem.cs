@@ -163,6 +163,10 @@ public sealed class LoadoutKitSystem : EntitySystem
 
         foreach (var pick in worn)
         {
+            // #F14 Fix - a slot left as Nothing used to delete the role item. Keep the role item instead.
+            if (pick.Item == LoadoutKitPick.Empty)
+                continue;
+
             if (kit.TryGetSlot(pick.Slot, out var slot) && slot.EquipSlot is { } equipSlot
                 && WearerCanUse(mob, equipSlot)) // #Cythisiax Added - no extra bag without the Pack Mule perk
                 SwapWorn(mob, equipSlot, pick.Item);
@@ -184,10 +188,17 @@ public sealed class LoadoutKitSystem : EntitySystem
         if (weapons.Count > 0)
         {
             RemoveRankKit(mob);
+            // #F14 Fix - the same weapon can be picked in both hand slots. Place it once only.
+            var placed = new HashSet<string>();
             foreach (var (item, primary) in weapons)
-                PlaceWeapon(mob, item, primary);
+            {
+                if (!placed.Add(item))
+                    continue;
 
-            foreach (var supply in WeaponSupplies(weapons.Select(w => w.Item).ToList(), jobId, kit))
+                PlaceWeapon(mob, item, primary);
+            }
+
+            foreach (var supply in WeaponSupplies(weapons.Select(w => w.Item).Distinct().ToList(), jobId, kit))
                 Stash(mob, Spawn(supply, _transform.GetMapCoordinates(mob)));
         }
 

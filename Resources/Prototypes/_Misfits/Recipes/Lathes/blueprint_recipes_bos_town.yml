@@ -1687,6 +1687,24 @@
 
     N14Brass: 500
 
+# #F14 Add - Canadian HMG for the town catalog
+- type: latheRecipe
+  id: N14BPTownWeaponHMGCanadian
+  result: N14WeaponHMGcanadian
+  category: N14BlueprintTownWeaponsT4
+  completetime: 16
+  requiresBlueprint: true
+  availableFaction:
+  - Townsfolk
+  materials:
+    Steel: 16000
+
+    N14Brass: 1000
+
+    Wood: 3000
+
+    Leather: 500
+
 # =====================================================================
 # TOWNSFOLK ARMOR RECIPES
 # =====================================================================

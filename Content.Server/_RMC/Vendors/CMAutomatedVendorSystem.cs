@@ -452,7 +452,14 @@ public sealed partial class CMAutomatedVendorSystem : SharedCMAutomatedVendorSys
 
     private bool CanUseVendor(Entity<CMAutomatedVendorComponent> vendor, EntityUid user)
     {
-        // #Cythisiax Removed - Retired the temporary action gate; standard access and job authorization remain.
+        // #F14 - A soft-disabled vendor still opens so the window can show why it is unusable,
+        // but every action against it is refused.
+        if (!vendor.Comp.VendorEnabled)
+        {
+            Deny(vendor, user, vendor.Comp.OutOfServiceMessage);
+            return false;
+        }
+
         if (!vendor.Comp.Hacked && !_access.IsAllowed(user, vendor))
         {
             Deny(vendor, user, "Your access does not authorize this vendor.");

@@ -66,18 +66,19 @@ public sealed class RaidRequestClientSystem : EntitySystem
         SubscribeNetworkEvent<RaidRequestPeerPromptMsg>(OnPeerPrompt);
         SubscribeNetworkEvent<RaidRequestPeerDecisionResultMsg>(OnPeerDecisionResult);
 
-        _conHost.RegisterCommand(
-            "raid",
-            "Open the Raid Request panel.",
-            "raid",
-            OpenRaidPanel);
-
-        // #Cythisiax Added - /raidjoin shortcut, mirrors /warjoin: opens /raid on the Raids tab
-        _conHost.RegisterCommand(
-            "raidjoin",
-            "Open the Raid Request panel on the Raids tab to join an approved raid.",
-            "raidjoin",
-            OpenRaidJoinPanel);
+        // #F14 - the old raid request panel is soft-disabled. /raid now opens the former war panel,
+        // and this system is left in place so its admin tab and windows still compile.
+        // _conHost.RegisterCommand(
+        //     "raid",
+        //     "Open the Raid Request panel.",
+        //     "raid",
+        //     OpenRaidPanel);
+        //
+        // _conHost.RegisterCommand(
+        //     "raidjoin",
+        //     "Open the Raid Request panel on the Raids tab to join an approved raid.",
+        //     "raidjoin",
+        //     OpenRaidJoinPanel);
     }
 
     public override void Shutdown()

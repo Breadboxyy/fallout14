@@ -12,7 +12,19 @@ namespace Content.Shared._RMC.Vendors;
 [Access(typeof(SharedCMAutomatedVendorSystem))]
 public sealed partial class CMAutomatedVendorComponent : Component
 {
-    // #Cythisiax Removed - Retired the temporary vendor-disable field now that NCR requisitions are active again.
+    /// <summary>
+    /// Controls whether this vendor may be used. A disabled vendor still opens, but the window shows
+    /// <see cref="OutOfServiceMessage"/> instead of the catalogue, and every action is refused.
+    /// </summary>
+    [DataField("enabled"), AutoNetworkedField]
+    public bool VendorEnabled = true;
+
+    /// <summary>
+    /// Text shown in place of the whole vendor window while <see cref="VendorEnabled"/> is false.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public string OutOfServiceMessage = "Out of service!";
+
     /// <summary>
     /// Optional runtime stock pool shared by every automated vendor with the same identifier.
     /// When omitted, this vendor retains independent stock, resupply, and equipment storage.

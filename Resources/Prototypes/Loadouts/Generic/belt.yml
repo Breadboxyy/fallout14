@@ -1,1 +1,9 @@
 #delete
+
+# #F14 Add - medical belt on the loadout screen instead of on job starting gear
+- type: loadout
+  id: N14LoadoutBeltMedical
+  category: Items
+  cost: 2
+  items:
+    - ClothingBeltMedicalFilled

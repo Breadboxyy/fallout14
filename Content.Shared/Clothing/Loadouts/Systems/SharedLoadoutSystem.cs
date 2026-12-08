@@ -174,6 +174,10 @@ public sealed class SharedLoadoutSystem : EntitySystem
                             if (!_inventory.TryGetSlotEntity(uid, curSlot.Name, out var slotItem))
                                 continue;
 
+                            // #F14 Fix - only delete the old item when the new one can really go there
+                            if (!_inventory.CanEquip(uid, item, curSlot.Name, out _))
+                                continue;
+
                             EntityManager.DeleteEntity(slotItem.Value);
                             deleted = true;
                         }

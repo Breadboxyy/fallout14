@@ -1,12 +1,12 @@
 # Faction War Panel (FactionWarWindow GUI) - #Misfits Add
 # #Misfits Refactor - /war panel redesign: tabs, war cards with inline join/ceasefire, guided declare form.
 
-faction-war-cmd-desc = Opens the War panel.
-faction-war-join-cmd-desc = Opens the War panel on the Wars tab, where you can join a side in a pending war.
+faction-war-cmd-desc = Opens the Raid panel.
+faction-war-join-cmd-desc = Opens the Raid panel on the Wars tab, where you can join a side.
 
 faction-war-window-title = War
 faction-war-refresh = Refresh
-faction-war-raid-notice = Declaring war does not approve raids. Use /raid to request one.
+faction-war-raid-notice = Raids do not require the other side's consent.
 
 # Summary row
 faction-war-summary-no-character = No character

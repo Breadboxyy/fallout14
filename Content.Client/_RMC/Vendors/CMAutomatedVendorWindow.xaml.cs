@@ -43,15 +43,31 @@ public sealed partial class CMAutomatedVendorWindow : DefaultWindow
         IoCManager.InjectDependencies(this);
         _sprites = _entities.System<SpriteSystem>();
         SearchBar.OnTextChanged += _ => Rebuild();
+        OutOfServiceLabel.Visible = false;
+        OutOfServiceLabel.StyleClasses.Add("LabelHeading");
+        OutOfServiceLabel.FontColorOverride = Color.Red;
     }
 
     public void UpdateState(CMAutomatedVendorState state)
     {
         _state = state;
         Title = state.VendorTitle;
+        VendorContent.Visible = true;
+        OutOfServiceLabel.Visible = false;
         _allocationCategory = EnsureCategory(_allocationCategory, GetAllocationCategories(state));
         _sharedCategory = EnsureCategory(_sharedCategory, GetSharedCategories(state));
         Rebuild();
+    }
+
+    /// <summary>
+    /// #F14 - Soft-disabled vendors replace the entire catalogue with a single notice.
+    /// </summary>
+    public void ShowOutOfService(string message)
+    {
+        _state = null;
+        VendorContent.Visible = false;
+        OutOfServiceLabel.Text = message;
+        OutOfServiceLabel.Visible = true;
     }
 
     protected override void FrameUpdate(FrameEventArgs args)

@@ -76,7 +76,6 @@
     id: N14IDFollowerHead
     ears: N14ClothingHeadsetFollowers
     outerClothing: N14ClothingOuterCoatFollowerLab
-    belt: N14ClothingBeltMedicalFilled
     pocket1: SurgicalSterilanSpray
     pocket2: N14HandheldHealthAnalyzer
     head: ClothingHeadHatBeretMedic
@@ -146,7 +145,6 @@
     id: N14IDFollowerHead
     ears: N14ClothingHeadsetFollowers
     outerClothing: N14ClothingOuterCoatFollowerLab
-    belt: N14ClothingBeltMedicalFilled
     pocket1: SurgicalSterilanSpray
     pocket2: N14HandheldHealthAnalyzer
     head: ClothingHeadHatBeretMedic
@@ -210,7 +208,6 @@
     id: N14IDFollowerDoctor
     ears: N14ClothingHeadsetFollowers
     outerClothing: N14ClothingOuterCoatFollowerLab
-    belt: N14ClothingBeltMedicalFilled
     pocket1: SurgicalSterilanSpray
     pocket2: N14HandheldHealthAnalyzer
   innerClothingSkirt: N14ClothingUniformJumpskirtFalloutBlack
@@ -272,7 +269,6 @@
     id: N14IDFollowerGuard
     ears: N14ClothingHeadsetFollowers
     outerClothing: N14ClothingOuterCoatFollowersArmored
-    belt: ClothingBelt10mmfilled
     pocket1: Handcuffs
     pocket2: N14HandheldHealthAnalyzer
   innerClothingSkirt: N14ClothingUniformJumpskirtFalloutBlack
@@ -336,7 +332,6 @@
     neck: ClothingNeckStethoscope
     id: N14IDFollowerVolunteer
     ears: N14ClothingHeadsetFollowers
-    belt: ClothingBeltMedicalFilled
     pocket1: N14HandheldHealthAnalyzer
     pocket2: Brutepack
   innerClothingSkirt: N14ClothingUniformJumpskirtFalloutBlack

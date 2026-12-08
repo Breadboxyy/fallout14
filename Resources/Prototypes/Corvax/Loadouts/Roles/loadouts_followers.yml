@@ -16,3 +16,51 @@
       min: 180000 # 50 hours. Only the most seasoned Followers.
   items:
     - MisfitsClothingOuterFollowersResponderDuster
+
+# #F14 Add - casualty tracker for the followers
+- type: loadout
+  id: MisfitsLoadoutFollowerCasualtyTracker
+  category: Roles
+  cost: 0
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - FollowerDirector
+        - FollowerHead
+        - FollowerDoctor
+        - FollowerGuard
+        - FollowerVolunteer
+  items:
+    - FollowersCasualtyTracker
+
+# #F14 Add - follower sidearms, recharger pistol and beanbag shotgun
+- type: loadout
+  id: MisfitsLoadoutFollowerRechargerPistol
+  category: Roles
+  cost: 2
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - FollowerDirector
+        - FollowerHead
+        - FollowerDoctor
+        - FollowerGuard
+        - FollowerVolunteer
+  items:
+    - N14WeaponLaserPistolRecharger
+
+- type: loadout
+  id: MisfitsLoadoutFollowerBeanbagShotgun
+  category: Roles
+  cost: 2
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - FollowerDirector
+        - FollowerHead
+        - FollowerDoctor
+        - FollowerGuard
+        - FollowerVolunteer
+  items:
+    - N14WeaponShotgun
+    - MisfitsMagazineBox12GaugeBeanbag

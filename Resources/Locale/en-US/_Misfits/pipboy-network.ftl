@@ -6,6 +6,7 @@ pipboy-contacts-program-name = Pip-Boy Contacts
 pipboy-groups-program-name = Pip-Boy Groups
 pipboy-directory-program-name = Pip-Boy Directory
 pipboy-settings-program-name = Pip-Boy Settings
+pipboy-radio-program-name = Radio
 
 # Header
 pipboy-hub-title = Pip-Boy Hub

@@ -1,7 +1,7 @@
 // #Misfits Refactor - Server-side player-to-player war system.
 // Handles GUI form submissions from clients (declare/ceasefire/warjoin) and the admin /forcewar command.
 // Active war state is maintained here and broadcast to all clients on every change.
-// Wars go through a 10-minute Pending phase (during which /warjoin and original-player invites are open), then become Active.
+// Wars go through a one-minute Pending phase, then become Active. /warjoin stays open for the whole war.
 // Acceptance is optional - wars progress after the Pending phase regardless of whether the target accepts.
 // A war is bound to two character entities: the declarer and the declared-against (character-bound, not account-bound).
 // /warjoin is still supported; certain factions auto-enlist their members on declaration.
@@ -44,10 +44,10 @@ namespace Content.Server._Misfits.FactionWar;
 /// Manages player-to-player war declarations, ceasefires, and individual war participation.
 /// Rules enforced here (all game-logic stays server-side):
 ///   - Any two different players can declare war on each other.
-///   - Wars enter a 10-minute Pending phase before becoming active (during which /warjoin is open).
+///   - Wars enter a one-minute Pending phase before becoming active.
 ///   - Acceptance is optional - wars still progress after Pending regardless of target acceptance.
-///   - During Pending, any player may /warjoin on either side (except the original 2).
-///   - Once Active, /warjoin is closed.
+///   - Any player may /warjoin on either side (except the original 2), during Pending and for the
+///     whole time the war is Active.
 ///   - Raids require both participants to be part of the original 2 players in the war.
 ///   - Only original 2 players can end the war (via ceasefire proposal).
 ///   - War history is logged for every event (declaration, acceptance, join, ceasefire).
@@ -676,7 +676,7 @@ public sealed class FactionWarSystem : EntitySystem
             $"WAR DECLARED\n" +
             $"{warEntry.DeclaredByCharacterName} has declared war on {warEntry.DeclaredAgainstCharacterName}!\n" +
             $"Reason: \"{reason}\"\n\n" +
-            $"War begins in {FormatDuration(WarPrepDuration)}. Use /warjoin to pick a side.",
+            $"War begins in {FormatDuration(WarPrepDuration)}. Use /raidjoin to pick a side.",
             Color.OrangeRed);
 
         SendResult(player, true, $"War declared. Begins in {FormatDuration(WarPrepDuration)}.");
@@ -736,7 +736,7 @@ public sealed class FactionWarSystem : EntitySystem
             $"WAR ACCEPTED\n" +
             $"{Name(player.AttachedEntity ?? EntityUid.Invalid)} has accepted the war and named their side!\n" +
             $"{war.SideName1} vs {war.SideName2}\n\n" +
-            $"War begins in {FormatDuration(WarPrepDuration)}. Use (/warjoin) to choose a side.",
+            $"War begins in {FormatDuration(WarPrepDuration)}. Use (/raidjoin) to choose a side.",
             Color.OrangeRed);
 
         SendResult(player, true, $"Side named. War begins in {FormatDuration(WarPrepDuration)}.");
@@ -770,29 +770,9 @@ public sealed class FactionWarSystem : EntitySystem
             return;
         }
 
-        _activeWars.Remove(war.WarKey);
-        _warActivationTimes.Remove(war.WarKey);
+        // #F14 - raids cannot be declined. The target may name their side, but the raid still starts.
         _pendingAcceptancePrompts.Remove(war.WarKey);
-
-        // A faction/group declaration may have enlisted more than the two
-        // representatives. Releasing every roster entry prevents a rejected
-        // pending war from permanently blocking those players from later wars.
-        foreach (var participant in war.Participants.Keys)
-        {
-            _warParticipants.Remove(participant);
-            _surrenderedParticipants.Remove(participant);
-            _observerParticipants.Remove(participant);
-        }
-
-        BroadcastWarState();
-        SendPanelDataToAll();
-
-        DispatchWarAnnouncement(
-            $"WAR REJECTED\n" +
-            $"{Name(rejectEntity)} rejected the war declaration.",
-            Color.Gray);
-
-        SendResult(player, true, "War declaration rejected.");
+        SendResult(player, false, "Raids cannot be declined. Name your side, or fight.");
     }
 
     // ── GUI: Ceasefire ────────────────────────────────────────────────────
@@ -994,9 +974,9 @@ public sealed class FactionWarSystem : EntitySystem
 
         var panelEntity = player.AttachedEntity is { } ppe ? GetNetEntity(ppe) : default;
 
-        // List pending wars this character can join (character-bound check via entity)
+        // #F14 - wars stay joinable for their whole life, not only during the one minute prep window.
         data.AvailableWars = _activeWars.Values
-            .Where(w => w.Phase == WarPhase.Pending && !w.Participants.ContainsKey(panelEntity))
+            .Where(w => !w.Participants.ContainsKey(panelEntity))
             .ToList();
 
         // List active wars for reference
@@ -1008,7 +988,7 @@ public sealed class FactionWarSystem : EntitySystem
         data.AlreadyInWar = panelEntity != default && _warParticipants.ContainsKey(panelEntity);
 
         if (data.AvailableWars.Count == 0 && !data.AlreadyInWar)
-            data.StatusMessage = "No pending wars to join.";
+            data.StatusMessage = "No wars to join.";
 
         RaiseNetworkEvent(data, player);
     }
@@ -1037,12 +1017,6 @@ public sealed class FactionWarSystem : EntitySystem
         if (!_activeWars.TryGetValue(msg.WarKey, out var war))
         {
             SendJoinResult(player, false, "That war is not in a joinable state.");
-            return;
-        }
-
-        if (war.Phase != WarPhase.Pending)
-        {
-            SendJoinResult(player, false, "That war is not pending.");
             return;
         }
 
@@ -1180,7 +1154,7 @@ public sealed class FactionWarSystem : EntitySystem
             return;
         }
 
-        if (!_activeWars.TryGetValue(invite.WarKey, out var war) || war.Phase != WarPhase.Pending)
+        if (!_activeWars.TryGetValue(invite.WarKey, out var war))
         {
             RaiseNetworkEvent(new WarInviteResultEvent
             {
@@ -1869,7 +1843,7 @@ public sealed class FactionWarSystem : EntitySystem
         DispatchWarAnnouncement(
             $"WAR HAS BEGUN\n" +
             $"The conflict between {war.SideName1} and {war.SideName2} is now active!\n" +
-            $"(/warjoin) is now closed for this conflict.\n" +
+            $"(/raidjoin) is still open: anyone may pick a side while the war runs.\n" +
             $"The war will only end by ceasefire.",
             Color.OrangeRed);
     }

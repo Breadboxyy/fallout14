@@ -64,7 +64,7 @@
           True: { visible: true }
           False: { visible: false }
   - type: ItemToggleSize
-    activatedSize: Large
+    activatedSize: Huge
   - type: ItemToggleHot
   - type: UseDelay
   - type: ItemToggle
@@ -166,7 +166,7 @@
           True: { visible: true }
           False: { visible: false }
   - type: ItemToggleSize
-    activatedSize: Large
+    activatedSize: Huge
   - type: ItemToggleHot
   - type: ToggleableLightVisuals
     spriteLayer: flame
@@ -273,7 +273,7 @@
           True: { visible: true }
           False: { visible: false }
   - type: ItemToggleSize
-    activatedSize: Large
+    activatedSize: Huge
   - type: ItemToggleHot
   - type: ToggleableLightVisuals
     spriteLayer: flame

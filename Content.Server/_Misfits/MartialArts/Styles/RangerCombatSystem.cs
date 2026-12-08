@@ -9,6 +9,7 @@ using Content.Shared.Popups;
 using Content.Shared.Stunnable;
 using Content.Shared.Throwing;
 using Robust.Shared.Audio.Systems;
+using Robust.Shared.Random;
 
 namespace Content.Server._Misfits.MartialArts.Styles;
 
@@ -20,7 +21,11 @@ namespace Content.Server._Misfits.MartialArts.Styles;
 /// </summary>
 public sealed class RangerCombatSystem : EntitySystem
 {
+    // #F14 - chance for the quick disarm combo to actually strip the target
+    private const float QuickDisarmChance = 0.5f;
+
     [Dependency] private readonly DamageableSystem _damageable = default!;
+    [Dependency] private readonly IRobustRandom _random = default!;
     [Dependency] private readonly GrabIntentSystem _grab = default!;
     [Dependency] private readonly SharedAudioSystem _audio = default!;
     [Dependency] private readonly SharedHandsSystem _hands = default!;
@@ -60,13 +65,19 @@ public sealed class RangerCombatSystem : EntitySystem
     /// <summary>Quick Disarm: Disarm+Harm — strip the target's weapon and stagger them.</summary>
     private void ExecuteQuickDisarm(EntityUid uid, EntityUid target, MisfitsComboPrototype combo)
     {
-        if (TryComp<HandsComponent>(target, out var targetHands))
+        // #F14 - the strip is a coin flip now, damage still lands either way
+        if (_random.Prob(QuickDisarmChance))
         {
-            foreach (var hand in _hands.EnumerateHands(target, targetHands))
-                _hands.TryDrop(target, hand, checkActionBlocker: false, doDropInteraction: false, handsComp: targetHands);
+            if (TryComp<HandsComponent>(target, out var targetHands))
+            {
+                foreach (var hand in _hands.EnumerateHands(target, targetHands))
+                    _hands.TryDrop(target, hand, checkActionBlocker: false, doDropInteraction: false, handsComp: targetHands);
+            }
+
+            _popup.PopupEntity(Loc.GetString("martial-arts-ranger-quick-disarm", ("target", target)), target, uid, PopupType.Medium);
         }
+
         ApplyComboEffects(uid, target, combo);
-        _popup.PopupEntity(Loc.GetString("martial-arts-ranger-quick-disarm", ("target", target)), target, uid, PopupType.Medium);
     }
 
     /// <summary>Pressure Point: Harm+Disarm+Disarm — stun and drain stamina from a precision nerve strike.</summary>

@@ -87,6 +87,7 @@
       - PipBoyGroupsCartridge     # #Misfits Add - PipBoy Groups: group chat, waypoints, map tracking
       - PipBoyDirectoryCartridge  # #Misfits Add - PipBoy Directory: network listing, dead drops
       - PipBoySettingsCartridge   # #Misfits Add - PipBoy Settings: visibility, status, password lock
+      - PipBoyRadioCartridge      # #F14 Add - Pip-Boy Radio: opens the jukebox player
       - MisfitsWastelandMapCartridge  # #Misfits Change - Pip-Boy shared faction map program
 
 - type: entity
