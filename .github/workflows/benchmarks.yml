@@ -45,3 +45,4 @@ jobs:
           dotnet run --filter '*' --configuration Release
           cd ../../..
           rm -rf benchmark_run_content_${{ github.sha }}
+
