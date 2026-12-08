@@ -2,6 +2,7 @@ using System.Linq;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using Content.Server._f14.Expeditions;
+using Content.Server._Misfits.Expeditions;
 using Content.Server.Procedural;
 using Content.Shared.Procedural;
 using Robust.Shared.GameObjects;
