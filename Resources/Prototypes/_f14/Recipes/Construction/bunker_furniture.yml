@@ -1,0 +1,341 @@
+- type: construction
+  hide: false
+  id: F14WeaponPlaque
+  name: weapon plaque
+  description: Weapon plaque for furnishing your home.
+  graph: F14WeaponPlaque
+  startNode: start
+  targetNode: finished
+  category: construction-category-furniture
+  icon:
+    sprite: Structures/Wallmounts/signs.rsi
+    state: kiddieplaque
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canRotate: true
+  canBuildInImpassable: true
+
+- type: construction
+  hide: false
+  id: F14BunkerWallLight
+  name: bunker wall light
+  description: Bunker wall light for furnishing your home.
+  graph: F14BunkerWallLight
+  startNode: start
+  targetNode: finished
+  category: construction-category-furniture
+  icon:
+    sprite: Structures/Wallmounts/Lighting/light_tube.rsi
+    state: base
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canRotate: true
+  canBuildInImpassable: true
+
+- type: construction
+  hide: false
+  id: F14CarpetRed
+  name: red carpet
+  description: Red carpet for furnishing your home.
+  graph: F14CarpetRed
+  startNode: start
+  targetNode: finished
+  category: construction-category-furniture
+  icon:
+    sprite: Objects/Tiles/tile.rsi
+    state: carpet-red
+  objectType: Item
+
+- type: construction
+  hide: false
+  id: F14CarpetBlack
+  name: black carpet
+  description: Black carpet for furnishing your home.
+  graph: F14CarpetBlack
+  startNode: start
+  targetNode: finished
+  category: construction-category-furniture
+  icon:
+    sprite: Objects/Tiles/tile.rsi
+    state: carpet-black
+  objectType: Item
+
+- type: construction
+  hide: false
+  id: F14CarpetBlue
+  name: blue carpet
+  description: Blue carpet for furnishing your home.
+  graph: F14CarpetBlue
+  startNode: start
+  targetNode: finished
+  category: construction-category-furniture
+  icon:
+    sprite: Objects/Tiles/tile.rsi
+    state: carpet-blue
+  objectType: Item
+
+- type: construction
+  hide: false
+  id: F14CarpetGreen
+  name: green carpet
+  description: Green carpet for furnishing your home.
+  graph: F14CarpetGreen
+  startNode: start
+  targetNode: finished
+  category: construction-category-furniture
+  icon:
+    sprite: Objects/Tiles/tile.rsi
+    state: carpet-green
+  objectType: Item
+
+- type: construction
+  hide: false
+  id: F14CarpetOrange
+  name: orange carpet
+  description: Orange carpet for furnishing your home.
+  graph: F14CarpetOrange
+  startNode: start
+  targetNode: finished
+  category: construction-category-furniture
+  icon:
+    sprite: Objects/Tiles/tile.rsi
+    state: carpet-orange
+  objectType: Item
+
+- type: construction
+  hide: false
+  id: F14CarpetSkyBlue
+  name: skyblue carpet
+  description: Skyblue carpet for furnishing your home.
+  graph: F14CarpetSkyBlue
+  startNode: start
+  targetNode: finished
+  category: construction-category-furniture
+  icon:
+    sprite: Objects/Tiles/tile.rsi
+    state: carpet-skyblue
+  objectType: Item
+
+- type: construction
+  hide: false
+  id: F14CarpetPurple
+  name: purple carpet
+  description: Purple carpet for furnishing your home.
+  graph: F14CarpetPurple
+  startNode: start
+  targetNode: finished
+  category: construction-category-furniture
+  icon:
+    sprite: Objects/Tiles/tile.rsi
+    state: carpet-purple
+  objectType: Item
+
+- type: construction
+  hide: false
+  id: F14CarpetPink
+  name: pink carpet
+  description: Pink carpet for furnishing your home.
+  graph: F14CarpetPink
+  startNode: start
+  targetNode: finished
+  category: construction-category-furniture
+  icon:
+    sprite: Objects/Tiles/tile.rsi
+    state: carpet-pink
+  objectType: Item
+
+- type: construction
+  hide: false
+  id: F14CarpetCyan
+  name: cyan carpet
+  description: Cyan carpet for furnishing your home.
+  graph: F14CarpetCyan
+  startNode: start
+  targetNode: finished
+  category: construction-category-furniture
+  icon:
+    sprite: Objects/Tiles/tile.rsi
+    state: carpet-cyan
+  objectType: Item
+
+- type: construction
+  hide: false
+  id: F14CarpetWhite
+  name: white carpet
+  description: White carpet for furnishing your home.
+  graph: F14CarpetWhite
+  startNode: start
+  targetNode: finished
+  category: construction-category-furniture
+  icon:
+    sprite: Objects/Tiles/tile.rsi
+    state: carpet-white
+  objectType: Item
+
+- type: construction
+  hide: false
+  id: F14LightTubeWhite
+  name: white light tube
+  description: White light tube for furnishing your home.
+  graph: F14LightTubeWhite
+  startNode: start
+  targetNode: finished
+  category: construction-category-utilities
+  icon:
+    sprite: Objects/Power/light_tube.rsi
+    state: normal
+  objectType: Item
+
+- type: construction
+  hide: false
+  id: F14LightTubeWarmWhite
+  name: warm white light tube
+  description: Warm white light tube for furnishing your home.
+  graph: F14LightTubeWarmWhite
+  startNode: start
+  targetNode: finished
+  category: construction-category-utilities
+  icon:
+    sprite: Objects/Power/light_tube.rsi
+    state: normal
+  objectType: Item
+
+- type: construction
+  hide: false
+  id: F14LightTubeRed
+  name: red light tube
+  description: Red light tube for furnishing your home.
+  graph: F14LightTubeRed
+  startNode: start
+  targetNode: finished
+  category: construction-category-utilities
+  icon:
+    sprite: Objects/Power/light_tube.rsi
+    state: normal
+  objectType: Item
+
+- type: construction
+  hide: false
+  id: F14LightTubeOrange
+  name: orange light tube
+  description: Orange light tube for furnishing your home.
+  graph: F14LightTubeOrange
+  startNode: start
+  targetNode: finished
+  category: construction-category-utilities
+  icon:
+    sprite: Objects/Power/light_tube.rsi
+    state: normal
+  objectType: Item
+
+- type: construction
+  hide: false
+  id: F14LightTubeYellow
+  name: yellow light tube
+  description: Yellow light tube for furnishing your home.
+  graph: F14LightTubeYellow
+  startNode: start
+  targetNode: finished
+  category: construction-category-utilities
+  icon:
+    sprite: Objects/Power/light_tube.rsi
+    state: normal
+  objectType: Item
+
+- type: construction
+  hide: false
+  id: F14LightTubeGreen
+  name: green light tube
+  description: Green light tube for furnishing your home.
+  graph: F14LightTubeGreen
+  startNode: start
+  targetNode: finished
+  category: construction-category-utilities
+  icon:
+    sprite: Objects/Power/light_tube.rsi
+    state: normal
+  objectType: Item
+
+- type: construction
+  hide: false
+  id: F14LightTubeCyan
+  name: cyan light tube
+  description: Cyan light tube for furnishing your home.
+  graph: F14LightTubeCyan
+  startNode: start
+  targetNode: finished
+  category: construction-category-utilities
+  icon:
+    sprite: Objects/Power/light_tube.rsi
+    state: normal
+  objectType: Item
+
+- type: construction
+  hide: false
+  id: F14LightTubeSkyBlue
+  name: sky blue light tube
+  description: Sky blue light tube for furnishing your home.
+  graph: F14LightTubeSkyBlue
+  startNode: start
+  targetNode: finished
+  category: construction-category-utilities
+  icon:
+    sprite: Objects/Power/light_tube.rsi
+    state: normal
+  objectType: Item
+
+- type: construction
+  hide: false
+  id: F14LightTubeBlue
+  name: blue light tube
+  description: Blue light tube for furnishing your home.
+  graph: F14LightTubeBlue
+  startNode: start
+  targetNode: finished
+  category: construction-category-utilities
+  icon:
+    sprite: Objects/Power/light_tube.rsi
+    state: normal
+  objectType: Item
+
+- type: construction
+  hide: false
+  id: F14LightTubePurple
+  name: purple light tube
+  description: Purple light tube for furnishing your home.
+  graph: F14LightTubePurple
+  startNode: start
+  targetNode: finished
+  category: construction-category-utilities
+  icon:
+    sprite: Objects/Power/light_tube.rsi
+    state: normal
+  objectType: Item
+
+- type: construction
+  hide: false
+  id: F14LightTubePink
+  name: pink light tube
+  description: Pink light tube for furnishing your home.
+  graph: F14LightTubePink
+  startNode: start
+  targetNode: finished
+  category: construction-category-utilities
+  icon:
+    sprite: Objects/Power/light_tube.rsi
+    state: normal
+  objectType: Item
+
+- type: construction
+  hide: false
+  id: F14LightTubeBlacklight
+  name: blacklight light tube
+  description: Blacklight light tube for furnishing your home.
+  graph: F14LightTubeBlacklight
+  startNode: start
+  targetNode: finished
+  category: construction-category-utilities
+  icon:
+    sprite: Objects/Power/light_tube.rsi
+    state: normal
+  objectType: Item

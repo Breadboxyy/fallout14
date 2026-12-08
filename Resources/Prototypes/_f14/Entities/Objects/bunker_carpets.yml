@@ -1,0 +1,79 @@
+- type: entity
+  id: F14CarpetRed
+  parent: FloorCarpetItemRed
+  components:
+  - type: Construction
+    graph: F14CarpetRed
+    node: finished
+
+- type: entity
+  id: F14CarpetBlack
+  parent: FloorCarpetItemBlack
+  components:
+  - type: Construction
+    graph: F14CarpetBlack
+    node: finished
+
+- type: entity
+  id: F14CarpetBlue
+  parent: FloorCarpetItemBlue
+  components:
+  - type: Construction
+    graph: F14CarpetBlue
+    node: finished
+
+- type: entity
+  id: F14CarpetGreen
+  parent: FloorCarpetItemGreen
+  components:
+  - type: Construction
+    graph: F14CarpetGreen
+    node: finished
+
+- type: entity
+  id: F14CarpetOrange
+  parent: FloorCarpetItemOrange
+  components:
+  - type: Construction
+    graph: F14CarpetOrange
+    node: finished
+
+- type: entity
+  id: F14CarpetSkyBlue
+  parent: FloorCarpetItemSkyBlue
+  components:
+  - type: Construction
+    graph: F14CarpetSkyBlue
+    node: finished
+
+- type: entity
+  id: F14CarpetPurple
+  parent: FloorCarpetItemPurple
+  components:
+  - type: Construction
+    graph: F14CarpetPurple
+    node: finished
+
+- type: entity
+  id: F14CarpetPink
+  parent: FloorCarpetItemPink
+  components:
+  - type: Construction
+    graph: F14CarpetPink
+    node: finished
+
+- type: entity
+  id: F14CarpetCyan
+  parent: FloorCarpetItemCyan
+  components:
+  - type: Construction
+    graph: F14CarpetCyan
+    node: finished
+
+- type: entity
+  id: F14CarpetWhite
+  parent: FloorCarpetItemWhite
+  components:
+  - type: Construction
+    graph: F14CarpetWhite
+    node: finished
