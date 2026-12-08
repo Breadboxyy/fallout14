@@ -15,6 +15,8 @@ scout-report-at-base = [Scout Report] {$faction} is holding inside their base.
 scout-report-spotted = [Scout Report] {$size} {$faction} force spotted in {$region}.
 scout-report-dug-in = [Scout Report] {$faction} force has dug in at {$region}.
 scout-report-took-area = [Scout Report] {$faction} has taken control of {$region}.
+# #F14 Add - territory entry warning
+territory-enter-notice = You are entering {$faction} territory, proceed with caution.
 scout-size-large = Large
 scout-size-medium = Medium
 scout-size-small = Small

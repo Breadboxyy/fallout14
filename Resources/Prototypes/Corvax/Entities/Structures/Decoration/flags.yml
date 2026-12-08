@@ -9,3 +9,5 @@
   - type: Construction
     graph: DecorationFlagLegion
     node: FlagLegion
+  - type: TerritoryBanner # #F14 Add - plants the Legion claim on a region
+    faction: CaesarLegion

@@ -5,6 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.Numerics;
 using Content.Server._Misfits.FactionWar;
+using Content.Server._Misfits.Territory; // #F14 Add - region ownership and colours come from the territory system
 using Content.Shared.Cuffs.Components;
 using Content.Shared.GameTicking;
 using Content.Shared._Misfits.StealthBoy;
@@ -127,6 +128,7 @@ public sealed class WastelandMapSystem : EntitySystem
 [Dependency] private readonly SharedMapSystem _mapSystem = default!;
 [Dependency] private readonly InventorySystem _inventorySystem = default!; // #Misfits Add - C-27 ID slot lookup
     [Dependency] private readonly FactionWarSystem _factionWar = default!; // #Cythisiax Added - who is at war with who
+    [Dependency] private readonly TerritorySystem _territory = default!; // #F14 Add - who holds each region now
     [Dependency] private readonly IRobustRandom _random = default!; // #Cythisiax Added - blurs where scouts saw a force
 
     // #Cythisiax Added - scout report settings
@@ -134,6 +136,7 @@ public sealed class WastelandMapSystem : EntitySystem
     private const int ScoutMinForce = 3;
     private const int ScoutDugInChecks = 5;
     private const float ScoutBlur = 6f;
+    private const float PartyRadius = 15f; // #F14 Add - players within this distance of each other count as one party
     private const int ScoutControlChecks = 15; // one check a minute so this is 15 minutes of holding an area
 
     // Rangers go first so a Ranger never gets counted as NCR Army
@@ -160,6 +163,8 @@ public sealed class WastelandMapSystem : EntitySystem
 
     private float _scoutAccumulator;
     private readonly Dictionary<(string Faction, MapId Map, int Region), ScoutGroup> _scoutGroups = new();
+    // #F14 Add - positions per faction per region, clustered so two columns in one region drop two blips
+    private readonly Dictionary<(string Faction, MapId Map, int Region), List<Vector2>> _scoutPartyPositions = new();
     private readonly Dictionary<string, int> _scoutOnline = new();
     private readonly Dictionary<string, int> _scoutHome = new();
     private readonly Dictionary<string, int> _scoutLastHome = new();
@@ -518,21 +523,20 @@ public sealed class WastelandMapSystem : EntitySystem
         if (config == null && !TryGetScoutConfig(mapId, out config))
             return [];
 
-        // #Cythisiax Edited - rebuilt whenever an area changes hands so the holder's colour shows
-        if (_scoutRegionBoxes.TryGetValue((config.ID, mapId), out var cached) && cached.Version == _areaOwnerVersion)
+        // #F14 Edit - rebuilt whenever the territory changes so the holder's colour and grey contests show
+        if (_scoutRegionBoxes.TryGetValue((config.ID, mapId), out var cached) && cached.Version == _territory.Version)
             return cached.Boxes;
 
         var boxes = new WastelandMapRegionBox[config.Regions.Count];
         for (var i = 0; i < boxes.Length; i++)
         {
             var region = config.Regions[i];
-            var owner = _areaOwners.GetValueOrDefault((mapId, i)) ?? region.HomeOf;
-            var color = owner != null ? config.FactionColors.GetValueOrDefault(owner) : default;
+            var color = _territory.GetColor(mapId, i, config.FactionColors);
             boxes[i] = new WastelandMapRegionBox(region.Name, region.Bounds.Left, region.Bounds.Bottom,
                 region.Bounds.Right, region.Bounds.Top, region.HomeOf != null, color);
         }
 
-        _scoutRegionBoxes[(config.ID, mapId)] = (_areaOwnerVersion, boxes);
+        _scoutRegionBoxes[(config.ID, mapId)] = (_territory.Version, boxes);
         return boxes;
     }
 
@@ -975,6 +979,7 @@ public sealed class WastelandMapSystem : EntitySystem
         _scoutHome.Clear();
         _scoutHomeSpot.Clear();
         _homeHolders.Clear();
+        _scoutPartyPositions.Clear();
         foreach (var group in _scoutGroups.Values)
         {
             group.Count = 0;
@@ -1023,6 +1028,15 @@ public sealed class WastelandMapSystem : EntitySystem
 
             found.Count++;
             found.Sum += pos;
+
+            // #F14 Add - keep the raw spot so parties can be split by distance later
+            if (!_scoutPartyPositions.TryGetValue(key, out var partyPositions))
+            {
+                partyPositions = new List<Vector2>();
+                _scoutPartyPositions[key] = partyPositions;
+            }
+
+            partyPositions.Add(pos);
         }
 
         _scoutAlerts.Clear();
@@ -1100,22 +1114,59 @@ public sealed class WastelandMapSystem : EntitySystem
                     ("faction", name), ("region", regionName))));
             }
             group.Size = size;
-
-            var dugIn = group.Checks >= ScoutDugInChecks;
-            var label = dugIn
-                ? Loc.GetString("scout-map-dug-in", ("faction", name))
-                : Loc.GetString("scout-map-force", ("size", size), ("faction", name));
-            AddScoutBlip(key.Faction, key.Map, new WastelandMapTrackedBlip(group.Shown.X, group.Shown.Y, label,
-                dugIn ? WastelandMapTrackedBlipKind.ScoutDugIn : WastelandMapTrackedBlipKind.ScoutForce));
         }
 
         foreach (var key in _scoutRemove)
             _scoutGroups.Remove(key);
 
+        // #F14 Add - one blip per party of three or more, split by distance inside the region
+        foreach (var (key, positions) in _scoutPartyPositions)
+        {
+            if (positions.Count < ScoutMinForce)
+                continue;
+
+            var leftover = new List<Vector2>(positions);
+            while (leftover.Count >= ScoutMinForce)
+            {
+                var seed = leftover[0];
+                leftover.RemoveAt(0);
+                var cluster = new List<Vector2> { seed };
+
+                for (var i = leftover.Count - 1; i >= 0; i--)
+                {
+                    if (Vector2.Distance(leftover[i], seed) > PartyRadius)
+                        continue;
+
+                    cluster.Add(leftover[i]);
+                    leftover.RemoveAt(i);
+                }
+
+                if (cluster.Count < ScoutMinForce)
+                    continue;
+
+                var centroid = Vector2.Zero;
+                foreach (var point in cluster)
+                    centroid += point;
+                centroid /= cluster.Count;
+                centroid += _random.NextVector2(ScoutBlur);
+
+                var name = GetScoutFactionName(key.Faction);
+                var size = GetScoutSize(cluster.Count, _scoutOnline.GetValueOrDefault(key.Faction));
+                var dugIn = _scoutGroups.TryGetValue(key, out var group) && group.Checks >= ScoutDugInChecks;
+                var label = dugIn
+                    ? Loc.GetString("scout-map-dug-in", ("faction", name))
+                    : Loc.GetString("scout-map-force", ("size", size), ("faction", name));
+
+                AddScoutBlip(key.Faction, key.Map, new WastelandMapTrackedBlip(centroid.X, centroid.Y, label,
+                    dugIn ? WastelandMapTrackedBlipKind.ScoutDugIn : WastelandMapTrackedBlipKind.ScoutForce));
+            }
+        }
+
         foreach (var (faction, text) in _scoutAlerts)
             SendScoutAlert(faction, text);
 
-        UpdateAreaControl();
+        // #F14 Edit - ownership lives in TerritorySystem now, the old war gated flip stays off
+        // UpdateAreaControl();
     }
 
     // #Cythisiax Added - an area changes hands when one faction has held it alone for 15 minutes
@@ -1250,10 +1301,14 @@ public sealed class WastelandMapSystem : EntitySystem
         if (viewer == null)
             return;
 
-        _factionWar.GetWarEnemyFactions(viewer, _scoutEnemies);
-        foreach (var enemy in _scoutEnemies)
+        // #F14 Edit - the tacmap shows every other major faction's three plus parties now,
+        // not only the factions this one is at war with. Parties of your own side are skipped.
+        foreach (var faction in PartyBlipFactions)
         {
-            if (!_scoutBlips.TryGetValue(enemy, out var list))
+            if (SamePartySide(viewer, faction))
+                continue;
+
+            if (!_scoutBlips.TryGetValue(faction, out var list))
                 continue;
 
             foreach (var (map, blip) in list)
@@ -1262,6 +1317,15 @@ public sealed class WastelandMapSystem : EntitySystem
                     buffer.Add(blip);
             }
         }
+    }
+
+    // #F14 Add - the factions whose three plus parties show on every major tacmap, Rangers ride with the NCR
+    private static readonly string[] PartyBlipFactions = ["NCR", "Rangers", "CaesarLegion", "BrotherhoodOfSteel", "Enclave"];
+
+    private static bool SamePartySide(string viewer, string faction)
+    {
+        static bool NcrSide(string id) => id is "NCR" or "Rangers";
+        return viewer == faction || (NcrSide(viewer) && NcrSide(faction));
     }
 
     private void AddScoutBlip(string faction, MapId map, WastelandMapTrackedBlip blip)
@@ -1333,10 +1397,10 @@ public sealed class WastelandMapSystem : EntitySystem
     // Size is judged against how many of that faction are online, not a flat number
     private string GetScoutSize(int count, int online)
     {
-        var share = online > 0 ? (float) count / online : 1f;
-        if (share >= 0.5f)
+        // #F14 Edit - the band is the party itself now, three is small, six medium, ten large
+        if (count >= 10)
             return Loc.GetString("scout-size-large");
-        if (share >= 0.25f)
+        if (count >= 6)
             return Loc.GetString("scout-size-medium");
         return Loc.GetString("scout-size-small");
     }
