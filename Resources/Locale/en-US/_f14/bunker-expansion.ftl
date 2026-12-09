@@ -36,3 +36,12 @@ bunker-planner-build-down = Build downstairs for {$price} caps
 bunker-planner-ladder = Ladder
 bunker-planner-stairs = Stairs
 bunker-planner-floor-owned = You have this floor. Use the ladder or stairs to get there.
+
+bunker-remove-room = Remove this room, refund {$refund} caps
+bunker-remove-up = Remove upstairs, refund {$refund} caps
+bunker-remove-down = Remove downstairs, refund {$refund} caps
+bunker-remove-not-empty = Empty this room first. Everything in it has to go somewhere else.
+bunker-remove-floor-not-empty = Empty that floor first, and make sure nobody is up or down there.
+bunker-remove-done = Room removed. {$refund} caps went back to your wallet.
+bunker-remove-floor-done = Floor removed. {$refund} caps went back to your wallet.
+bunker-planner-remove-help = Click one of your rooms to remove it instead. Only rooms on the edge can come off, and never the first one.

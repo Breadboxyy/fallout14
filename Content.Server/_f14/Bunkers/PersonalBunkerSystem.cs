@@ -523,6 +523,10 @@ public sealed partial class PersonalBunkerSystem : EntitySystem
         {
             Directory.CreateDirectory(Folder);
             var manifest = ReadManifest();
+            // #Cythisiax Added - a floor that was taken off drops out of the list, so its old file gets cleaned up
+            foreach (var room in roomsToSave)
+            foreach (var depth in new[] { 1, -1 })
+                if (!room.Floors.ContainsKey(depth)) manifest.Remove(room.Key + ":" + depth);
             foreach (var room in roomsToSave)
             // #Cythisiax Changed - every floor saves to its own file, listed under the bunker's key plus the floor
             foreach (var (manifestKey, saveGrid, worth) in SaveTargets(room))
@@ -585,6 +589,8 @@ public sealed partial class PersonalBunkerSystem : EntitySystem
         SaveAll(includeOccupied: true);
         ClearVisits();
         _planners.Clear(); // #Cythisiax Added
+        _roomBought.Clear(); // #Cythisiax Added - refund timers start fresh each round
+        _floorBought.Clear();
         _rooms.Clear();
         _identities.Clear();
         _loads.Clear();

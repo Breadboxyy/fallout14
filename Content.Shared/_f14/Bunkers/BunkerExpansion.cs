@@ -97,6 +97,45 @@ public static class BunkerExpansionRules
 
     public static bool IsFloorDepth(int depth) => depth is 1 or -1;
 
+    /// <summary>Removing something this soon after buying it gives every cap back, for misclicks.</summary>
+    public static readonly TimeSpan FullRefundWindow = TimeSpan.FromMinutes(5);
+
+    /// <summary>After that you get half back.</summary>
+    public const int LateRefundPercent = 50;
+
+    public static int Refund(int price, bool recent) => recent ? price : price * LateRefundPercent / 100;
+
+    /// <summary>
+    /// What removing a room pays back is based on the newest price tier, not the room picked, so buying cheap rooms
+    /// and selling back the dear one gets you nothing. Null for the first room, which never comes off.
+    /// </summary>
+    public static int? RoomRefundTier(int owned) => owned > 1 ? Prices[owned - 1] : null;
+
+    /// <summary>
+    /// A room can come off when it isn't the first one and everything else still joins up to the first room without it.
+    /// </summary>
+    public static bool CanRemove(List<Vector2i> owned, Vector2i cell)
+    {
+        if (cell == Vector2i.Zero || !owned.Contains(cell))
+            return false;
+
+        var left = owned.Where(c => c != cell).ToHashSet();
+        var reached = new HashSet<Vector2i> { Vector2i.Zero };
+        var queue = new Queue<Vector2i>();
+        queue.Enqueue(Vector2i.Zero);
+        while (queue.TryDequeue(out var current))
+        {
+            foreach (var step in new[] { Vector2i.Up, Vector2i.Down, Vector2i.Left, Vector2i.Right })
+            {
+                var next = current + step;
+                if (left.Contains(next) && reached.Add(next))
+                    queue.Enqueue(next);
+            }
+        }
+
+        return reached.Count == left.Count;
+    }
+
     /// <summary>A tile inside the first room's walls, where a ladder or stairs can go.</summary>
     public static bool IsInsideFirstRoom(Vector2i tile) =>
         Math.Abs(tile.X) < Half && Math.Abs(tile.Y) < Half;
@@ -126,8 +165,15 @@ public sealed class BunkerExpandStartMessage : BoundUserInterfaceMessage;
 /// <summary>Tells the client what to draw while flying around. Inactive means the mode is over.</summary>
 [Serializable, NetSerializable]
 public sealed class BunkerPlannerStateEvent(bool active, NetEntity grid, List<Vector2i> owned, List<Vector2i> available,
-    int? nextCost, int caps, int maxRooms, int depth = 0, bool upOwned = false, bool downOwned = false) : EntityEventArgs
+    int? nextCost, int caps, int maxRooms, int depth = 0, bool upOwned = false, bool downOwned = false,
+    Dictionary<Vector2i, int>? roomRefunds = null, int? floorRefund = null) : EntityEventArgs
 {
+    /// <summary>Rooms that can come off right now, and what each would pay back</summary>
+    public readonly Dictionary<Vector2i, int> RoomRefunds = roomRefunds ?? new();
+
+    /// <summary>What removing the floor being looked at would pay back, null when it can't be removed</summary>
+    public readonly int? FloorRefund = floorRefund;
+
     /// <summary>Which floor you're looking at, 0 is the ground floor</summary>
     public readonly int Depth = depth;
     public readonly bool UpOwned = upOwned;
@@ -153,6 +199,20 @@ public sealed class BunkerPlannerBuildRequest(Vector2i cell) : EntityEventArgs
 
 [Serializable, NetSerializable]
 public sealed class BunkerPlannerExitRequest : EntityEventArgs;
+
+/// <summary>Take a room off and get caps back.</summary>
+[Serializable, NetSerializable]
+public sealed class BunkerPlannerRemoveRoomRequest(Vector2i cell) : EntityEventArgs
+{
+    public readonly Vector2i Cell = cell;
+}
+
+/// <summary>Take the upstairs or downstairs off and get caps back.</summary>
+[Serializable, NetSerializable]
+public sealed class BunkerPlannerRemoveFloorRequest(int depth) : EntityEventArgs
+{
+    public readonly int Depth = depth;
+}
 
 /// <summary>The Ground floor, Upstairs and Downstairs buttons.</summary>
 [Serializable, NetSerializable]

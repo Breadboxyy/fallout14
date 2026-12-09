@@ -48,6 +48,11 @@ public sealed partial class PersonalBunkerSystem
 
     private readonly Dictionary<EntityUid, Planner> _planners = new();
 
+    // when each room and floor was bought this round, for the full refund window. Gone after a restart, which only
+    // means an old purchase gets the late refund
+    private readonly Dictionary<(string Bunker, Vector2i Cell), TimeSpan> _roomBought = new();
+    private readonly Dictionary<(string Bunker, int Depth), TimeSpan> _floorBought = new();
+
     private void InitializeExpansion()
     {
         SubscribeLocalEvent<BunkerTerminalComponent, BoundUIOpenedEvent>(OnTerminalOpened);
@@ -57,6 +62,8 @@ public sealed partial class PersonalBunkerSystem
         SubscribeNetworkEvent<BunkerPlannerExitRequest>(OnExitRequest);
         SubscribeNetworkEvent<BunkerPlannerFloorRequest>(OnFloorRequest);
         SubscribeNetworkEvent<BunkerPlannerBuildFloorRequest>(OnBuildFloorRequest);
+        SubscribeNetworkEvent<BunkerPlannerRemoveRoomRequest>(OnRemoveRoomRequest);
+        SubscribeNetworkEvent<BunkerPlannerRemoveFloorRequest>(OnRemoveFloorRequest);
         SubscribeLocalEvent<BunkerFloorLinkComponent, ActivateInWorldEvent>(OnLinkActivate);
         SubscribeLocalEvent<BunkerFloorLinkComponent, InteractHandEvent>(OnLinkHand);
     }
@@ -70,6 +77,23 @@ public sealed partial class PersonalBunkerSystem
             return false;
 
         wallet.Bottlecaps -= amount;
+        Dirty(user, wallet);
+        if (wallet.UserId != null && wallet.CharacterName != null && Guid.TryParse(wallet.UserId, out var player))
+        {
+            _ = _db.UpsertCharacterCurrencyAsync(player, wallet.CharacterName, wallet.Bottlecaps, wallet.NcrDollars,
+                wallet.Silver, wallet.Gold, wallet.LegionDenarii, wallet.PrewarMoney);
+        }
+
+        return true;
+    }
+
+    /// <summary>Puts caps back in the character's wallet and saves it, false if the wallet isn't loaded.</summary>
+    private bool TryGiveCaps(EntityUid user, int amount)
+    {
+        if (!TryComp<PersistentCurrencyComponent>(user, out var wallet) || !wallet.Loaded)
+            return false;
+
+        wallet.Bottlecaps += amount;
         Dirty(user, wallet);
         if (wallet.UserId != null && wallet.CharacterName != null && Guid.TryParse(wallet.UserId, out var player))
         {
@@ -242,7 +266,9 @@ public sealed partial class PersonalBunkerSystem
             onGround ? owned : new List<Vector2i> { Vector2i.Zero },
             onGround ? BunkerExpansionRules.Available(owned) : new List<Vector2i>(),
             BunkerExpansionRules.NextPrice(owned.Count), CapsOf(user), BunkerExpansionRules.MaxRooms,
-            planner.Depth, room.Floors.ContainsKey(1), room.Floors.ContainsKey(-1)), session);
+            planner.Depth, room.Floors.ContainsKey(1), room.Floors.ContainsKey(-1),
+            onGround ? RoomRefunds(room, owned) : null,
+            !onGround && room.Floors.ContainsKey(planner.Depth) ? FloorRefund(room, planner.Depth) : null), session);
     }
 
     private void StopPlanning(EntityUid user)
@@ -307,6 +333,7 @@ public sealed partial class PersonalBunkerSystem
         }
 
         BuildRoom(room.Grid, msg.Cell, owned);
+        _roomBought[(room.Key, msg.Cell)] = _time.CurTime;
         var layout = EnsureComp<PersonalBunkerLayoutComponent>(room.Grid);
         layout.Sections = new List<Vector2i>(owned) { msg.Cell };
 
@@ -521,6 +548,7 @@ public sealed partial class PersonalBunkerSystem
         Spawn(LinkPrototype(msg.Depth, msg.Stairs), new EntityCoordinates(room.Grid, spot));
         Spawn(LinkPrototype(-msg.Depth, msg.Stairs), new EntityCoordinates(floor.Grid, spot));
         room.Floors[msg.Depth] = floor;
+        _floorBought[(room.Key, msg.Depth)] = _time.CurTime;
 
         var layout = EnsureComp<PersonalBunkerLayoutComponent>(room.Grid);
         if (!layout.Floors.Contains(msg.Depth))
@@ -533,6 +561,210 @@ public sealed partial class PersonalBunkerSystem
 
         _xforms.SetCoordinates(planner.Eye, new EntityCoordinates(ViewGrid(planner), spot));
         SendPlannerState(user, args.SenderSession);
+    }
+
+    // ---------------------------------------------------------------- refunds
+
+    private bool Recent(TimeSpan? bought) =>
+        bought is { } at && _time.CurTime - at <= BunkerExpansionRules.FullRefundWindow;
+
+    /// <summary>Every room that can come off right now, and what it pays back.</summary>
+    private Dictionary<Vector2i, int> RoomRefunds(Room room, List<Vector2i> owned)
+    {
+        var refunds = new Dictionary<Vector2i, int>();
+        if (BunkerExpansionRules.RoomRefundTier(owned.Count) is not { } tier)
+            return refunds;
+
+        foreach (var cell in owned)
+        {
+            if (!BunkerExpansionRules.CanRemove(owned, cell))
+                continue;
+            var recent = Recent(_roomBought.TryGetValue((room.Key, cell), out var at) ? at : null);
+            refunds[cell] = BunkerExpansionRules.Refund(tier, recent);
+        }
+
+        return refunds;
+    }
+
+    private int FloorRefund(Room room, int depth)
+    {
+        var recent = Recent(_floorBought.TryGetValue((room.Key, depth), out var at) ? at : null);
+        return BunkerExpansionRules.Refund(BunkerExpansionRules.FloorPrice, recent);
+    }
+
+    /// <summary>The walls, lights and ladders the bunker puts there itself. Anything else means it isn't empty.</summary>
+    private bool IsFixture(EntityUid uid)
+    {
+        var id = MetaData(uid).EntityPrototype?.ID;
+        return id is WallPrototype or LightPrototype || HasComp<BunkerFloorLinkComponent>(uid);
+    }
+
+    /// <summary>Nothing of the player's and nobody standing anywhere in that room's square, walls included.</summary>
+    private bool CellEmpty(EntityUid grid, Vector2i cell)
+    {
+        var corner = BunkerExpansionRules.Corner(cell);
+        var size = BunkerExpansionRules.Half * 2 + 1;
+        var box = new Box2(corner.X, corner.Y, corner.X + size, corner.Y + size);
+        var children = Transform(grid).ChildEnumerator;
+        while (children.MoveNext(out var child))
+        {
+            if (box.Contains(Transform(child).LocalPosition) && !IsFixture(child))
+                return false;
+        }
+
+        return true;
+    }
+
+    private bool GridEmpty(EntityUid grid)
+    {
+        var children = Transform(grid).ChildEnumerator;
+        while (children.MoveNext(out var child))
+        {
+            if (!IsFixture(child))
+                return false;
+        }
+
+        return true;
+    }
+
+    /// <summary>
+    /// Takes a room's square away. Tiles shared with a room you keep stay, and the doorway into it gets its wall
+    /// back. Everything else goes, floor, roof, walls and the light.
+    /// </summary>
+    private void TearDownRoom(EntityUid grid, Vector2i cell, List<Vector2i> kept)
+    {
+        if (!TryComp<MapGridComponent>(grid, out var gridComp))
+            return;
+
+        var roof = EnsureComp<RoofComponent>(grid);
+        var corner = BunkerExpansionRules.Corner(cell);
+        var size = BunkerExpansionRules.Half * 2;
+
+        bool KeptTile(Vector2i pos) => kept.Any(other =>
+        {
+            var low = BunkerExpansionRules.Corner(other);
+            return pos.X >= low.X && pos.Y >= low.Y && pos.X <= low.X + size && pos.Y <= low.Y + size;
+        });
+
+        for (var x = 0; x <= size; x++)
+        for (var y = 0; y <= size; y++)
+        {
+            var pos = corner + new Vector2i(x, y);
+            if (KeptTile(pos))
+                continue;
+
+            var anchored = new List<EntityUid>();
+            var enumerator = _maps.GetAnchoredEntitiesEnumerator(grid, gridComp, pos);
+            while (enumerator.MoveNext(out var uid))
+                anchored.Add(uid.Value);
+            foreach (var uid in anchored)
+                Del(uid);
+
+            _roofs.SetRoof((grid, gridComp, roof), pos, false);
+            _maps.SetTile(grid, gridComp, pos, Tile.Empty);
+        }
+
+        // close up the doorway into every room that stays
+        var middle = corner + new Vector2i(BunkerExpansionRules.Half, BunkerExpansionRules.Half);
+        foreach (var step in new[] { Vector2i.Up, Vector2i.Down, Vector2i.Left, Vector2i.Right })
+        {
+            if (!kept.Contains(cell + step))
+                continue;
+
+            var wallLine = middle + step * BunkerExpansionRules.Half;
+            var along = step.X != 0 ? Vector2i.Up : Vector2i.Right;
+            for (var i = -BunkerExpansionRules.Half; i <= BunkerExpansionRules.Half; i++)
+            {
+                var pos = wallLine + along * i;
+                if (!HasWall(grid, gridComp, pos))
+                    Spawn(WallPrototype, new EntityCoordinates(grid, new Vector2(pos.X + .5f, pos.Y + .5f)));
+            }
+        }
+    }
+
+    private void OnRemoveRoomRequest(BunkerPlannerRemoveRoomRequest msg, EntitySessionEventArgs args)
+    {
+        if (args.SenderSession.AttachedEntity is not { } user || !_planners.TryGetValue(user, out var planner)
+            || planner.Depth != 0)
+            return;
+
+        var room = planner.Room;
+        if (room.Owner != user || !_rooms.ContainsValue(room))
+            return;
+
+        var owned = OwnedRooms(room.Grid);
+        if (!RoomRefunds(room, owned).TryGetValue(msg.Cell, out var refund))
+            return;
+
+        if (!CellEmpty(room.Grid, msg.Cell))
+        {
+            Notice(user, Loc.GetString("bunker-remove-not-empty"));
+            return;
+        }
+
+        // pay first, so a wallet that isn't loaded can't cost someone their room for nothing
+        if (!TryGiveCaps(user, refund))
+            return;
+
+        var kept = owned.Where(cell => cell != msg.Cell).ToList();
+        TearDownRoom(room.Grid, msg.Cell, kept);
+        EnsureComp<PersonalBunkerLayoutComponent>(room.Grid).Sections = kept;
+        _roomBought.Remove((room.Key, msg.Cell));
+
+        Notice(user, Loc.GetString("bunker-remove-done", ("refund", refund)));
+        SaveAll(includeOccupied: true);
+        SendPlannerState(user, args.SenderSession);
+    }
+
+    private void OnRemoveFloorRequest(BunkerPlannerRemoveFloorRequest msg, EntitySessionEventArgs args)
+    {
+        if (args.SenderSession.AttachedEntity is not { } user || !_planners.TryGetValue(user, out var planner)
+            || !BunkerExpansionRules.IsFloorDepth(msg.Depth))
+            return;
+
+        var room = planner.Room;
+        if (room.Owner != user || !_rooms.ContainsValue(room) || !room.Floors.TryGetValue(msg.Depth, out var floor))
+            return;
+
+        if (!GridEmpty(floor.Grid))
+        {
+            Notice(user, Loc.GetString("bunker-remove-floor-not-empty"));
+            return;
+        }
+
+        var refund = FloorRefund(room, msg.Depth);
+        if (!TryGiveCaps(user, refund))
+            return;
+
+        // the ladder or stairs on the ground floor leading there goes too
+        var links = new List<EntityUid>();
+        var query = EntityQueryEnumerator<BunkerFloorLinkComponent, TransformComponent>();
+        while (query.MoveNext(out var uid, out var link, out var xform))
+        {
+            if (xform.GridUid == room.Grid && link.Offset == msg.Depth)
+                links.Add(uid);
+        }
+        foreach (var uid in links)
+            Del(uid);
+
+        room.Floors.Remove(msg.Depth);
+        QueueDel(floor.Map);
+        EnsureComp<PersonalBunkerLayoutComponent>(room.Grid).Floors.Remove(msg.Depth);
+        _floorBought.Remove((room.Key, msg.Depth));
+
+        // anyone else planning in this bunker and looking at that floor goes back to the ground floor
+        foreach (var (other, otherPlanner) in _planners)
+        {
+            if (otherPlanner.Room != room || otherPlanner.Depth != msg.Depth)
+                continue;
+            otherPlanner.Depth = 0;
+            _xforms.SetCoordinates(otherPlanner.Eye, new EntityCoordinates(room.Grid, new Vector2(.5f, .5f)));
+            if (TryComp<ActorComponent>(other, out var actor))
+                SendPlannerState(other, actor.PlayerSession);
+        }
+
+        Notice(user, Loc.GetString("bunker-remove-floor-done", ("refund", refund)));
+        SaveAll(includeOccupied: true);
     }
 
     // ---------------------------------------------------------------- climbing

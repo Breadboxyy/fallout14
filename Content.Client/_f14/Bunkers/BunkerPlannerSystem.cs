@@ -34,6 +34,9 @@ public sealed class BunkerPlannerSystem : EntitySystem
 
     public bool Stairs { get; private set; }
 
+    /// <summary>One of your rooms picked to take off.</summary>
+    public Vector2i? RemoveCell { get; private set; }
+
     private BunkerPlannerOverlay? _overlay;
     private BunkerPlannerWindow? _window;
 
@@ -68,6 +71,7 @@ public sealed class BunkerPlannerSystem : EntitySystem
         {
             SelectedCell = null;
             SelectedTile = null;
+            RemoveCell = null;
         }
 
         State = ev;
@@ -75,6 +79,8 @@ public sealed class BunkerPlannerSystem : EntitySystem
             SelectedCell = null;
         if (!ev.PickingFloor)
             SelectedTile = null;
+        if (RemoveCell is { } removing && !ev.RoomRefunds.ContainsKey(removing))
+            RemoveCell = null;
 
         if (_overlay == null)
         {
@@ -86,6 +92,7 @@ public sealed class BunkerPlannerSystem : EntitySystem
         {
             _window = new BunkerPlannerWindow();
             _window.Build.OnPressed += _ => Build();
+            _window.Remove.OnPressed += _ => Remove();
             _window.Ground.OnPressed += _ => RaiseNetworkEvent(new BunkerPlannerFloorRequest(0));
             _window.Up.OnPressed += _ => RaiseNetworkEvent(new BunkerPlannerFloorRequest(1));
             _window.Down.OnPressed += _ => RaiseNetworkEvent(new BunkerPlannerFloorRequest(-1));
@@ -116,7 +123,7 @@ public sealed class BunkerPlannerSystem : EntitySystem
     private void Refresh()
     {
         if (State != null)
-            _window?.Show(State, SelectedCell, SelectedTile, Stairs);
+            _window?.Show(State, SelectedCell, SelectedTile, Stairs, RemoveCell);
     }
 
     private void Build()
@@ -135,11 +142,28 @@ public sealed class BunkerPlannerSystem : EntitySystem
             RaiseNetworkEvent(new BunkerPlannerBuildRequest(cell));
     }
 
+    private void Remove()
+    {
+        if (State is not { } state)
+            return;
+
+        if (state.Depth == 0)
+        {
+            if (RemoveCell is { } cell)
+                RaiseNetworkEvent(new BunkerPlannerRemoveRoomRequest(cell));
+            return;
+        }
+
+        if (state.FloorRefund != null)
+            RaiseNetworkEvent(new BunkerPlannerRemoveFloorRequest(state.Depth));
+    }
+
     private void Close()
     {
         State = null;
         SelectedCell = null;
         SelectedTile = null;
+        RemoveCell = null;
 
         if (_overlay != null)
         {
@@ -175,6 +199,16 @@ public sealed class BunkerPlannerSystem : EntitySystem
         return state.Available.Contains(cell) ? cell : null;
     }
 
+    /// <summary>One of your rooms that can come off, under a point on the map, ground floor only.</summary>
+    public Vector2i? RemovableAt(MapCoordinates coords)
+    {
+        if (State is not { Depth: 0 } state || LocalAt(coords) is not { } local)
+            return null;
+
+        var cell = BunkerExpansionRules.CellAt(local);
+        return state.RoomRefunds.ContainsKey(cell) ? cell : null;
+    }
+
     /// <summary>The first room tile under a point on the map, while picking a spot for a new floor.</summary>
     public Vector2i? TileAt(MapCoordinates coords)
     {
@@ -200,6 +234,13 @@ public sealed class BunkerPlannerSystem : EntitySystem
         else if (AvailableAt(coords) is { } cell)
         {
             SelectedCell = cell;
+            RemoveCell = null;
+        }
+        else if (RemovableAt(coords) is { } removable)
+        {
+            // clicking one of your own rooms picks it to take off, clicking it again lets go
+            RemoveCell = RemoveCell == removable ? null : removable;
+            SelectedCell = null;
         }
 
         Refresh();
@@ -218,6 +259,7 @@ public sealed class BunkerPlannerOverlay : Overlay
     private static readonly Color Open = Color.FromHex("#4fd46a");
     private static readonly Color Owned = Color.FromHex("#ffd6a0");
     private static readonly Color Floor = Color.FromHex("#5aa9ff");
+    private static readonly Color Removing = Color.FromHex("#e0483e");
 
     public override OverlaySpace Space => OverlaySpace.WorldSpace;
 
@@ -258,8 +300,21 @@ public sealed class BunkerPlannerOverlay : Overlay
         else
         {
             var hovered = _planner.AvailableAt(mouse);
+            var hoveredOwn = _planner.RemovableAt(mouse);
             foreach (var cell in state.Owned)
-                handle.DrawRect(CellBox(cell), Owned.WithAlpha(.6f), filled: false);
+            {
+                // your own rooms light up red when you point at one that can come off
+                var box = CellBox(cell);
+                if (cell == _planner.RemoveCell || cell == hoveredOwn)
+                {
+                    handle.DrawRect(box, Removing.WithAlpha(cell == _planner.RemoveCell ? .35f : .15f));
+                    handle.DrawRect(box, Removing, filled: false);
+                }
+                else
+                {
+                    handle.DrawRect(box, Owned.WithAlpha(.6f), filled: false);
+                }
+            }
 
             foreach (var cell in state.Available)
             {
@@ -284,6 +339,7 @@ public sealed class BunkerPlannerOverlay : Overlay
 public sealed class BunkerPlannerWindow : FancyWindow
 {
     public readonly Button Build = new() { Disabled = true };
+    public readonly Button Remove = new() { Visible = false };
     public readonly Button Ground = new() { Text = Loc.GetString("bunker-planner-ground"), HorizontalExpand = true };
     public readonly Button Up = new() { Text = Loc.GetString("bunker-planner-up"), HorizontalExpand = true };
     public readonly Button Down = new() { Text = Loc.GetString("bunker-planner-down"), HorizontalExpand = true };
@@ -297,6 +353,7 @@ public sealed class BunkerPlannerWindow : FancyWindow
     public BunkerPlannerWindow()
     {
         Title = Loc.GetString("bunker-planner-title");
+        Remove.AddStyleClass("Caution");
         MinSize = new Vector2(380, 240);
 
         var box = new BoxContainer
@@ -320,12 +377,26 @@ public sealed class BunkerPlannerWindow : FancyWindow
         box.AddChild(_style);
 
         box.AddChild(Build);
+        box.AddChild(Remove);
         box.AddChild(new Label { Text = Loc.GetString("bunker-planner-exit"), FontColorOverride = Color.Gray });
         ContentsContainer.AddChild(box);
     }
 
-    public void Show(BunkerPlannerStateEvent state, Vector2i? cell, Vector2i? tile, bool stairs)
+    public void Show(BunkerPlannerStateEvent state, Vector2i? cell, Vector2i? tile, bool stairs, Vector2i? removing)
     {
+        // the red Remove button, for a picked room or the floor you're looking at
+        Remove.Visible = false;
+        if (state.Depth == 0 && removing is { } gone && state.RoomRefunds.TryGetValue(gone, out var roomRefund))
+        {
+            Remove.Text = Loc.GetString("bunker-remove-room", ("refund", roomRefund));
+            Remove.Visible = true;
+        }
+        else if (state.Depth != 0 && state.FloorRefund is { } floorRefund)
+        {
+            Remove.Text = Loc.GetString(state.Depth > 0 ? "bunker-remove-up" : "bunker-remove-down", ("refund", floorRefund));
+            Remove.Visible = true;
+        }
+
         Ground.Disabled = state.Depth == 0;
         Up.Disabled = state.Depth == 1;
         Down.Disabled = state.Depth == -1;
@@ -353,7 +424,9 @@ public sealed class BunkerPlannerWindow : FancyWindow
             return;
         }
 
-        SetHelp(Loc.GetString("bunker-planner-help"));
+        SetHelp(Loc.GetString("bunker-planner-help") + (state.RoomRefunds.Count > 0
+            ? " " + Loc.GetString("bunker-planner-remove-help")
+            : string.Empty));
         if (cell == null || state.NextCost is not { } price)
         {
             Build.Text = Loc.GetString("bunker-planner-pick");
