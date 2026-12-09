@@ -487,6 +487,7 @@ public sealed partial class PersonalBunkerSystem
             catch (Exception e)
             {
                 Log.Error($"Could not open floor {depth} of bunker {room.Key}: {e}");
+                room.UnreadableFloors.Add(depth);
             }
         }
     }
@@ -529,6 +530,13 @@ public sealed partial class PersonalBunkerSystem
         var room = planner.Room;
         if (room.Owner != user || !_rooms.ContainsValue(room) || room.Floors.ContainsKey(msg.Depth))
             return;
+
+        // that floor exists but wouldn't load, so building a new one over it would throw the old one away
+        if (room.UnreadableFloors.Contains(msg.Depth))
+        {
+            Notice(user, Loc.GetString("bunker-floor-unreadable"));
+            return;
+        }
 
         if (!BunkerExpansionRules.IsInsideFirstRoom(msg.Tile) || TileTaken(room.Grid, msg.Tile))
         {

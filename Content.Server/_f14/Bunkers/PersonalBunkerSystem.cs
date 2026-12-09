@@ -81,6 +81,10 @@ public sealed partial class PersonalBunkerSystem : EntitySystem
         // #Cythisiax Added - every map that belongs to this bunker, ground floor first
         public IEnumerable<EntityUid> Maps => Floors.Values.Select(floor => floor.Map).Prepend(Map);
 
+        // #Cythisiax Added - floors whose save wouldn't open. Their file is kept as it is and they can't be bought
+        // over, so a bad load never turns into a lost floor
+        public readonly HashSet<int> UnreadableFloors = new();
+
         public bool Has(EntityUid? map) => map != null && (map == Map || Floors.Values.Any(floor => floor.Map == map));
     }
     private readonly Dictionary<EntityUid, Identity> _identities = new();
@@ -537,7 +541,8 @@ public sealed partial class PersonalBunkerSystem : EntitySystem
             // #Cythisiax Added - a floor that was taken off drops out of the list, so its old file gets cleaned up
             foreach (var room in roomsToSave)
             foreach (var depth in new[] { 1, -1 })
-                if (!room.Floors.ContainsKey(depth)) manifest.Remove(room.Key + ":" + depth);
+                if (!room.Floors.ContainsKey(depth) && !room.UnreadableFloors.Contains(depth))
+                    manifest.Remove(room.Key + ":" + depth);
             foreach (var room in roomsToSave)
             // #Cythisiax Changed - every floor saves to its own file, listed under the bunker's key plus the floor
             foreach (var (manifestKey, saveGrid, worth) in SaveTargets(room))
