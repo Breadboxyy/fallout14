@@ -106,6 +106,7 @@ public sealed partial class PersonalBunkerSystem : EntitySystem
         SubscribeLocalEvent<RoundEndedEvent>(OnRoundEnd);
         SubscribeLocalEvent<Content.Shared.GameTicking.RoundRestartCleanupEvent>(OnCleanup);
         _loader.OnIsSerializable += FilterSave;
+        InitializeExpansion(); // #Cythisiax Added - buying rooms and the bunker terminal
     }
 
     public override void Shutdown()
@@ -176,6 +177,7 @@ public sealed partial class PersonalBunkerSystem : EntitySystem
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
+        UpdatePlanners(); // #Cythisiax Added - Expand Rooms mode
         // At most one room is loaded per update, with duplicate requests coalesced.
         if (_loads.TryDequeue(out var request))
         {
@@ -222,6 +224,7 @@ public sealed partial class PersonalBunkerSystem : EntitySystem
             Notice(user, "This character has no saved server profile yet.");
             return;
         }
+        var bought = false; // #Cythisiax Added
         var key = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(identity.Account + ":" + profile))).ToLowerInvariant();
         try
         {
@@ -234,7 +237,8 @@ public sealed partial class PersonalBunkerSystem : EntitySystem
                 if (manifest.TryGetValue(key, out var filename))
                 {
                     var path = SafeFile(filename);
-                    if (!File.Exists(path) || new FileInfo(path).Length > MaxSaveBytes) throw new IOException("Invalid bunker save.");
+                    // #Cythisiax Changed - bigger bunkers make bigger saves
+                    if (!File.Exists(path) || new FileInfo(path).Length > MaxSaveBytes * BunkerExpansionRules.MaxRooms) throw new IOException("Invalid bunker save.");
                     using var reader = File.OpenText(path);
                     if (!_loader.TryLoadGrid(reader, filename, out var loadedMap, out var loadedGrid,
                         new DeserializationOptions { InitializeMaps = true })) throw new IOException("Bunker grid could not be loaded.");
@@ -243,6 +247,14 @@ public sealed partial class PersonalBunkerSystem : EntitySystem
                 }
                 else
                 {
+                    // #Cythisiax Added - your first bunker has to be bought now. Rooms people already had stay free
+                    var price = BunkerExpansionRules.Prices[0];
+                    if (!TryChargeCaps(user, price))
+                    {
+                        Notice(user, Loc.GetString("bunker-buy-short", ("price", price), ("caps", CapsOf(user))));
+                        return;
+                    }
+                    bought = true;
                     map = _maps.CreateMap(out var mapId);
                     var created = _maps.CreateGridEntity(mapId);
                     grid = created.Owner;
@@ -258,6 +270,7 @@ public sealed partial class PersonalBunkerSystem : EntitySystem
                     }
                     Spawn("F14PersonalBunkerExit", new EntityCoordinates(grid, new Vector2(.5f, -2.5f)));
                 }
+                EnsureTerminal(grid); // #Cythisiax Added - new rooms and older saves both get the bunker terminal
                 // #Cythisiax Fixed - every weapon and armor piece in a loaded room becomes a display now. It used
                 // to only redo ones already marked, so guns saved while the owner stood inside at round end came
                 // back fully working next round. This also only walks the room instead of the whole game
@@ -279,6 +292,12 @@ public sealed partial class PersonalBunkerSystem : EntitySystem
             room.OwnerName = Name(user);
             room.EmptySince = null;
             MoveWithDraggedItem(user, new EntityCoordinates(room.Grid, BunkerEntryOffset));
+            // #Cythisiax Added - save a bought bunker right away so a crash can't lose it
+            if (bought)
+            {
+                Notice(user, Loc.GetString("bunker-buy-done", ("price", BunkerExpansionRules.Prices[0])));
+                SaveAll(includeOccupied: true);
+            }
         }
         catch (Exception e)
         {
@@ -495,7 +514,8 @@ public sealed partial class PersonalBunkerSystem : EntitySystem
                 // #Cythisiax Fixed - walk the room instead of every entity in the game
                 var belongings = new List<EntityUid> { room.Grid };
                 CollectRoomEntities(room.Grid, belongings, skipLiving: true);
-                if (belongings.Count > MaxEntities) throw new IOException("Bunker entity limit exceeded.");
+                // #Cythisiax Changed - each room you buy adds to how much the bunker can hold
+                if (belongings.Count > MaxEntities * RoomCount(room.Grid)) throw new IOException("Bunker entity limit exceeded.");
                 // Autosaving an occupied room must never change weapons being used inside it.
                 // Only abandoned room belongings become decorations after the last occupant leaves.
                 if (!Occupied(room))
@@ -508,7 +528,7 @@ public sealed partial class PersonalBunkerSystem : EntitySystem
                     throw new IOException("Bunker serialization failed.");
                 _savingGrid = null;
                 var yaml = writer.ToString();
-                if (Encoding.UTF8.GetByteCount(yaml) > MaxSaveBytes) throw new IOException("Bunker save size limit exceeded.");
+                if (Encoding.UTF8.GetByteCount(yaml) > MaxSaveBytes * RoomCount(room.Grid)) throw new IOException("Bunker save size limit exceeded.");
                 var filename = room.Key + "_" + Guid.NewGuid().ToString("N") + ".yml";
                 var path = SafeFile(filename);
                 File.WriteAllText(path, yaml, Encoding.UTF8);
@@ -548,6 +568,7 @@ public sealed partial class PersonalBunkerSystem : EntitySystem
     {
         SaveAll(includeOccupied: true);
         ClearVisits();
+        _planners.Clear(); // #Cythisiax Added
         _rooms.Clear();
         _identities.Clear();
         _loads.Clear();

@@ -31,7 +31,7 @@ public sealed class PersonalBunkerBoundUserInterface(EntityUid owner, Enum uiKey
 
 public sealed class PersonalBunkerWindow : FancyWindow
 {
-    public readonly Button Room = new() { Text = "Enter my room" };
+    public readonly Button Room = new() { Text = Loc.GetString("bunker-hatch-room") }; // #Cythisiax Changed
     public readonly Button Cryo = new() { Text = "Enter cryo" };
     public event Action? RequestList;
     public event Action<NetEntity>? RequestAccess;
@@ -47,6 +47,8 @@ public sealed class PersonalBunkerWindow : FancyWindow
         _menu.AddChild(new Label { Text = "Weapons left behind become decorations when the room is empty." });
         _menu.AddChild(new Label { Text = "Guns lose their ammunition and cannot fire. Melee deals 1 blunt." });
         _menu.AddChild(new Label { Text = "Your equipped and carried belongings are excluded." });
+        // #Cythisiax Added - the first bunker costs caps now
+        _menu.AddChild(new Label { Text = Loc.GetString("bunker-hatch-price", ("price", BunkerExpansionRules.Prices[0])) });
         _menu.AddChild(Room);
         _menu.AddChild(Cryo);
         var join = new Button { Text = Loc.GetString("bunker-visit-join") };

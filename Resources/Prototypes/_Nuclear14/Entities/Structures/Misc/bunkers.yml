@@ -82,3 +82,64 @@
     damageModifierSet: StructuralMetallicStrong
   - type: Destructible
     thresholds: []
+
+# #Cythisiax Added - the bunker terminal. Hangs on the first room's top wall and only has the Bunker screen,
+# no notes or holotapes. Can't be broken or taken down, it's how you buy more rooms
+- type: entity
+  parent: BaseStructure
+  id: N14ComputerTerminalPlayerBunker
+  name: bunker terminal
+  description: A wall mounted RobCo terminal wired into your bunker. Use it to add more rooms.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+    canCollide: false
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Machines/Terminals/terminal_classic.rsi
+    offset: 0, 1
+    drawdepth: Overdoors
+    noRot: true
+    layers:
+    - state: computer
+    - state: screens
+      shader: unshaded
+  - type: WallMount
+  - type: InteractionOutline
+  - type: BunkerTerminal
+  - type: ActivatableUI
+    key: enum.BunkerTerminalUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.BunkerTerminalUiKey.Key:
+        type: BunkerTerminalBoundUserInterface
+
+# #Cythisiax Added - the camera you fly around with in Expand Rooms mode. Never saved
+- type: entity
+  parent: Incorporeal
+  id: F14BunkerPlannerEye
+  name: bunker planner
+  categories: [ HideSpawnMenu ]
+  save: false
+  components:
+  - type: InputMover
+  - type: MobMover
+  - type: Eye
+    drawFov: false
+  - type: ContentEye
+
+# #Cythisiax Added - lights up each room you buy, same light as the ladder in the first room
+- type: entity
+  id: F14PersonalBunkerLight
+  name: bunker light
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Transform
+    anchored: true
+  - type: PointLight
+    radius: 8
+    energy: 1.5
+    color: "#ffd6a0"
