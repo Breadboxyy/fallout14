@@ -856,6 +856,7 @@
   id: legion_contract_N14VaultPDA
   name: "A memento."
   description: "The pip-boys from the local vault have valuable data and are in high demand for strategic use by Legion Centurions and Frumentarii alike."
+  match: Descendants # #Cythisiax Added - any vault Pip-Boy counts, not only the plain one
   targets:
   - id: N14VaultPDA
     required: 1

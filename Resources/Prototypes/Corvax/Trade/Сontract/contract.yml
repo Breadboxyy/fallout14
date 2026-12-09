@@ -959,6 +959,7 @@
   name: "Corporate Espionage"
   description: "The pip-boys from the local vault have valuable data and the demand among the caravan network's clientele is significant. We don't care if you have to saw it off their wrists, get it done."
   difficulty: Wasteland Legend
+  match: Descendants # #Cythisiax Added - any vault Pip-Boy counts, not only the plain one
   targets:
   - id: N14VaultPDA
     required: 2

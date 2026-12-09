@@ -2,6 +2,7 @@ using System.Linq;
 using System.Numerics;
 using System.Text;
 using Content.Client._NC.Sponsor; // Forge-Change
+using Content.Client._Misfits.Loadouts; // #Cythisiax Added - loadout stat hover
 using Content.Client.Guidebook;
 using Content.Client.Paint;
 using Content.Client.Players.PlayTimeTracking;
@@ -251,6 +252,11 @@ public sealed partial class LoadoutPreferenceSelector : Control
         // Add the loadout description to the tooltip if there is one
         if (!string.IsNullOrEmpty(loadoutDesc))
             tooltip.Append(loadoutDesc); // #Misfits Change - use description directly, not as loc key
+
+        // #Cythisiax Added - armor protection and weapon stats on hover
+        var stats = LoadoutStatText.Build(dummyLoadoutItem, entityManager, prototypeManager);
+        if (stats.Length > 0)
+            tooltip.Append(tooltip.Length > 0 ? "\n" + stats : stats.TrimStart('\n'));
 
         // Get requirement reasons
         // #Misfits Fix - pass real player playtimes (was new Dictionary<>(), causing time-locked
