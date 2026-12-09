@@ -203,3 +203,164 @@
           Quantity: 10
         - ReagentId: Cellulose
           Quantity: 10
+
+- type: entity
+  parent: N14CookedFoodBakedBase
+  id: MisfitsFoodBeaverTail
+  name: beaver tail
+  description: Whoever made this forgot the spikes.
+  components:
+  - type: Sprite
+    sprite: _Misfits/Objects/Consumable/Food/canadian.rsi
+    state: beavertail
+  - type: Item
+    size: Small
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 14
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 8
+        - ReagentId: Sugar
+          Quantity: 4
+  - type: FlavorProfile
+    flavors:
+    - beavertail
+    - sweet
+
+- type: entity
+  parent: N14CookedFoodBakedBase
+  id: MisfitsFoodNanaimoBarTray
+  name: tray of Nanaimo bars
+  description: A tray of creamy looking three-layer bars. You werent supposed to bake these.
+  components:
+  - type: Sprite
+    sprite: _Misfits/Objects/Consumable/Food/canadian.rsi
+    state: nanaimo-tray
+  - type: Item
+    size: Normal
+  - type: SliceableFood
+    count: 4
+    slice: MisfitsFoodNanaimoBar
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 32
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 20
+        - ReagentId: Sugar
+          Quantity: 8
+        - ReagentId: Theobromine
+          Quantity: 4
+  - type: FlavorProfile
+    flavors:
+    - nanaimobar
+    - chocolate
+
+- type: entity
+  parent: N14CookedFoodBakedBase
+  id: MisfitsFoodNanaimoBar
+  name: Nanaimo bar
+  description: A slab of chocolate, custard and coconut. Nobody remembers what the hell Nanaimo was, but these are pretty good.
+  components:
+  - type: Sprite
+    sprite: _Misfits/Objects/Consumable/Food/canadian.rsi
+    state: nanaimo-bar
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 8
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 5
+        - ReagentId: Sugar
+          Quantity: 2
+        - ReagentId: Theobromine
+          Quantity: 1
+  - type: FlavorProfile
+    flavors:
+    - nanaimobar
+    - chocolate
+
+- type: entity
+  parent: N14CookedFoodBakedBase
+  id: MisfitsFoodCinnamonBun
+  name: cinnamon bun
+  description: Swirled, sticky and drowning in icing. You gonna eat that?
+  components:
+  - type: Sprite
+    sprite: _Misfits/Objects/Consumable/Food/canadian.rsi
+    state: cinnamonbun
+  - type: Item
+    size: Small
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 16
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 9
+        - ReagentId: Sugar
+          Quantity: 5
+  - type: FlavorProfile
+    flavors:
+    - cinnamonbun
+    - sweet
+
+- type: entity
+  parent: N14CookedFoodPizzaBase
+  id: MisfitsFoodPizzaWindsor
+  name: Windsor pizza
+  description: Damn that looks nice, wait...is that a cornmeal crust?
+  components:
+  - type: Sprite
+    sprite: _Misfits/Objects/Consumable/Food/canadian.rsi
+    layers:
+    - state: windsor
+  - type: SliceableFood
+    slice: MisfitsFoodPizzaWindsorSlice
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 45
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 30
+        - ReagentId: Protein
+          Quantity: 8
+        - ReagentId: Vitamin
+          Quantity: 5
+  - type: FlavorProfile
+    flavors:
+    - windsorpizza
+    - cheesy
+    - bread
+
+- type: entity
+  parent: N14CookedFoodPizzaSliceBase
+  id: MisfitsFoodPizzaWindsorSlice
+  name: slice of Windsor pizza
+  description: A slice of something worth fighting over.
+  components:
+  - type: Sprite
+    sprite: _Misfits/Objects/Consumable/Food/canadian.rsi
+    layers:
+    - state: windsor-slice
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 8
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 3.75
+        - ReagentId: Protein
+          Quantity: 1
+        - ReagentId: Vitamin
+          Quantity: 0.625
+  - type: FlavorProfile
+    flavors:
+    - windsorpizza
+    - cheesy
+    - bread
