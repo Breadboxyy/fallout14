@@ -73,6 +73,14 @@ public sealed partial class PersonalBunkerSystem : EntitySystem
         public string OwnerName = string.Empty;
         public TimeSpan NextVisitRequest;
         public TimeSpan? EmptySince;
+
+        // #Cythisiax Added - upstairs (1) and downstairs (-1), each its own little map
+        public readonly Dictionary<int, (EntityUid Map, EntityUid Grid)> Floors = new();
+
+        // #Cythisiax Added - every map that belongs to this bunker, ground floor first
+        public IEnumerable<EntityUid> Maps => Floors.Values.Select(floor => floor.Map).Prepend(Map);
+
+        public bool Has(EntityUid? map) => map != null && (map == Map || Floors.Values.Any(floor => floor.Map == map));
     }
     private readonly Dictionary<EntityUid, Identity> _identities = new();
     private readonly Dictionary<string, Room> _rooms = new();
@@ -204,7 +212,9 @@ public sealed partial class PersonalBunkerSystem : EntitySystem
                 // Recheck after saving. Never delete an occupied room or its bodies.
                 if (Occupied(room)) continue;
                 _rooms.Remove(room.Key);
-                QueueDel(room.Map);
+                // #Cythisiax Changed - the other floors go with it
+                foreach (var floorMap in room.Maps.ToArray())
+                    QueueDel(floorMap);
             }
         }
     }
@@ -285,6 +295,7 @@ public sealed partial class PersonalBunkerSystem : EntitySystem
                 _gravity.EnableGravity(grid);
                 room = new Room(key, map, grid, hatch);
                 _rooms.Add(key, room);
+                LoadFloors(room, manifest); // #Cythisiax Added - upstairs and downstairs
             }
             room.Hatch = hatch;
             _visitorHatches.Remove(user);
@@ -330,7 +341,7 @@ public sealed partial class PersonalBunkerSystem : EntitySystem
     /// <summary>Resolve the real-world hatch for computer maps inside instanced rooms.</summary>
     public EntityCoordinates GetExteriorCoordinates(EntityUid entity)
     {
-        var room=_rooms.Values.FirstOrDefault(r=>r.Map==Transform(entity).MapUid);
+        var room=_rooms.Values.FirstOrDefault(r=>r.Has(Transform(entity).MapUid)); // #Cythisiax Changed - any floor
         return room!=null && Exists(room.Hatch)?Transform(room.Hatch).Coordinates:Transform(entity).Coordinates;
     }
 
@@ -345,7 +356,7 @@ public sealed partial class PersonalBunkerSystem : EntitySystem
             if (!query.MoveNext(out hatch, out _)) { Notice(user, "No safe return hatch exists. Ask an administrator for help."); return false; }
         }
         MoveWithDraggedItem(user, Transform(hatch).Coordinates);
-        if (Transform(user).MapUid == room.Map) return false;
+        if (room.Has(Transform(user).MapUid)) return false; // #Cythisiax Changed - any floor
         _visitorHatches.Remove(user);
         if (!Occupied(room)) SaveAll();
         return true;
@@ -368,7 +379,7 @@ public sealed partial class PersonalBunkerSystem : EntitySystem
 
     private void QueueForcedExit(EntityUid body)
     {
-        if (Exists(body) && _rooms.Values.Any(room => room.Map == Transform(body).MapUid))
+        if (Exists(body) && _rooms.Values.Any(room => room.Has(Transform(body).MapUid))) // #Cythisiax Changed - any floor
             _forcedExits.Add(body);
     }
 
@@ -381,7 +392,7 @@ public sealed partial class PersonalBunkerSystem : EntitySystem
             if (!Exists(body)) continue;
             if (_mobState.IsAlive(body) && TryComp<ActorComponent>(body, out var actor)
                 && actor.PlayerSession.Status == SessionStatus.InGame) continue;
-            var room = _rooms.Values.FirstOrDefault(room => room.Map == Transform(body).MapUid);
+            var room = _rooms.Values.FirstOrDefault(room => room.Has(Transform(body).MapUid)); // #Cythisiax Changed
             if (room != null && !ReturnToHatch(room, body)) _forcedExits.Add(body);
         }
     }
@@ -390,7 +401,8 @@ public sealed partial class PersonalBunkerSystem : EntitySystem
     {
         var players = EntityQueryEnumerator<ActorComponent, TransformComponent>();
         while (players.MoveNext(out var uid, out var actor, out var transform))
-            if (transform.MapUid == room.Map && actor.PlayerSession.Status == SessionStatus.InGame
+            if (room.Has(transform.MapUid) && actor.PlayerSession.Status // #Cythisiax Changed - any floor
+                == SessionStatus.InGame
                 && !HasComp<GhostComponent>(uid) && _mobState.IsAlive(uid)
                 && (!requireAwake || !HasComp<SleepingComponent>(uid)))
                 return true;
@@ -404,7 +416,8 @@ public sealed partial class PersonalBunkerSystem : EntitySystem
             if (HasActivePlayer(room, requireAwake: true)) continue;
             // #Cythisiax Fixed - walk the room instead of every ghost in the game
             var inside = new List<EntityUid>();
-            CollectRoomEntities(room.Map, inside, skipLiving: false);
+            foreach (var floorMap in room.Maps) // #Cythisiax Changed - every floor
+                CollectRoomEntities(floorMap, inside, skipLiving: false);
             var ghosts = inside.Where(uid => HasComp<GhostComponent>(uid)).ToList();
             foreach (var ghost in ghosts) ReturnToHatch(room, ghost);
         }
@@ -428,7 +441,8 @@ public sealed partial class PersonalBunkerSystem : EntitySystem
     private bool Occupied(Room room)
     {
         var inside = new List<EntityUid>();
-        CollectRoomEntities(room.Map, inside, skipLiving: false);
+        foreach (var floorMap in room.Maps) // #Cythisiax Changed - someone upstairs keeps the bunker loaded too
+            CollectRoomEntities(floorMap, inside, skipLiving: false);
         foreach (var uid in inside)
             if (IsOccupant(uid)) return true;
         return false;
@@ -461,7 +475,7 @@ public sealed partial class PersonalBunkerSystem : EntitySystem
     public bool IsRoomOwner(EntityUid entity, EntityUid user)
     {
         var map = Transform(entity).MapUid;
-        return _rooms.Values.Any(room => room.Map == map && room.Owner == user);
+        return _rooms.Values.Any(room => room.Has(map) && room.Owner == user); // #Cythisiax Changed - any floor
     }
     private bool IsLivingEntity(EntityUid uid) => HasComp<GhostComponent>(uid) || HasComp<MobStateComponent>(uid) || HasComp<MindContainerComponent>(uid) || HasComp<ActorComponent>(uid);
 
@@ -510,29 +524,31 @@ public sealed partial class PersonalBunkerSystem : EntitySystem
             Directory.CreateDirectory(Folder);
             var manifest = ReadManifest();
             foreach (var room in roomsToSave)
+            // #Cythisiax Changed - every floor saves to its own file, listed under the bunker's key plus the floor
+            foreach (var (manifestKey, saveGrid, worth) in SaveTargets(room))
             {
                 // #Cythisiax Fixed - walk the room instead of every entity in the game
-                var belongings = new List<EntityUid> { room.Grid };
-                CollectRoomEntities(room.Grid, belongings, skipLiving: true);
+                var belongings = new List<EntityUid> { saveGrid };
+                CollectRoomEntities(saveGrid, belongings, skipLiving: true);
                 // #Cythisiax Changed - each room you buy adds to how much the bunker can hold
-                if (belongings.Count > MaxEntities * RoomCount(room.Grid)) throw new IOException("Bunker entity limit exceeded.");
+                if (belongings.Count > MaxEntities * worth) throw new IOException("Bunker entity limit exceeded.");
                 // Autosaving an occupied room must never change weapons being used inside it.
                 // Only abandoned room belongings become decorations after the last occupant leaves.
                 if (!Occupied(room))
                     foreach (var uid in belongings) _displays.Decommission(uid);
                 EntityManager.CullRemovedComponents();
-                _savingGrid = room.Grid;
+                _savingGrid = saveGrid;
                 using var writer = new StringWriter();
-                if (!_loader.TrySaveGrid(room.Grid, writer, new SerializationOptions
+                if (!_loader.TrySaveGrid(saveGrid, writer, new SerializationOptions
                     { MissingEntityBehaviour = MissingEntityBehaviour.Ignore, ExpectPreInit = false }))
                     throw new IOException("Bunker serialization failed.");
                 _savingGrid = null;
                 var yaml = writer.ToString();
-                if (Encoding.UTF8.GetByteCount(yaml) > MaxSaveBytes * RoomCount(room.Grid)) throw new IOException("Bunker save size limit exceeded.");
+                if (Encoding.UTF8.GetByteCount(yaml) > MaxSaveBytes * worth) throw new IOException("Bunker save size limit exceeded.");
                 var filename = room.Key + "_" + Guid.NewGuid().ToString("N") + ".yml";
                 var path = SafeFile(filename);
                 File.WriteAllText(path, yaml, Encoding.UTF8);
-                manifest[room.Key] = filename;
+                manifest[manifestKey] = filename;
             }
             var target = Path.Combine(Folder, "manifest.json");
             var temporary = Path.Combine(Folder, "manifest.tmp");

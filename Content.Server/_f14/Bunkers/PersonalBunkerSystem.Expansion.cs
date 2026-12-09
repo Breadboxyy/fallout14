@@ -1,16 +1,21 @@
 // #Cythisiax Added - Bunker expansion. Buying the first bunker at the hatch, the bunker terminal in the first
 // room, and the Expand Rooms mode where the owner flies a camera around their bunker and clicks where the
 // next room goes. Prices live in BunkerExpansionRules
+using System.IO;
 using System.Numerics;
 using Content.Server.Database;
 using Content.Shared._f14.Bunkers;
 using Content.Shared._Misfits.Currency.Components;
+using Content.Shared.Atmos;
 using Content.Shared.Damage;
+using Content.Shared.Interaction;
 using Content.Shared.Light.Components;
 using Content.Shared.Movement.Components;
 using Content.Shared.Movement.Systems;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
+using Robust.Server.GameObjects;
+using Robust.Shared.EntitySerialization;
 using Robust.Shared.Player;
 
 namespace Content.Server._f14.Bunkers;
@@ -20,6 +25,7 @@ public sealed partial class PersonalBunkerSystem
     [Dependency] private readonly SharedEyeSystem _eye = default!;
     [Dependency] private readonly SharedMoverController _mover = default!;
     [Dependency] private readonly SharedTransformSystem _xforms = default!;
+    [Dependency] private readonly ViewSubscriberSystem _viewSubscriber = default!;
 
     private const string TerminalPrototype = "N14ComputerTerminalPlayerBunker";
     private const string PlannerEyePrototype = "F14BunkerPlannerEye";
@@ -35,6 +41,9 @@ public sealed partial class PersonalBunkerSystem
         public readonly Room Room = room;
         public readonly EntityUid Eye = eye;
         public readonly Vector2 BodyAt = bodyAt;
+
+        // the floor being looked at, 0 is the ground floor
+        public int Depth;
     }
 
     private readonly Dictionary<EntityUid, Planner> _planners = new();
@@ -46,6 +55,10 @@ public sealed partial class PersonalBunkerSystem
         SubscribeLocalEvent<BunkerPlannerUserComponent, DamageChangedEvent>(OnPlannerHurt);
         SubscribeNetworkEvent<BunkerPlannerBuildRequest>(OnBuildRequest);
         SubscribeNetworkEvent<BunkerPlannerExitRequest>(OnExitRequest);
+        SubscribeNetworkEvent<BunkerPlannerFloorRequest>(OnFloorRequest);
+        SubscribeNetworkEvent<BunkerPlannerBuildFloorRequest>(OnBuildFloorRequest);
+        SubscribeLocalEvent<BunkerFloorLinkComponent, ActivateInWorldEvent>(OnLinkActivate);
+        SubscribeLocalEvent<BunkerFloorLinkComponent, InteractHandEvent>(OnLinkHand);
     }
 
     // ---------------------------------------------------------------- caps
@@ -164,7 +177,7 @@ public sealed partial class PersonalBunkerSystem
     private Room? RoomOf(EntityUid entity)
     {
         var map = Transform(entity).MapUid;
-        return map == null ? null : _rooms.Values.FirstOrDefault(room => room.Map == map);
+        return map == null ? null : _rooms.Values.FirstOrDefault(room => room.Has(map));
     }
 
     private void OnTerminalOpened(Entity<BunkerTerminalComponent> ent, ref BoundUIOpenedEvent args)
@@ -180,7 +193,7 @@ public sealed partial class PersonalBunkerSystem
         var room = RoomOf(terminal);
         var rooms = room == null ? 1 : RoomCount(room.Grid);
         var state = new BunkerTerminalState(rooms, BunkerExpansionRules.MaxRooms, BunkerExpansionRules.NextPrice(rooms),
-            CapsOf(user), room != null && room.Owner == user);
+            CapsOf(user), room != null && room.Owner == user, room != null && CanExpand(room));
         _ui.SetUiState(terminal, BunkerTerminalUiKey.Key, state);
     }
 
@@ -192,7 +205,7 @@ public sealed partial class PersonalBunkerSystem
             || !TryComp<ActorComponent>(user, out var actor))
             return;
 
-        if (BunkerExpansionRules.NextPrice(RoomCount(room.Grid)) == null)
+        if (!CanExpand(room))
         {
             Notice(user, Loc.GetString("bunker-expand-full"));
             return;
@@ -205,6 +218,8 @@ public sealed partial class PersonalBunkerSystem
         if (TryComp<EyeComponent>(user, out var eyeComp))
             _eye.SetTarget(user, eye, eyeComp);
         _mover.SetRelay(user, eye);
+        // the camera can end up on another floor, so the game has to keep sending what's around it
+        _viewSubscriber.AddViewSubscriber(eye, actor.PlayerSession);
 
         _planners[user] = new Planner(room, eye, _xforms.GetWorldPosition(user));
         SendPlannerState(user, actor.PlayerSession);
@@ -220,10 +235,14 @@ public sealed partial class PersonalBunkerSystem
             return;
         }
 
-        var owned = OwnedRooms(planner.Room.Grid);
-        RaiseNetworkEvent(new BunkerPlannerStateEvent(true, GetNetEntity(planner.Room.Grid), owned,
-            BunkerExpansionRules.Available(owned), BunkerExpansionRules.NextPrice(owned.Count), CapsOf(user),
-            BunkerExpansionRules.MaxRooms), session);
+        var room = planner.Room;
+        var owned = OwnedRooms(room.Grid);
+        var onGround = planner.Depth == 0;
+        RaiseNetworkEvent(new BunkerPlannerStateEvent(true, GetNetEntity(ViewGrid(planner)),
+            onGround ? owned : new List<Vector2i> { Vector2i.Zero },
+            onGround ? BunkerExpansionRules.Available(owned) : new List<Vector2i>(),
+            BunkerExpansionRules.NextPrice(owned.Count), CapsOf(user), BunkerExpansionRules.MaxRooms,
+            planner.Depth, room.Floors.ContainsKey(1), room.Floors.ContainsKey(-1)), session);
     }
 
     private void StopPlanning(EntityUid user)
@@ -239,7 +258,10 @@ public sealed partial class PersonalBunkerSystem
             if (TryComp<EyeComponent>(user, out var eyeComp))
                 _eye.SetTarget(user, null, eyeComp);
             if (TryComp<ActorComponent>(user, out var actor))
+            {
+                _viewSubscriber.RemoveViewSubscriber(planner.Eye, actor.PlayerSession);
                 SendPlannerState(user, actor.PlayerSession);
+            }
         }
 
         QueueDel(planner.Eye);
@@ -269,6 +291,10 @@ public sealed partial class PersonalBunkerSystem
             return;
         }
 
+        // rooms side by side only go on the ground floor
+        if (planner.Depth != 0)
+            return;
+
         var owned = OwnedRooms(room.Grid);
         if (!BunkerExpansionRules.Available(owned).Contains(msg.Cell)
             || BunkerExpansionRules.NextPrice(owned.Count) is not { } price)
@@ -288,12 +314,6 @@ public sealed partial class PersonalBunkerSystem
 
         // save straight away so a crash can't lose a room someone paid for
         SaveAll(includeOccupied: true);
-
-        if (BunkerExpansionRules.NextPrice(layout.Sections.Count) == null)
-        {
-            StopPlanning(user);
-            return;
-        }
 
         SendPlannerState(user, args.SenderSession);
     }
@@ -320,18 +340,241 @@ public sealed partial class PersonalBunkerSystem
 
     private void KeepOverBunker(Planner planner)
     {
+        var grid = ViewGrid(planner);
         var owned = OwnedRooms(planner.Room.Grid);
-        var cells = owned.Concat(BunkerExpansionRules.Available(owned)).ToList();
+        // upstairs and downstairs are only ever the one room
+        var cells = grid == planner.Room.Grid
+            ? owned.Concat(BunkerExpansionRules.Available(owned)).ToList()
+            : new List<Vector2i> { Vector2i.Zero };
         var low = BunkerExpansionRules.Corner(new Vector2i(cells.Min(c => c.X), cells.Min(c => c.Y)));
         var high = BunkerExpansionRules.Corner(new Vector2i(cells.Max(c => c.X), cells.Max(c => c.Y)))
                    + new Vector2i(BunkerExpansionRules.Half * 2 + 1, BunkerExpansionRules.Half * 2 + 1);
 
+        if (Transform(planner.Eye).MapUid != Transform(grid).MapUid)
+        {
+            _xforms.SetCoordinates(planner.Eye, new EntityCoordinates(grid, new Vector2(.5f, .5f)));
+            return;
+        }
+
         var world = _xforms.GetWorldPosition(planner.Eye);
-        var local = Vector2.Transform(world, _xforms.GetInvWorldMatrix(planner.Room.Grid));
+        var local = Vector2.Transform(world, _xforms.GetInvWorldMatrix(grid));
         var clamped = Vector2.Clamp(local, new Vector2(low.X, low.Y), new Vector2(high.X, high.Y));
         if (clamped == local)
             return;
 
-        _xforms.SetWorldPosition(planner.Eye, Vector2.Transform(clamped, _xforms.GetWorldMatrix(planner.Room.Grid)));
+        _xforms.SetWorldPosition(planner.Eye, Vector2.Transform(clamped, _xforms.GetWorldMatrix(grid)));
+    }
+
+    // ---------------------------------------------------------------- floors
+
+    /// <summary>A room or one of the two floors is still left to buy.</summary>
+    private bool CanExpand(Room room) =>
+        BunkerExpansionRules.NextPrice(RoomCount(room.Grid)) != null
+        || !room.Floors.ContainsKey(1) || !room.Floors.ContainsKey(-1);
+
+    /// <summary>The grid the camera is over. A floor you don't own yet shows the ground floor, to pick the ladder spot.</summary>
+    private EntityUid ViewGrid(Planner planner) =>
+        planner.Depth != 0 && planner.Room.Floors.TryGetValue(planner.Depth, out var floor)
+            ? floor.Grid
+            : planner.Room.Grid;
+
+    private static string LinkPrototype(int offset, bool stairs) => stairs
+        ? offset > 0 ? "F14BunkerStairsUp" : "F14BunkerStairsDown"
+        : offset > 0 ? "F14BunkerLadderUp" : "F14BunkerLadderDown";
+
+    /// <summary>What gets saved for a bunker. The ground floor under its own key, other floors under key:floor.</summary>
+    private IEnumerable<(string Key, EntityUid Grid, int Worth)> SaveTargets(Room room)
+    {
+        yield return (room.Key, room.Grid, RoomCount(room.Grid));
+        foreach (var (depth, floor) in room.Floors)
+            yield return (room.Key + ":" + depth, floor.Grid, 1);
+    }
+
+    /// <summary>One room with walls, roof, a light, air and gravity, on a map of its own.</summary>
+    private (EntityUid Map, EntityUid Grid) CreateFloor()
+    {
+        var map = _maps.CreateMap(out var mapId);
+        var created = _maps.CreateGridEntity(mapId);
+        var grid = created.Owner;
+        BuildRoom(grid, Vector2i.Zero, new List<Vector2i>());
+        SetUpFloor(map, grid);
+        return (map, grid);
+    }
+
+    private void SetUpFloor(EntityUid map, EntityUid grid)
+    {
+        var air = new GasMixture(Atmospherics.CellVolume) { Temperature = Atmospherics.T20C };
+        air.AdjustMoles(Gas.Oxygen, Atmospherics.OxygenMolesStandard);
+        air.AdjustMoles(Gas.Nitrogen, Atmospherics.NitrogenMolesStandard);
+        _atmosphere.SetMapAtmosphere(map, false, air);
+        _gravity.EnableGravity(grid);
+    }
+
+    /// <summary>Brings in upstairs and downstairs along with the ground floor. A broken floor never blocks the rest.</summary>
+    private void LoadFloors(Room room, Dictionary<string, string> manifest)
+    {
+        if (CompOrNull<PersonalBunkerLayoutComponent>(room.Grid) is not { } layout)
+            return;
+
+        foreach (var depth in layout.Floors.Distinct().ToList())
+        {
+            if (!BunkerExpansionRules.IsFloorDepth(depth) || room.Floors.ContainsKey(depth))
+                continue;
+
+            try
+            {
+                (EntityUid Map, EntityUid Grid) floor;
+                if (manifest.TryGetValue(room.Key + ":" + depth, out var filename))
+                {
+                    var path = SafeFile(filename);
+                    if (!File.Exists(path) || new FileInfo(path).Length > MaxSaveBytes)
+                        throw new IOException("Invalid bunker floor save.");
+                    using var reader = File.OpenText(path);
+                    if (!_loader.TryLoadGrid(reader, filename, out var loadedMap, out var loadedGrid,
+                            new DeserializationOptions { InitializeMaps = true }))
+                        throw new IOException("Bunker floor could not be loaded.");
+                    floor = (loadedMap.Value.Owner, loadedGrid.Value.Owner);
+                    SetUpFloor(floor.Map, floor.Grid);
+                }
+                else
+                {
+                    // the save went missing, so build it fresh with a way back down where the ground floor's link is
+                    floor = CreateFloor();
+                    var query = EntityQueryEnumerator<BunkerFloorLinkComponent, TransformComponent>();
+                    while (query.MoveNext(out var link, out var linkXform))
+                    {
+                        if (linkXform.GridUid != room.Grid || link.Offset != depth)
+                            continue;
+                        Spawn(LinkPrototype(-depth, false), new EntityCoordinates(floor.Grid, linkXform.LocalPosition));
+                        break;
+                    }
+                }
+
+                var loaded = new List<EntityUid>();
+                CollectRoomEntities(floor.Grid, loaded, skipLiving: true);
+                foreach (var item in loaded)
+                    _displays.Decommission(item);
+
+                room.Floors[depth] = floor;
+            }
+            catch (Exception e)
+            {
+                Log.Error($"Could not open floor {depth} of bunker {room.Key}: {e}");
+            }
+        }
+    }
+
+    /// <summary>Something already on this tile of the first room that a ladder can't share it with.</summary>
+    private bool TileTaken(EntityUid grid, Vector2i tile)
+    {
+        if (!TryComp<MapGridComponent>(grid, out var gridComp))
+            return true;
+
+        var anchored = _maps.GetAnchoredEntitiesEnumerator(grid, gridComp, tile);
+        while (anchored.MoveNext(out var uid))
+        {
+            if (HasComp<BunkerFloorLinkComponent>(uid.Value) || HasComp<BunkerTerminalComponent>(uid.Value)
+                || HasComp<PersonalBunkerExitComponent>(uid.Value)
+                || MetaData(uid.Value).EntityPrototype?.ID == WallPrototype)
+                return true;
+        }
+
+        return false;
+    }
+
+    private void OnFloorRequest(BunkerPlannerFloorRequest msg, EntitySessionEventArgs args)
+    {
+        if (args.SenderSession.AttachedEntity is not { } user || !_planners.TryGetValue(user, out var planner)
+            || msg.Depth is not (0 or 1 or -1))
+            return;
+
+        planner.Depth = msg.Depth;
+        _xforms.SetCoordinates(planner.Eye, new EntityCoordinates(ViewGrid(planner), new Vector2(.5f, .5f)));
+        SendPlannerState(user, args.SenderSession);
+    }
+
+    private void OnBuildFloorRequest(BunkerPlannerBuildFloorRequest msg, EntitySessionEventArgs args)
+    {
+        if (args.SenderSession.AttachedEntity is not { } user || !_planners.TryGetValue(user, out var planner)
+            || !BunkerExpansionRules.IsFloorDepth(msg.Depth))
+            return;
+
+        var room = planner.Room;
+        if (room.Owner != user || !_rooms.ContainsValue(room) || room.Floors.ContainsKey(msg.Depth))
+            return;
+
+        if (!BunkerExpansionRules.IsInsideFirstRoom(msg.Tile) || TileTaken(room.Grid, msg.Tile))
+        {
+            Notice(user, Loc.GetString("bunker-floor-spot-taken"));
+            return;
+        }
+
+        var price = BunkerExpansionRules.FloorPrice;
+        if (!TryChargeCaps(user, price))
+        {
+            Notice(user, Loc.GetString("bunker-expand-short", ("price", price), ("caps", CapsOf(user))));
+            return;
+        }
+
+        var floor = CreateFloor();
+        var spot = new Vector2(msg.Tile.X + .5f, msg.Tile.Y + .5f);
+        Spawn(LinkPrototype(msg.Depth, msg.Stairs), new EntityCoordinates(room.Grid, spot));
+        Spawn(LinkPrototype(-msg.Depth, msg.Stairs), new EntityCoordinates(floor.Grid, spot));
+        room.Floors[msg.Depth] = floor;
+
+        var layout = EnsureComp<PersonalBunkerLayoutComponent>(room.Grid);
+        if (!layout.Floors.Contains(msg.Depth))
+            layout.Floors.Add(msg.Depth);
+
+        Notice(user, Loc.GetString(msg.Depth > 0 ? "bunker-floor-built-up" : "bunker-floor-built-down", ("price", price)));
+
+        // save straight away so a crash can't lose a floor someone paid for
+        SaveAll(includeOccupied: true);
+
+        _xforms.SetCoordinates(planner.Eye, new EntityCoordinates(ViewGrid(planner), spot));
+        SendPlannerState(user, args.SenderSession);
+    }
+
+    // ---------------------------------------------------------------- climbing
+
+    private void OnLinkActivate(Entity<BunkerFloorLinkComponent> ent, ref ActivateInWorldEvent args)
+    {
+        if (args.Handled)
+            return;
+        Climb(ent, args.User);
+        args.Handled = true;
+    }
+
+    private void OnLinkHand(Entity<BunkerFloorLinkComponent> ent, ref InteractHandEvent args)
+    {
+        if (args.Handled)
+            return;
+        Climb(ent, args.User);
+        args.Handled = true;
+    }
+
+    /// <summary>Takes you to the same spot on the floor above or below, along with whatever you're dragging.</summary>
+    private void Climb(Entity<BunkerFloorLinkComponent> link, EntityUid user)
+    {
+        if (!Transform(user).Coordinates.TryDistance(EntityManager, Transform(link).Coordinates, out var distance)
+            || distance > 2)
+            return;
+
+        var map = Transform(link).MapUid;
+        var room = _rooms.Values.FirstOrDefault(r => r.Has(map));
+        if (room == null || !room.Has(Transform(user).MapUid))
+            return;
+
+        var depth = room.Map == map ? 0 : room.Floors.FirstOrDefault(f => f.Value.Map == map).Key;
+        var target = depth + link.Comp.Offset;
+        EntityUid targetGrid;
+        if (target == 0)
+            targetGrid = room.Grid;
+        else if (room.Floors.TryGetValue(target, out var floor))
+            targetGrid = floor.Grid;
+        else
+            return;
+
+        MoveWithDraggedItem(user, new EntityCoordinates(targetGrid, Transform(link).LocalPosition));
     }
 }

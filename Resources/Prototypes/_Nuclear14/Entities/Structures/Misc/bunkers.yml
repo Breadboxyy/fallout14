@@ -143,3 +143,71 @@
     radius: 8
     energy: 1.5
     color: "#ffd6a0"
+
+# #Cythisiax Added - ladders and stairs between bunker floors. Click one to go to the same spot on the other floor
+- type: entity
+  parent: BaseStructure
+  id: F14BunkerFloorLinkBase
+  abstract: true
+  components:
+  - type: Physics
+    bodyType: Static
+    canCollide: false
+  - type: InteractionOutline
+  - type: BunkerFloorLink
+
+- type: entity
+  parent: F14BunkerFloorLinkBase
+  id: F14BunkerLadderUp
+  name: ladder up
+  description: Climbs up to the next floor of the bunker.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Misc/laddersms13.rsi
+    state: ladder10
+    drawdepth: FloorObjects
+    noRot: true
+    offset: 0, 0.25
+  - type: BunkerFloorLink
+    offset: 1
+
+- type: entity
+  parent: F14BunkerFloorLinkBase
+  id: F14BunkerLadderDown
+  name: ladder down
+  description: Climbs down to the floor below.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Misc/laddersms13.rsi
+    state: ladder01
+    drawdepth: FloorObjects
+    noRot: true
+    offset: 0, 0.25
+  - type: BunkerFloorLink
+    offset: -1
+
+- type: entity
+  parent: F14BunkerFloorLinkBase
+  id: F14BunkerStairsUp
+  name: stairs up
+  description: Leads up to the next floor of the bunker.
+  components:
+  - type: Sprite
+    sprite: Structures/stairs.rsi
+    state: stairs_steel
+    drawdepth: FloorTiles
+  - type: BunkerFloorLink
+    offset: 1
+
+- type: entity
+  parent: F14BunkerFloorLinkBase
+  id: F14BunkerStairsDown
+  name: stairs down
+  description: Leads down to the floor below.
+  components:
+  - type: Sprite
+    sprite: Structures/stairs.rsi
+    state: stairs_dark
+    drawdepth: FloorTiles
+  - type: BunkerFloorLink
+    offset: -1

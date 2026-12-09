@@ -36,6 +36,10 @@ public sealed class BunkerTerminalWindow : FancyWindow
     private readonly Label _rooms = new();
     private readonly Label _next = new();
     private readonly Label _caps = new();
+    private readonly Label _floors = new()
+    {
+        Text = Loc.GetString("bunker-terminal-floors", ("price", BunkerExpansionRules.FloorPrice)),
+    };
     private readonly Label _note = new() { Visible = false, Text = Loc.GetString("bunker-terminal-not-owner") };
 
     public BunkerTerminalWindow()
@@ -51,6 +55,7 @@ public sealed class BunkerTerminalWindow : FancyWindow
         };
         box.AddChild(_rooms);
         box.AddChild(_next);
+        box.AddChild(_floors);
         box.AddChild(_caps);
         box.AddChild(_note);
         box.AddChild(Expand);
@@ -65,6 +70,6 @@ public sealed class BunkerTerminalWindow : FancyWindow
             : Loc.GetString("bunker-terminal-maxed");
         _caps.Text = Loc.GetString("bunker-terminal-caps", ("caps", state.Caps));
         _note.Visible = !state.Owner;
-        Expand.Disabled = !state.Owner || state.NextCost == null;
+        Expand.Disabled = !state.Owner || !state.CanExpand;
     }
 }

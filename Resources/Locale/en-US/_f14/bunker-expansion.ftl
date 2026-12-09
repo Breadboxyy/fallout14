@@ -8,7 +8,8 @@ bunker-expand-full = Your bunker is as big as it gets.
 bunker-terminal-title = Bunker
 bunker-terminal-rooms = Rooms {$rooms} of {$max}
 bunker-terminal-next = Next room costs {$price} caps
-bunker-terminal-maxed = Your bunker is as big as it gets
+bunker-terminal-maxed = All your rooms are built
+bunker-terminal-floors = Upstairs and downstairs cost {$price} caps each
 bunker-terminal-caps = Wallet {$caps} caps
 bunker-terminal-expand = Expand Rooms
 bunker-terminal-not-owner = Only the owner of this bunker can expand it.
@@ -22,3 +23,16 @@ bunker-planner-exit = Press Esc or close this window to stop
 
 bunker-hatch-room = Enter my room
 bunker-hatch-price = Your first bunker costs {$price} caps, taken from your wallet. After that it's yours for good.
+
+bunker-floor-spot-taken = Pick an empty floor tile inside your first room.
+bunker-floor-built-up = Upstairs built for {$price} caps.
+bunker-floor-built-down = Downstairs built for {$price} caps.
+bunker-planner-ground = Ground floor
+bunker-planner-up = Upstairs
+bunker-planner-down = Downstairs
+bunker-planner-pick-tile = Click a tile in your first room for the way there
+bunker-planner-build-up = Build upstairs for {$price} caps
+bunker-planner-build-down = Build downstairs for {$price} caps
+bunker-planner-ladder = Ladder
+bunker-planner-stairs = Stairs
+bunker-planner-floor-owned = You have this floor. Use the ladder or stairs to get there.
