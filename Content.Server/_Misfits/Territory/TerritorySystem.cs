@@ -77,6 +77,11 @@ public sealed class TerritorySystem : EntitySystem
     // what each player was last told they were standing in, so the warning only fires on entry
     private readonly Dictionary<EntityUid, string?> _lastTerritoryNotice = new();
 
+    // #Cythisiax Added - when each player was last warned about each faction. Walking along a border flipped
+    // them in and out and spammed the warning, so the same faction only warns you once every few minutes
+    private readonly Dictionary<(EntityUid, string), TimeSpan> _territoryNoticeSent = new();
+    private static readonly TimeSpan TerritoryNoticeCooldown = TimeSpan.FromMinutes(5);
+
     /// <summary>
     /// Bumped whenever a region changes state. The tacmap caches its region boxes against this.
     /// </summary>
@@ -99,6 +104,7 @@ public sealed class TerritorySystem : EntitySystem
         _counts.Clear();
         _claveAnchor.Clear();
         _lastTerritoryNotice.Clear();
+        _territoryNoticeSent.Clear(); // #Cythisiax Added
         _gameMapByMapId.Clear();
         Version++;
     }
@@ -230,6 +236,12 @@ public sealed class TerritorySystem : EntitySystem
             if (owner == null || owner == last)
                 continue;
 
+            // #Cythisiax Added - already warned about this faction a moment ago
+            var now = _timing.CurTime;
+            if (_territoryNoticeSent.TryGetValue((uid, owner), out var sent) && now < sent + TerritoryNoticeCooldown)
+                continue;
+
+            _territoryNoticeSent[(uid, owner)] = now;
             _chat.DispatchServerMessage(actor.PlayerSession,
                 Loc.GetString("territory-enter-notice", ("faction", FactionName(owner))));
         }
