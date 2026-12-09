@@ -13562,3 +13562,31 @@ Entries:
   id: 6616
   time: '2026-12-09T16:07:49.0000000+00:00'
   url: https://github.com/fallout14/fallout14/pull/4
+- author: cythisiax
+  changes:
+    - type: Add
+      message: >-
+        Hovering a loadout item now shows its stats. Armor shows what it blocks,
+        guns show fire rate, rounds held and damage per shot, and melee weapons
+        show hit damage and swing speed
+    - type: Fix
+      message: >-
+        Legendary deathclaws no longer blow apart when killed with clubs or
+        fists, so you get the body, the leather and the hunt win
+    - type: Fix
+      message: >-
+        The Pip-Boy map program is back. Adding the radio had pushed it out of
+        the Pip-Boy's program space
+    - type: Fix
+      message: Picking the Pip-Boy radio program now opens the jukebox
+    - type: Fix
+      message: >-
+        Clicking a flying vertibird you are strapped into, like to unload a
+        crate, opens its panel instead of throwing you out to fall to your death
+    - type: Fix
+      message: >-
+        Any vault Pip-Boy now counts for the Corporate Espionage trader
+        contract, not only the plain one
+  id: 6617
+  time: '2026-12-09T18:27:53.0000000+00:00'
+  url: https://github.com/fallout14/fallout14/pull/15
