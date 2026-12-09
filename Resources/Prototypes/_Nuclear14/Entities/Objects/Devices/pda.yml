@@ -78,6 +78,7 @@
     tags:
     - MisfitsPipBoy
   - type: CartridgeLoader
+    diskSpace: 12 # #Cythisiax Fixed - the default 8 ran out before the map, which is 10th on this list
     preinstalled:
       - CrewManifestCartridge
       - NotekeeperCartridge

@@ -1,34 +1,32 @@
 // #F14 Add - opens the jukebox window when the Pip-Boy radio cartridge is selected.
+using System.Linq;
 using Content.Shared.Audio.Jukebox;
 using Content.Shared.CartridgeLoader;
+using Content.Shared.PDA;
 using Robust.Server.GameObjects;
-using Robust.Shared.Containers;
-using Robust.Shared.Player; // #F14 Fix - ActorComponent lives here, the publish build stopped without it
 
 namespace Content.Server._Misfits.PipBoy;
 
 public sealed class PipBoyRadioCartridgeSystem : EntitySystem
 {
     [Dependency] private readonly UserInterfaceSystem _ui = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
 
     public override void Initialize()
     {
         base.Initialize();
-        SubscribeLocalEvent<JukeboxComponent, CartridgeUiReadyEvent>(OnUiReady);
+        // #Cythisiax Fixed - this used to wait for the "program screen is ready" signal, but that only gets sent for
+        // programs with their own screen inside the Pip-Boy. The radio has none, so the jukebox never opened.
+        // Now it opens the moment the radio is picked
+        SubscribeLocalEvent<JukeboxComponent, CartridgeActivatedEvent>(OnActivated);
     }
 
-    private void OnUiReady(Entity<JukeboxComponent> ent, ref CartridgeUiReadyEvent args)
+    private void OnActivated(Entity<JukeboxComponent> ent, ref CartridgeActivatedEvent args)
     {
         if (!HasComp<CartridgeComponent>(ent.Owner))
             return;
 
-        if (!_container.TryGetContainingContainer((args.Loader, null, null), out var container))
-            return;
-
-        if (!HasComp<ActorComponent>(container.Owner))
-            return;
-
-        _ui.TryOpenUi(ent.Owner, JukeboxUiKey.Key, container.Owner);
+        // #Cythisiax Fixed - open it for whoever has the Pip-Boy screen up, so it works from a bag or a table too
+        foreach (var actor in _ui.GetActors(args.Loader, PdaUiKey.Key).ToArray())
+            _ui.OpenUi(ent.Owner, JukeboxUiKey.Key, actor);
     }
 }
