@@ -338,9 +338,9 @@
 
 - type: entity
   parent: N14FalloutArmorBase
-  id: N14ClothingOuterLegionnairePraetorianArmor # Renamed to Praetorian since this is no longer used for Optio
+  id: N14ClothingOuterLegionnairePraetorianArmor
   name: praetorian armor
-  description: Set of armor styled after Caesar's praetorian guard.
+  description: Set of armor worn by the Legion's praetorian guards, charged to defend the augustus.
   components:
   - type: Sprite
     sprite: Corvax/Clothing/OuterClothing/Armor/oratorarmor.rsi
@@ -349,7 +349,30 @@
   - type: ClothingSpeedModifier
     walkModifier: 1.05 #A little faster than the previous recon
     sprintModifier: 1.05
-  - type: Armor 
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.55 # buffed this up since its going to be admeme armor for legion praetorian bodyguards, shouldnt be obtainable normally
+        Slash: 0.55
+        Piercing: 0.55
+        Heat: 0.60
+  - type: ExplosionResistance
+    damageCoefficient: 0.82
+
+- type: entity
+  parent: N14ClothingOuterLegionnairePraetorianArmor
+  id: N14ClothingOuterLegionnaireOptioArmor
+  name: Optio armor
+  description: A set of armor worn by a Legion Optio, modeled after the armor of the praetorian guard
+  components:
+  - type: Sprite
+    sprite: Corvax/Clothing/OuterClothing/Armor/oratorarmor.rsi
+  - type: Clothing
+    sprite: Corvax/Clothing/OuterClothing/Armor/oratorarmor.rsi
+  - type: ClothingSpeedModifier
+    walkModifier: 1.05 #A little faster than the previous recon
+    sprintModifier: 1.05
+  - type: Armor
     modifiers:
       coefficients:
         Blunt: 0.60

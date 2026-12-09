@@ -180,6 +180,8 @@
     price: 200
   - proto: N14ClothingOuterDeanLegionnaireRecruitArmor
     price: 180
+  - proto: N14ClothingOuterMarsCultRobes
+    price: 100
 
 - type: storeCategoryStructured
   id: LegionBuy2_Helmets
@@ -410,6 +412,8 @@
   - proto: M14LegionBackpackCapeBlack
     price: 25
   - proto: M14LegionBackpackCapeRed
+    price: 25
+  - proto: N14ClothingNeckAcolyteCloak
     price: 25
   - proto: SprayPaintRed
     price: 5
