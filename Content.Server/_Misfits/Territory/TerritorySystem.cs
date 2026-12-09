@@ -17,6 +17,7 @@ using Content.Shared.GameTicking; // #F14 Add - clear territory between rounds
 using Content.Shared.Mobs.Systems;
 using Content.Shared.NPC.Components;
 using Content.Shared.NPC.Systems;
+using Content.Shared.Popups; // #Cythisiax Added - tells people a spare banner won't count
 using Robust.Server.GameObjects;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
@@ -40,6 +41,7 @@ public sealed class TerritorySystem : EntitySystem
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly SharedTransformSystem _transform = default!;
     [Dependency] private readonly IChatManager _chat = default!;
+    [Dependency] private readonly SharedPopupSystem _popup = default!; // #Cythisiax Added
 
     public const int MinForce = 3;
     public const float ScanInterval = 60f;
@@ -459,12 +461,52 @@ public sealed class TerritorySystem : EntitySystem
 
     private void OnBannerStartup(Entity<TerritoryBannerComponent> ent, ref ComponentStartup args)
     {
+        // #Cythisiax Added - one banner per region. People were stacking spares so a new one took over the
+        // moment the first was broken. A banner planted where one already stands never counts, and it says so
+        if (RegionHasOtherBanner(ent))
+        {
+            _popup.PopupEntity(Loc.GetString("territory-banner-already-here"), ent, PopupType.MediumCaution);
+            return;
+        }
+
         TryStartCapture(ent);
 
         // #Cythisiax Added - if the map is already known this was planted during the round, so keep
         // trying it. Mapped flags start before the map is known and never get added here
         if (!_banners.ContainsKey(ent) && TryGetConfig(Transform(ent).MapID, out _))
             _waitingBanners.Add(ent);
+    }
+
+    // #Cythisiax Added - true when the region this banner is in already has a banner that counts or is waiting
+    // to start, so this one would only be a spare. Banners from before the map is known are left alone
+    private bool RegionHasOtherBanner(EntityUid banner)
+    {
+        var xform = Transform(banner);
+        if (!TryGetConfig(xform.MapID, out var config))
+            return false;
+
+        var index = FindRegion(config, _transform.GetMapCoordinates(banner, xform).Position);
+        if (index < 0)
+            return false;
+
+        foreach (var (other, key) in _banners)
+        {
+            if (other != banner && key.Map == xform.MapID && key.Index == index && !TerminatingOrDeleted(other))
+                return true;
+        }
+
+        foreach (var other in _waitingBanners)
+        {
+            if (other == banner || TerminatingOrDeleted(other))
+                continue;
+
+            var otherXform = Transform(other);
+            if (otherXform.MapID == xform.MapID
+                && FindRegion(config, _transform.GetMapCoordinates(other, otherXform).Position) == index)
+                return true;
+        }
+
+        return false;
     }
 
     private void TryStartCapture(Entity<TerritoryBannerComponent> ent)
