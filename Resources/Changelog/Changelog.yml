@@ -13509,3 +13509,56 @@ Entries:
   id: 6615
   time: '2026-12-05T07:34:16.0000000+00:00'
   url: https://github.com/fallout14/fallout14/pull/26
+- author: cythisiax
+  changes:
+    - type: Add
+      message: >-
+        Personal bunkers. A bunker hatch now offers cryo or your own room that
+        is saved between rounds
+    - type: Add
+      message: You can ask to visit someone's bunker, and only the owner can let you in
+    - type: Add
+      message: >-
+        Bunker computers with public chat, direct messages, a map and a password
+        lock
+    - type: Add
+      message: >-
+        Mannequins to show off armor, plus colored carpets and colored light
+        tubes
+    - type: Add
+      message: Holotape video games
+    - type: Add
+      message: Wooden roofs you can build
+    - type: Add
+      message: >-
+        New expedition buildings. Experiment, Haunted, Lava Brig, Mineshaft and
+        Snowy Labs
+    - type: Add
+      message: >-
+        Faction territory. NCR, Legion, Brotherhood and Enclave plant their flag
+        to claim a region, and each region shows its owner's color on the tacmap
+    - type: Tweak
+      message: >-
+        Raiding another big faction now needs you to hold the region next to
+        their base and turn their base grey first
+    - type: Tweak
+      message: >-
+        The tacmap shows every group of 3 or more from the other big factions,
+        not only ones you are fighting
+    - type: Tweak
+      message: >-
+        Protectron Police, Builder and Firefighter models are open to anyone who
+        can play a Protectron
+    - type: Tweak
+      message: Junk piles can give extra loot
+    - type: Tweak
+      message: Curtains no longer come with a lock and key
+    - type: Tweak
+      message: More furniture shows up in the build menu, including showers
+    - type: Tweak
+      message: Walking through puddles leaves footprints
+    - type: Fix
+      message: Rounds now end on their own when the time limit is reached
+  id: 6616
+  time: '2026-12-09T16:07:49.0000000+00:00'
+  url: https://github.com/fallout14/fallout14/pull/4
