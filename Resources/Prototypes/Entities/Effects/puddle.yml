@@ -171,6 +171,7 @@
     solution: puddle
   - type: BadDrink
   - type: IgnoresFingerprints
+  - type: PuddleFootPrints
 
 - type: entity
   name: footstep

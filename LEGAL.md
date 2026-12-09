@@ -25,3 +25,7 @@ Commit [87c70a8](https://github.com/Simple-Station/Einstein-Engines/commit/87c70
 Most assets are licensed under [CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) unless stated otherwise. License and copyright are listed in metadata files. [Example](./Resources/Textures/Objects/Tools/crowbar.rsi/meta.json).
 
 Note that some assets are under non-commercial licenses ([CC-BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/) or similar) and must be removed for commercial use of the project.
+
+### Frontier mannequin attribution
+
+The mannequin entity, inventory template, and construction graph in `Resources/Prototypes/_f14/` are adapted from [Frontier Station](https://github.com/new-frontiers-14/frontier-station-14) under AGPL-3.0. The mannequin sprite is by BombasterDS under CC-BY-SA-3.0, and its credit and source are preserved in `Resources/Textures/Structures/Decoration/mannequin.rsi/meta.json`.

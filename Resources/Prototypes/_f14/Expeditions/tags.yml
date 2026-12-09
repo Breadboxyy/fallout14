@@ -1,0 +1,15 @@
+# Room tags for the authored F14 expedition dungeons.
+- type: Tag
+  id: F14Experiment
+
+- type: Tag
+  id: F14LavaBrig
+
+- type: Tag
+  id: F14Mineshaft
+
+- type: Tag
+  id: F14SnowyLabs
+
+- type: Tag
+  id: F14Haunted

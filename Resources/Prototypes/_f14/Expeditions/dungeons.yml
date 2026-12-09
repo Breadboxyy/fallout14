@@ -1,0 +1,124 @@
+- type: dungeonConfig
+  id: F14Experiment
+  generator: !type:PrefabDunGen
+    tile: FloorMS13WoodWide
+    roomWhitelist: [F14Experiment]
+    presets: [Bucket, Wow, SpaceShip, Tall]
+  postGeneration:
+  - !type:CorridorPostGen
+    tile: FloorMS13WoodWide
+    width: 3
+  - !type:RoomEntrancePostGen
+    tile: FloorMS13WoodWide
+    entities: [N14DoorWoodSecure]
+  - !type:BoundaryWallPostGen
+    tile: FloorMS13WoodWide
+    wall: N14WallBrickSlanted
+    cornerWall: N14WallBrickSlanted
+  - !type:JunctionPostGen
+    tile: FloorMS13WoodWide
+    entities: [N14DoorWoodSecure]
+    width: 1
+  - !type:JunctionPostGen
+    tile: FloorMS13WoodWide
+    entities: [N14DoorWoodSecure]
+
+- type: dungeonConfig
+  id: F14LavaBrig
+  generator: !type:PrefabDunGen
+    tile: FloorMS13WoodWide
+    roomWhitelist: [F14LavaBrig]
+    presets: [Bucket, Wow, SpaceShip, Tall]
+  postGeneration:
+  - !type:CorridorPostGen
+    tile: FloorMS13WoodWide
+    width: 3
+  - !type:RoomEntrancePostGen
+    tile: FloorMS13WoodWide
+    entities: [N14DoorWoodSecure]
+  - !type:BoundaryWallPostGen
+    tile: FloorMS13WoodWide
+    wall: N14WallBrickSlanted
+    cornerWall: N14WallBrickSlanted
+  - !type:JunctionPostGen
+    tile: FloorMS13WoodWide
+    entities: [N14DoorWoodSecure]
+    width: 1
+  - !type:JunctionPostGen
+    tile: FloorMS13WoodWide
+    entities: [N14DoorWoodSecure]
+
+- type: dungeonConfig
+  id: F14Mineshaft
+  generator: !type:PrefabDunGen
+    tile: FloorMS13WoodWide
+    roomWhitelist: [F14Mineshaft]
+    presets: [Bucket, Wow, SpaceShip, Tall]
+  postGeneration:
+  - !type:CorridorPostGen
+    tile: FloorMS13WoodWide
+    width: 3
+  - !type:RoomEntrancePostGen
+    tile: FloorMS13WoodWide
+    entities: [N14DoorWoodSecure]
+  - !type:BoundaryWallPostGen
+    tile: FloorMS13WoodWide
+    wall: N14WallBrickSlanted
+    cornerWall: N14WallBrickSlanted
+  - !type:JunctionPostGen
+    tile: FloorMS13WoodWide
+    entities: [N14DoorWoodSecure]
+    width: 1
+  - !type:JunctionPostGen
+    tile: FloorMS13WoodWide
+    entities: [N14DoorWoodSecure]
+
+- type: dungeonConfig
+  id: F14SnowyLabs
+  generator: !type:PrefabDunGen
+    tile: FloorMS13WoodWide
+    roomWhitelist: [F14SnowyLabs]
+    presets: [Bucket, Wow, SpaceShip, Tall]
+  postGeneration:
+  - !type:CorridorPostGen
+    tile: FloorMS13WoodWide
+    width: 3
+  - !type:RoomEntrancePostGen
+    tile: FloorMS13WoodWide
+    entities: [N14DoorWoodSecure]
+  - !type:BoundaryWallPostGen
+    tile: FloorMS13WoodWide
+    wall: N14WallBrickSlanted
+    cornerWall: N14WallBrickSlanted
+  - !type:JunctionPostGen
+    tile: FloorMS13WoodWide
+    entities: [N14DoorWoodSecure]
+    width: 1
+  - !type:JunctionPostGen
+    tile: FloorMS13WoodWide
+    entities: [N14DoorWoodSecure]
+
+- type: dungeonConfig
+  id: F14Haunted
+  generator: !type:PrefabDunGen
+    tile: FloorMS13WoodWide
+    roomWhitelist: [F14Haunted]
+    presets: [Bucket, Wow, SpaceShip, Tall]
+  postGeneration:
+  - !type:CorridorPostGen
+    tile: FloorMS13WoodWide
+    width: 3
+  - !type:RoomEntrancePostGen
+    tile: FloorMS13WoodWide
+    entities: [N14DoorWoodSecure]
+  - !type:BoundaryWallPostGen
+    tile: FloorMS13WoodWide
+    wall: N14WallBrickSlanted
+    cornerWall: N14WallBrickSlanted
+  - !type:JunctionPostGen
+    tile: FloorMS13WoodWide
+    entities: [N14DoorWoodSecure]
+    width: 1
+  - !type:JunctionPostGen
+    tile: FloorMS13WoodWide
+    entities: [N14DoorWoodSecure]

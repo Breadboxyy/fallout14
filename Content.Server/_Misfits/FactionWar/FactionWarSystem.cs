@@ -14,6 +14,7 @@ using Content.Server.Chat.Managers;
 using Content.Server.Mind;
 using Content.Server.Roles.Jobs;
 using Content.Server._Misfits.Group;
+using Content.Server._Misfits.Territory; // #F14 Add - raids open from contested territory
 using Content.Shared.Chat;
 using Content.Shared._Misfits.FactionWar;
 using Content.Shared.GameTicking;
@@ -63,6 +64,7 @@ public sealed class FactionWarSystem : EntitySystem
     [Dependency] private readonly MindSystem        _minds         = default!;
     [Dependency] private readonly NpcFactionSystem  _npcFaction    = default!;
     [Dependency] private readonly GroupSystem       _groupSystem   = default!;
+    [Dependency] private readonly TerritorySystem   _territory     = default!; // #F14 Add - who holds the region
     [Dependency] private readonly SharedPopupSystem _popup         = default!;
     [Dependency] private readonly SharedStunSystem  _stun          = default!;
     [Dependency] private readonly StatusEffectsSystem _statusEffects = default!; // #Cythisiax Added
@@ -585,6 +587,14 @@ public sealed class FactionWarSystem : EntitySystem
         }
 
         TryGetAutoEnlistFaction(playerEntity, out var declarerFaction);
+
+        // #F14 Add - a raid needs the defender base region contested by this faction first
+        if (msg.TargetKind == WarTargetKind.Faction
+            && !_territory.CanRaid(declarerFaction ?? string.Empty, msg.TargetId))
+        {
+            SendResult(player, false, "No contested base to raid. Take a region that borders their base first.");
+            return;
+        }
 
         if (msg.TargetKind == WarTargetKind.Faction)
         {

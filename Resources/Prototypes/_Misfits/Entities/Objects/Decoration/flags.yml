@@ -57,6 +57,8 @@
   - type: Construction
     graph: MisfitsFlagBOS509
     node: FlagBOS509
+  - type: TerritoryBanner # #F14 Add - plants the Brotherhood claim on a region
+    faction: BrotherhoodOfSteel
 
 # #Misfits Add - 509th Brotherhood of Steel flagpole item (sprite by enchantedcrocolisk)
 - type: entity

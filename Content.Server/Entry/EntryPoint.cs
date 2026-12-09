@@ -210,6 +210,7 @@ namespace Content.Server.Entry
 
         protected override void Dispose(bool disposing)
         {
+            IoCManager.Resolve<IEntityManager>().System<Content.Server._f14.Bunkers.PersonalBunkerSystem>().SaveBeforeShutdown();
             _playTimeTracking?.Shutdown();
             _dbManager?.Shutdown();
             IoCManager.Resolve<ServerApi>().Shutdown();

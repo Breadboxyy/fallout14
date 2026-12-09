@@ -1,0 +1,35 @@
+- type: construction
+  id: F14BunkerTerminalCompact
+  hide: false
+  name: compact bunker terminal
+  description: A self-powered computer with persistent terminal notes.
+  graph: F14BunkerTerminalCompact
+  startNode: start
+  targetNode: finished
+  category: construction-category-furniture
+  icon:
+    sprite: _Nuclear14/Structures/Machines/Terminals/terminal_new.rsi
+    state: computer
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canRotate: true
+  conditions:
+  - !type:TileNotBlocked
+
+- type: construction
+  id: F14BunkerTerminalClassic
+  hide: false
+  name: bunker computer
+  description: A self-powered computer with persistent terminal notes.
+  graph: F14BunkerTerminalClassic
+  startNode: start
+  targetNode: finished
+  category: construction-category-furniture
+  icon:
+    sprite: _Nuclear14/Structures/Machines/Terminals/terminal.rsi
+    state: computer
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canRotate: true
+  conditions:
+  - !type:TileNotBlocked

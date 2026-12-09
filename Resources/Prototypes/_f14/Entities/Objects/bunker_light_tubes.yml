@@ -1,0 +1,143 @@
+- type: entity
+  id: F14LightTubeWhite
+  parent: LightTube
+  name: white light tube
+  description: A colored fluorescent light tube.
+  components:
+  - type: Construction
+    graph: F14LightTubeWhite
+    node: finished
+  - type: LightBulb
+    color: "#FFFFFF"
+
+- type: entity
+  id: F14LightTubeWarmWhite
+  parent: LightTube
+  name: warm white light tube
+  description: A colored fluorescent light tube.
+  components:
+  - type: Construction
+    graph: F14LightTubeWarmWhite
+    node: finished
+  - type: LightBulb
+    color: "#FFE4CE"
+
+- type: entity
+  id: F14LightTubeRed
+  parent: LightTube
+  name: red light tube
+  description: A colored fluorescent light tube.
+  components:
+  - type: Construction
+    graph: F14LightTubeRed
+    node: finished
+  - type: LightBulb
+    color: "#FF6666"
+
+- type: entity
+  id: F14LightTubeOrange
+  parent: LightTube
+  name: orange light tube
+  description: A colored fluorescent light tube.
+  components:
+  - type: Construction
+    graph: F14LightTubeOrange
+    node: finished
+  - type: LightBulb
+    color: "#FFAA55"
+
+- type: entity
+  id: F14LightTubeYellow
+  parent: LightTube
+  name: yellow light tube
+  description: A colored fluorescent light tube.
+  components:
+  - type: Construction
+    graph: F14LightTubeYellow
+    node: finished
+  - type: LightBulb
+    color: "#FFFF88"
+
+- type: entity
+  id: F14LightTubeGreen
+  parent: LightTube
+  name: green light tube
+  description: A colored fluorescent light tube.
+  components:
+  - type: Construction
+    graph: F14LightTubeGreen
+    node: finished
+  - type: LightBulb
+    color: "#77FF88"
+
+- type: entity
+  id: F14LightTubeCyan
+  parent: LightTube
+  name: cyan light tube
+  description: A colored fluorescent light tube.
+  components:
+  - type: Construction
+    graph: F14LightTubeCyan
+    node: finished
+  - type: LightBulb
+    color: "#77FFFF"
+
+- type: entity
+  id: F14LightTubeSkyBlue
+  parent: LightTube
+  name: sky blue light tube
+  description: A colored fluorescent light tube.
+  components:
+  - type: Construction
+    graph: F14LightTubeSkyBlue
+    node: finished
+  - type: LightBulb
+    color: "#88CCFF"
+
+- type: entity
+  id: F14LightTubeBlue
+  parent: LightTube
+  name: blue light tube
+  description: A colored fluorescent light tube.
+  components:
+  - type: Construction
+    graph: F14LightTubeBlue
+    node: finished
+  - type: LightBulb
+    color: "#6688FF"
+
+- type: entity
+  id: F14LightTubePurple
+  parent: LightTube
+  name: purple light tube
+  description: A colored fluorescent light tube.
+  components:
+  - type: Construction
+    graph: F14LightTubePurple
+    node: finished
+  - type: LightBulb
+    color: "#BB77FF"
+
+- type: entity
+  id: F14LightTubePink
+  parent: LightTube
+  name: pink light tube
+  description: A colored fluorescent light tube.
+  components:
+  - type: Construction
+    graph: F14LightTubePink
+    node: finished
+  - type: LightBulb
+    color: "#FF88CC"
+
+- type: entity
+  id: F14LightTubeBlacklight
+  parent: LightTube
+  name: blacklight light tube
+  description: A colored fluorescent light tube.
+  components:
+  - type: Construction
+    graph: F14LightTubeBlacklight
+    node: finished
+  - type: LightBulb
+    color: "#5D0CED"
