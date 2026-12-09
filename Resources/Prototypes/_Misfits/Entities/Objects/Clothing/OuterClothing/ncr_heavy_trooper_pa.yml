@@ -1,7 +1,7 @@
 # #Misfits Add - dedicated NCR Heavy Trooper armor variants.
-# The regular Heavy Trooper uses salvaged T-45 mechanics; the lead's T-51 visual
-# suit uses the full working T-45 baseline. NCR visuals and helmets are selected
-# here without duplicating armor statistics.
+# The regular Heavy Trooper uses salvaged T-45 mechanics; the lead's T-51 is
+# an enhanced version.
+# Both lack a proper fusion core.
 
 - type: entity
   parent: N14ClothingOuterPowerArmorT45NCRSalvaged
@@ -20,33 +20,36 @@
       shoes: N14ClothingPABoots
 
 - type: entity
-  parent: N14ClothingOuterPowerArmorT45
+  parent: N14ClothingOuterPowerArmorT45NCRSalvaged
   id: MisfitsNCRHeavyTrooperLeadPowerArmorT51
   name: NCR Heavy Trooper Lead T-51 Salvaged Power Armor
-  description: A T-51 power armor suit refitted for NCR heavy trooper leadership. The original fusion core and servo drives have been stripped and replaced with a bulky combustion engine and hydraulic actuators, crude but reliable. The engine belches exhaust from the back-mounted generator, driving hydraulic pistons where servos once whined. Reserved for veteran heavy trooper leads who can tolerate the noise, heat, and fuel logistics.
+  description: A T-51 power armor suit refitted for NCR heavy trooper leadership. The original fusion core and servo drives have been stripped and removed, making you have to rely on your. Reserved for veteran heavy trooper leads who can tolerate the sheer weight of the heavy plating.
   components:
   - type: Sprite
     sprite: _Misfits/Clothing/OuterClothing/PowerArmor/NCR/ncr_heavy_trooper_lead_t51.rsi
   - type: Clothing
     sprite: _Misfits/Clothing/OuterClothing/PowerArmor/NCR/ncr_heavy_trooper_lead_t51.rsi
   - type: ToggleableClothing
-    clothingPrototypes:
+    clothingPrototypes: # # Fallout14 Tweak - Made into normal SPA rather than Gas powered PA.
       head: MisfitsNCRHeavyTrooperLeadT51Helmet
       gloves: N14ClothingPAGauntlets
       shoes: N14ClothingPABoots
-      powersystems: MisfitsCombustionEnginePowerSystemsBack # #Cythisiax Edited - power systems ride in their own hidden slot
-  - type: Explosive
-    explosionType: N14DefaultStructural
-    totalIntensity: 5
-    maxIntensity: 5
-    intensitySlope: 20
-    tileBreakScale: 0
-    maxTileBreak: 0
-    deleteAfterExplosion: false
-  - type: DelayedExplosionOnBreak
-    delay: 3
   - type: PowerArmorIntegrity
+    maxIntegrity: 520
+    brokenBleedthroughRatio: 1.0
     disableServosLock: true
+  - type: ClothingSpeedModifier # #Fallout14 Tweak - standalone 25% slowdown, no fusion core required
+    walkModifier: 0.75
+    sprintModifier: 0.75
+  - type: Armor # #Fallout14 Add - matches regular T-45 resistances. Has better integrity but worse movespeed.
+    modifiers:
+      coefficients:
+        Blunt: 0.60
+        Slash: 0.60
+        Piercing: 0.60
+        Heat: 0.60
+        Caustic: 0.60
+        Radiation: 0.60
 
 - type: entity
   parent: N14ClothingHeadHelmetPowerArmorT45NCR
@@ -58,7 +61,6 @@
     sprite: _Misfits/Clothing/OuterClothing/PowerArmor/NCR/ncr_heavy_trooper_t45_helmet.rsi
     layers:
     - state: icon
-    - state: equipped-HELMET
   - type: Clothing
     clothingVisuals:
       head:
@@ -81,7 +83,6 @@
     sprite: _Misfits/Clothing/OuterClothing/PowerArmor/NCR/ncr_heavy_trooper_lead_t51_helmet.rsi
     layers:
     - state: icon
-    - state: equipped-HELMET
   - type: Clothing
     clothingVisuals:
       head:
@@ -92,6 +93,8 @@
     spriteLayer: null
     inhandVisuals: {}
     clothingVisuals: {}
+  - type: NightVision
+    isEquipment: true
 
 # X-01 is intentionally not referenced by a job or loadout. It is spawn-menu only.
 - type: entity
@@ -122,7 +125,6 @@
     sprite: _Misfits/Clothing/OuterClothing/PowerArmor/NCR/ncr_x01_helmet.rsi
     layers:
     - state: icon
-    - state: equipped-HELMET
   - type: Clothing
     clothingVisuals:
       head:
