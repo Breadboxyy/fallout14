@@ -38,6 +38,8 @@ using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Explosion.Components;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Inventory;
+using Content.Shared.Weapons.Melee; // #Cythisiax Added - weapons never take a worn piece's place
+using Content.Shared.Weapons.Ranged.Components; // #Cythisiax Added
 using Content.Shared.Radio.Components; // #Cythisiax Added - keys stay with the old headset
 using Content.Shared.Roles;
 using Content.Shared.Storage;
@@ -235,10 +237,20 @@ public sealed class LoadoutKitSystem : EntitySystem
             || !_inventory.TryGetSlots(mob, out var slots))
             return false;
 
+        // #Cythisiax Fixed - pistols and some blades can hang off a belt, so picking one swapped out the role's
+        // belt (a medic lost their medical belt for their sidearm). Guns never take a worn piece's place, they go
+        // in a bag or a hand like before. Blades don't take the belt either, unless it's a real belt with pockets.
+        // Power fists and other gloves still count as clothing
+        if (HasComp<GunComponent>(item))
+            return false;
+
+        var hangingBlade = HasComp<MeleeWeaponComponent>(item) && !HasComp<StorageComponent>(item);
+
         var sheetSlots = SheetEquipSlots();
         foreach (var def in slots)
         {
             if (!sheetSlots.Contains(def.Name)
+                || (hangingBlade && def.Name == "belt") // #Cythisiax Added
                 || (clothing.Slots & def.SlotFlags) == 0
                 || !WearerCanUse(mob, def.Name)
                 || !_inventory.CanEquip(mob, item, def.Name, out _))
