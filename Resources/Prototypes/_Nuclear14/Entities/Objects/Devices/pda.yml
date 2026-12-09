@@ -78,6 +78,7 @@
     tags:
     - MisfitsPipBoy
   - type: CartridgeLoader
+    diskSpace: 12 # #Cythisiax Fixed - the default 8 ran out before the map, which is 10th on this list
     preinstalled:
       - CrewManifestCartridge
       - NotekeeperCartridge
@@ -156,7 +157,7 @@
     id: N14IDCardVault
 
 - type: entity
-  parent: N14BasePipboy
+  parent: N14VaultPDA # #Cythisiax Changed - counts as a vault Pip-Boy for trader contracts
   id: N14VaultEngineerPDA
   suffix: Vault, Engineer
   components:
@@ -164,7 +165,7 @@
     id: N14IDCardVaultEngineer
 
 - type: entity
-  parent: N14BasePipboy
+  parent: N14VaultPDA # #Cythisiax Changed - counts as a vault Pip-Boy for trader contracts
   id: N14VaultDoctorPDA
   suffix: Vault, Doctor
   components:
@@ -176,7 +177,7 @@
       path: "/Audio/Items/Medical/healthscanner.ogg"
 
 - type: entity
-  parent: N14BasePipboy
+  parent: N14VaultPDA # #Cythisiax Changed - counts as a vault Pip-Boy for trader contracts
   id: N14VaultSecurityPDA
   suffix: Vault, Security
   components:
@@ -184,7 +185,7 @@
     id: N14IDCardVaultSecurity
 
 - type: entity
-  parent: N14BasePipboy
+  parent: N14VaultPDA # #Cythisiax Changed - counts as a vault Pip-Boy for trader contracts
   id: MisfitsVaultCargoPDA
   suffix: Vault, Cargo Specialist
   components:
@@ -192,7 +193,7 @@
     id: MisfitsIDCardVaultCargo
 
 - type: entity
-  parent: N14BasePipboy
+  parent: N14VaultPDA # #Cythisiax Changed - counts as a vault Pip-Boy for trader contracts
   id: MisfitsVaultCourierPDA
   suffix: Vault, Courier
   components:
@@ -200,7 +201,7 @@
     id: MisfitsIDCardVaultCourier
 
 - type: entity
-  parent: N14BasePipboy
+  parent: N14VaultPDA # #Cythisiax Changed - counts as a vault Pip-Boy for trader contracts
   id: MisfitsVaultSalvagePDA
   suffix: Vault, Salvage Specialist
   components:
@@ -208,7 +209,7 @@
     id: MisfitsIDCardVaultSalvage
 
 - type: entity
-  parent: N14BasePipboy
+  parent: N14VaultPDA # #Cythisiax Changed - counts as a vault Pip-Boy for trader contracts
   id: N14VaultChefPDA
   description: Covered in grease and flour.
   suffix: Vault, Chef
@@ -219,7 +220,7 @@
     borderColor: "#d7d7d0"
 
 - type: entity
-  parent: N14BasePipboy
+  parent: N14VaultPDA # #Cythisiax Changed - counts as a vault Pip-Boy for trader contracts
   id: N14VaultBotanistPDA
   name: botanist PDA
   description: Has an earthy scent.
@@ -232,7 +233,7 @@
     accentVColor: "#00cc35"
 
 - type: entity
-  parent: N14BasePipboy
+  parent: N14VaultPDA # #Cythisiax Changed - counts as a vault Pip-Boy for trader contracts
   id: N14VaultOverseerPDA
   suffix: Vault, Overseer
   components:
@@ -263,7 +264,7 @@
       path: "/Audio/Items/Medical/healthscanner.ogg"
 
 - type: entity
-  parent: N14BasePipboy
+  parent: N14VaultPDA # #Cythisiax Changed - counts as a vault Pip-Boy for trader contracts
   id: N14VaultManagementPDA
   suffix: Vault, Management
   components:
