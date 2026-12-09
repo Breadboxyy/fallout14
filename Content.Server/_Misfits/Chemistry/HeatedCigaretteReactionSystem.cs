@@ -47,7 +47,13 @@ public sealed class HeatedCigaretteReactionSystem : EntitySystem
         // #Cythisiax Edited - intersect with solution containers before visiting broad types such as Flammable.
         ProcessHotQuery(EntityQueryEnumerator<IgnitionSourceComponent, SolutionContainerManagerComponent>());
         ProcessHotQuery(EntityQueryEnumerator<AlwaysHotComponent, SolutionContainerManagerComponent>());
-        ProcessHotQuery(EntityQueryEnumerator<FlammableComponent, SolutionContainerManagerComponent>());
+        // #Cythisiax Changed - every mob and body is flammable, so only bother with the ones actually on fire
+        var flammable = EntityQueryEnumerator<FlammableComponent, SolutionContainerManagerComponent>();
+        while (flammable.MoveNext(out var uid, out var flam, out var manager))
+        {
+            if (flam.OnFire)
+                ProcessHotEntity(uid, manager);
+        }
         ProcessHotQuery(EntityQueryEnumerator<ItemToggleHotComponent, SolutionContainerManagerComponent>());
         ProcessHotQuery(EntityQueryEnumerator<MatchstickComponent, SolutionContainerManagerComponent>());
         ProcessHotQuery(EntityQueryEnumerator<SmokableComponent, SolutionContainerManagerComponent>());
@@ -64,25 +70,31 @@ public sealed class HeatedCigaretteReactionSystem : EntitySystem
         // #Cythisiax Edited - process only entities that have both a hot-capable component and a solution manager.
         while (enumerator.MoveNext(out var uid, out _, out var manager))
         {
-            // Skip if already handled via a different hot-capable component.
-            if (!_visited.Add(uid))
+            ProcessHotEntity(uid, manager);
+        }
+    }
+
+    // #Cythisiax Changed - split out so the on fire check above can skip straight past cold mobs
+    private void ProcessHotEntity(EntityUid uid, SolutionContainerManagerComponent manager)
+    {
+        // Skip if already handled via a different hot-capable component.
+        if (!_visited.Add(uid))
+            return;
+
+        // Ask the entity whether it is currently hot/lit.
+        var isHotEvent = new IsHotEvent();
+        RaiseLocalEvent(uid, isHotEvent, true);
+        if (!isHotEvent.IsHot)
+            return;
+
+        // Heat every solution that is below the target temperature.
+        foreach (var (_, solutionEnt) in _solution.EnumerateSolutions((uid, manager)))
+        {
+            if (solutionEnt.Comp.Solution.Temperature >= HeatedSolutionTemperature)
                 continue;
 
-            // Ask the entity whether it is currently hot/lit.
-            var isHotEvent = new IsHotEvent();
-            RaiseLocalEvent(uid, isHotEvent, true);
-            if (!isHotEvent.IsHot)
-                continue;
-
-            // Heat every solution that is below the target temperature.
-            foreach (var (_, solutionEnt) in _solution.EnumerateSolutions((uid, manager)))
-            {
-                if (solutionEnt.Comp.Solution.Temperature >= HeatedSolutionTemperature)
-                    continue;
-
-                solutionEnt.Comp.Solution.Temperature = HeatedSolutionTemperature;
-                _solution.UpdateChemicals(solutionEnt);
-            }
+            solutionEnt.Comp.Solution.Temperature = HeatedSolutionTemperature;
+            _solution.UpdateChemicals(solutionEnt);
         }
     }
 }
