@@ -147,7 +147,7 @@
     - { id: RadioHandheld, slot: Misc, tier: 1 }
     - { id: MisfitsClothingHeadsetNCRMaster, slot: Radio, tier: 3 }
     - { id: SmokeGrenade, slot: Misc, tier: 1 }
-    - { id: C4, slot: Misc, tier: 1 }
+    - { id: C4, slot: Misc, tier: 2 }
     - { id: N14Stimpak, slot: Misc, tier: 1 }
     - { id: N14RadXPill, slot: Misc, tier: 1 }
     - { id: N14CleanGauze10, slot: Misc, tier: 1 }
