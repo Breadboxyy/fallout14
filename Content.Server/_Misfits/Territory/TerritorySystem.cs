@@ -134,6 +134,7 @@ public sealed class TerritorySystem : EntitySystem
 
         _accumulator = 0f;
         Scan();
+        RetryIdleBanners(); // #Cythisiax Added
         FinishCaptures();
         Version++;
     }
@@ -391,6 +392,20 @@ public sealed class TerritorySystem : EntitySystem
     }
 
     // ---------------------------------------------------------------- banners
+
+    // #Cythisiax Added - a banner planted before 3 members were in the region used to just sit there doing
+    // nothing forever. Now every scan tries again, so it starts once enough people show up
+    private void RetryIdleBanners()
+    {
+        var query = EntityQueryEnumerator<TerritoryBannerComponent>();
+        while (query.MoveNext(out var uid, out var banner))
+        {
+            if (_banners.ContainsKey(uid))
+                continue;
+
+            TryStartCapture((uid, banner));
+        }
+    }
 
     private void OnBannerStartup(Entity<TerritoryBannerComponent> ent, ref ComponentStartup args)
     {

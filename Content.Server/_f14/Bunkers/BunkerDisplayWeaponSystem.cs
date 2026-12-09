@@ -72,7 +72,13 @@ public sealed class BunkerDisplayWeaponSystem : EntitySystem
     }
 
     private void OnShoot(Entity<BunkerDisplayWeaponComponent> ent, ref ShotAttemptedEvent args) => args.Cancel();
-    private void OnInsert(Entity<BunkerDisplayWeaponComponent> ent, ref ContainerIsInsertingAttemptEvent args) => args.Cancel();
+    // #Cythisiax Fixed - only block reloading. Blocking every insert also broke anything with storage
+    private void OnInsert(Entity<BunkerDisplayWeaponComponent> ent, ref ContainerIsInsertingAttemptEvent args)
+    {
+        if (HasComp<AmmoComponent>(args.EntityUid) || HasComp<BallisticAmmoProviderComponent>(args.EntityUid)
+            || HasComp<PowerCellComponent>(args.EntityUid))
+            args.Cancel();
+    }
     private void OnExamine(Entity<BunkerDisplayWeaponComponent> ent, ref ExaminedEvent args)
         => args.PushMarkup("[color=yellow]Permanently decommissioned display weapon. Cannot fire; melee deals 1 blunt.[/color]");
     private void OnMelee(Entity<BunkerDisplayWeaponComponent> ent, ref MeleeHitEvent args)
@@ -83,11 +89,28 @@ public sealed class BunkerDisplayWeaponSystem : EntitySystem
         args.ModifiersList.Clear();
     }
 
+    // #Cythisiax Added - things you can swing but that aren't really weapons. Toolboxes, crowbars,
+    // extinguishers and flashlights all have melee attacks, and decommissioning them broke them for good
+    private static readonly string[] NotWeapons = { "Tool", "Storage", "Spray", "HandheldLight" };
+
+    // #Cythisiax Added - true for real guns and melee weapons only
+    private bool IsRealWeapon(EntityUid uid)
+    {
+        if (HasComp<GunComponent>(uid))
+            return true;
+        if (!HasComp<MeleeWeaponComponent>(uid))
+            return false;
+        foreach (var name in NotWeapons)
+            if (_factory.TryGetRegistration(name, out var registration) && EntityManager.HasComponent(uid, registration.Type))
+                return false;
+        return true;
+    }
+
     public void Decommission(EntityUid uid)
     {
         DecommissionArmor(uid);
-        if (HasComp<MobStateComponent>(uid) || (!HasComp<GunComponent>(uid) && !HasComp<MeleeWeaponComponent>(uid)
-            && !HasComp<BunkerDisplayWeaponComponent>(uid))) return;
+        // #Cythisiax Fixed - skip tools and other non weapons that happen to have a melee attack
+        if (HasComp<MobStateComponent>(uid) || (!IsRealWeapon(uid) && !HasComp<BunkerDisplayWeaponComponent>(uid))) return;
         EnsureComp<BunkerDisplayWeaponComponent>(uid);
         // Loaded magazines, cartridges and power cells cannot be recovered from a display firearm.
         var children = Transform(uid).ChildEnumerator;
@@ -95,7 +118,7 @@ public sealed class BunkerDisplayWeaponSystem : EntitySystem
         while (children.MoveNext(out var child)) contents.Add(child);
         foreach (var child in contents)
         {
-            if (HasComp<GunComponent>(child) || HasComp<MeleeWeaponComponent>(child)) Decommission(child);
+            if (IsRealWeapon(child)) Decommission(child); // #Cythisiax Fixed - same real weapon check
             else if (HasComp<AmmoComponent>(child) || HasComp<BallisticAmmoProviderComponent>(child) || HasComp<PowerCellComponent>(child)) Del(child);
         }
         foreach (var name in Disabled)

@@ -258,14 +258,13 @@ public sealed partial class PersonalBunkerSystem : EntitySystem
                     }
                     Spawn("F14PersonalBunkerExit", new EntityCoordinates(grid, new Vector2(.5f, -2.5f)));
                 }
-                // Saved runtime entities may already be map-initialized. Enforce display rules after every load too.
-                var displays = EntityQueryEnumerator<BunkerDisplayWeaponComponent, TransformComponent>();
-                while (displays.MoveNext(out var display, out _, out var transform))
-                    if (transform.GridUid == grid) _displays.Decommission(display);
-                // Also migrate armor in older room saves that predate decorative armor.
-                var armor = EntityQueryEnumerator<TransformComponent>();
-                while (armor.MoveNext(out var item, out var transform))
-                    if (transform.GridUid == grid) _displays.DecommissionArmor(item);
+                // #Cythisiax Fixed - every weapon and armor piece in a loaded room becomes a display now. It used
+                // to only redo ones already marked, so guns saved while the owner stood inside at round end came
+                // back fully working next round. This also only walks the room instead of the whole game
+                var loaded = new List<EntityUid>();
+                CollectRoomEntities(grid, loaded, skipLiving: true);
+                foreach (var item in loaded)
+                    _displays.Decommission(item);
                 var air = new GasMixture(Atmospherics.CellVolume) { Temperature = Atmospherics.T20C };
                 air.AdjustMoles(Gas.Oxygen, Atmospherics.OxygenMolesStandard);
                 air.AdjustMoles(Gas.Nitrogen, Atmospherics.NitrogenMolesStandard);
@@ -384,10 +383,10 @@ public sealed partial class PersonalBunkerSystem : EntitySystem
         foreach (var room in _rooms.Values.ToArray())
         {
             if (HasActivePlayer(room, requireAwake: true)) continue;
-            var ghosts = new List<EntityUid>();
-            var query = EntityQueryEnumerator<GhostComponent, TransformComponent>();
-            while (query.MoveNext(out var ghost, out _, out var transform))
-                if (transform.MapUid == room.Map) ghosts.Add(ghost);
+            // #Cythisiax Fixed - walk the room instead of every ghost in the game
+            var inside = new List<EntityUid>();
+            CollectRoomEntities(room.Map, inside, skipLiving: false);
+            var ghosts = inside.Where(uid => HasComp<GhostComponent>(uid)).ToList();
             foreach (var ghost in ghosts) ReturnToHatch(room, ghost);
         }
     }
@@ -404,12 +403,46 @@ public sealed partial class PersonalBunkerSystem : EntitySystem
         finally { QueueDel(marker); }
     }
 
+    // #Cythisiax Fixed - only players, ghosts and bodies with a mind keep a room loaded. Any mob used to count,
+    // so a pet or NPC left inside kept the room loaded all round and ate one of the 32 room spots. It also only
+    // walks the room now, it used to check every entity in the whole game for every room every 2 seconds
     private bool Occupied(Room room)
     {
-        var query = EntityQueryEnumerator<TransformComponent>();
-        while (query.MoveNext(out var uid, out var transform))
-            if (transform.MapUid == room.Map && IsLivingEntity(uid)) return true;
+        var inside = new List<EntityUid>();
+        CollectRoomEntities(room.Map, inside, skipLiving: false);
+        foreach (var uid in inside)
+            if (IsOccupant(uid)) return true;
         return false;
+    }
+
+    // #Cythisiax Added - someone who counts as being in the room
+    private bool IsOccupant(EntityUid uid) =>
+        HasComp<ActorComponent>(uid) || HasComp<GhostComponent>(uid)
+        || (TryComp<MindContainerComponent>(uid, out var mind) && mind.HasMind);
+
+    // #Cythisiax Added - everything under a room's map or grid, found by walking down from it instead of
+    // checking every entity in the game. With skipLiving it stops at mobs, so their worn and held gear is left out
+    private void CollectRoomEntities(EntityUid root, List<EntityUid> into, bool skipLiving)
+    {
+        var stack = new Stack<EntityUid>();
+        stack.Push(root);
+        while (stack.TryPop(out var current))
+        {
+            var children = Transform(current).ChildEnumerator;
+            while (children.MoveNext(out var child))
+            {
+                if (skipLiving && IsLivingEntity(child)) continue;
+                into.Add(child);
+                stack.Push(child);
+            }
+        }
+    }
+
+    // #Cythisiax Added - for the bunker computer, true if this person owns the room the entity is in
+    public bool IsRoomOwner(EntityUid entity, EntityUid user)
+    {
+        var map = Transform(entity).MapUid;
+        return _rooms.Values.Any(room => room.Map == map && room.Owner == user);
     }
     private bool IsLivingEntity(EntityUid uid) => HasComp<GhostComponent>(uid) || HasComp<MobStateComponent>(uid) || HasComp<MindContainerComponent>(uid) || HasComp<ActorComponent>(uid);
 
@@ -459,10 +492,9 @@ public sealed partial class PersonalBunkerSystem : EntitySystem
             var manifest = ReadManifest();
             foreach (var room in roomsToSave)
             {
-                var belongings = new List<EntityUid>();
-                var query = EntityQueryEnumerator<TransformComponent>();
-                while (query.MoveNext(out var uid, out _))
-                    if (IsRoomBelonging(uid, room.Grid)) belongings.Add(uid);
+                // #Cythisiax Fixed - walk the room instead of every entity in the game
+                var belongings = new List<EntityUid> { room.Grid };
+                CollectRoomEntities(room.Grid, belongings, skipLiving: true);
                 if (belongings.Count > MaxEntities) throw new IOException("Bunker entity limit exceeded.");
                 // Autosaving an occupied room must never change weapons being used inside it.
                 // Only abandoned room belongings become decorations after the last occupant leaves.

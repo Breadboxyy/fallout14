@@ -105,9 +105,18 @@ public sealed class BunkerComputerSystem : EntitySystem
         switch(msg.Action)
         {
             case ComputerAction.Unlock:_network.TryUnlock((uid,security),text);break;
-            case ComputerAction.Lock:_network.Lock((uid,security));break;
+            // #Cythisiax Fixed - anyone at the computer used to be able to set a password or lock it, so a visitor
+            // could lock the owner out of their own computer for good. Now only the owner can
+            case ComputerAction.Lock:
+                if(!CanManageSecurity(uid,comp,msg.Actor,profile))return;
+                _network.Lock((uid,security));break;
             case ComputerAction.SetPassword:
-                if(text.Length<=32)_network.SetPassword((uid,security),text.Length==0?null:text);
+                if(!CanManageSecurity(uid,comp,msg.Actor,profile))return;
+                if(text.Length<=32)
+                {
+                    _network.SetPassword((uid,security),text.Length==0?null:text);
+                    comp.OwnerKey=text.Length==0?null:profile.Key;
+                }
                 break;
             case ComputerAction.ProfileSave:
                 var iconId=msg.Icon??"";
@@ -131,6 +140,13 @@ public sealed class BunkerComputerSystem : EntitySystem
         if(msg.Action is ComputerAction.Lock or ComputerAction.Unlock or ComputerAction.SetPassword)
             foreach(var actor in _ui.GetActors(uid,HolotapeUiKey.Key).ToArray())_holotapes.RefreshTerminalState(uid,actor);
         RefreshOpen();
+    }
+    // #Cythisiax Added - the room owner can always manage it. Otherwise only whoever set the password can,
+    // and if no password is set yet anyone can claim it by setting one
+    private bool CanManageSecurity(EntityUid uid,BunkerComputerComponent comp,EntityUid actor,Profile profile)
+    {
+        if(_bunkers.IsRoomOwner(uid,actor))return true;
+        return comp.OwnerKey==null || comp.OwnerKey==profile.Key;
     }
     private void SendDirect(EntityUid computer,EntityUid actor,Profile source,uint number,string text)
     {
