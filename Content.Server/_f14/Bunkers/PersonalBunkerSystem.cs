@@ -15,6 +15,7 @@ using Content.Shared.Bed.Cryostorage;
 using Content.Shared.Interaction;
 using Content.Shared.Light.Components;
 using Content.Shared.Light.EntitySystems;
+using Content.Shared.Mind;
 using Content.Shared.Mind.Components;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
@@ -206,7 +207,7 @@ public sealed partial class PersonalBunkerSystem : EntitySystem
         var empty = _rooms.Values.Where(r => r.EmptySince is {} since && _time.CurTime - since >= TimeSpan.FromSeconds(10)).ToArray();
         if (empty.Length > 0)
         {
-            if (!SaveAll()) return;
+            if (!SaveAll(only: empty)) return; // #Cythisiax Changed - only the bunkers about to unload
             foreach (var room in empty)
             {
                 // Recheck after saving. Never delete an occupied room or its bodies.
@@ -307,7 +308,7 @@ public sealed partial class PersonalBunkerSystem : EntitySystem
             if (bought)
             {
                 Notice(user, Loc.GetString("bunker-buy-done", ("price", BunkerExpansionRules.Prices[0])));
-                SaveAll(includeOccupied: true);
+                SaveAll(includeOccupied: true, only: new[] { room }); // #Cythisiax Changed - just this bunker
             }
         }
         catch (Exception e)
@@ -358,7 +359,7 @@ public sealed partial class PersonalBunkerSystem : EntitySystem
         MoveWithDraggedItem(user, Transform(hatch).Coordinates);
         if (room.Has(Transform(user).MapUid)) return false; // #Cythisiax Changed - any floor
         _visitorHatches.Remove(user);
-        if (!Occupied(room)) SaveAll();
+        if (!Occupied(room)) SaveAll(only: new[] { room }); // #Cythisiax Changed - just this bunker
         return true;
     }
 
@@ -414,11 +415,11 @@ public sealed partial class PersonalBunkerSystem : EntitySystem
         foreach (var room in _rooms.Values.ToArray())
         {
             if (HasActivePlayer(room, requireAwake: true)) continue;
-            // #Cythisiax Fixed - walk the room instead of every ghost in the game
-            var inside = new List<EntityUid>();
-            foreach (var floorMap in room.Maps) // #Cythisiax Changed - every floor
-                CollectRoomEntities(floorMap, inside, skipLiving: false);
-            var ghosts = inside.Where(uid => HasComp<GhostComponent>(uid)).ToList();
+            // #Cythisiax Changed - there are only ever a few ghosts, so checking them beats walking the whole bunker
+            var ghosts = new List<EntityUid>();
+            var query = EntityQueryEnumerator<GhostComponent, TransformComponent>();
+            while (query.MoveNext(out var ghost, out _, out var xform))
+                if (room.Has(xform.MapUid)) ghosts.Add(ghost);
             foreach (var ghost in ghosts) ReturnToHatch(room, ghost);
         }
     }
@@ -438,20 +439,25 @@ public sealed partial class PersonalBunkerSystem : EntitySystem
     // #Cythisiax Fixed - only players, ghosts and bodies with a mind keep a room loaded. Any mob used to count,
     // so a pet or NPC left inside kept the room loaded all round and ate one of the 32 room spots. It also only
     // walks the room now, it used to check every entity in the whole game for every room every 2 seconds
+    // #Cythisiax Changed - checks the few players, ghosts and minds in the game instead of walking every item in
+    // the bunker. Bunkers can be 5 rooms and 2 floors now, so walking them every 2 seconds got expensive
     private bool Occupied(Room room)
     {
-        var inside = new List<EntityUid>();
-        foreach (var floorMap in room.Maps) // #Cythisiax Changed - someone upstairs keeps the bunker loaded too
-            CollectRoomEntities(floorMap, inside, skipLiving: false);
-        foreach (var uid in inside)
-            if (IsOccupant(uid)) return true;
+        var actors = EntityQueryEnumerator<ActorComponent, TransformComponent>();
+        while (actors.MoveNext(out _, out var xform))
+            if (room.Has(xform.MapUid)) return true;
+
+        var ghosts = EntityQueryEnumerator<GhostComponent, TransformComponent>();
+        while (ghosts.MoveNext(out _, out var xform))
+            if (room.Has(xform.MapUid)) return true;
+
+        // a body someone's mind is still in, like a disconnected player
+        var minds = EntityQueryEnumerator<MindComponent>();
+        while (minds.MoveNext(out var mind))
+            if (mind.OwnedEntity is { } body && Exists(body) && room.Has(Transform(body).MapUid)) return true;
+
         return false;
     }
-
-    // #Cythisiax Added - someone who counts as being in the room
-    private bool IsOccupant(EntityUid uid) =>
-        HasComp<ActorComponent>(uid) || HasComp<GhostComponent>(uid)
-        || (TryComp<MindContainerComponent>(uid, out var mind) && mind.HasMind);
 
     // #Cythisiax Added - everything under a room's map or grid, found by walking down from it instead of
     // checking every entity in the game. With skipLiving it stops at mobs, so their worn and held gear is left out
@@ -515,9 +521,14 @@ public sealed partial class PersonalBunkerSystem : EntitySystem
     }
 
     /// <summary>Publish all active rooms in one manifest transaction, avoiding cross-room snapshot duplication.</summary>
-    public bool SaveAll(bool includeOccupied = false)
+    // #Cythisiax Changed - only can name the bunkers to save. Buying a room or leaving used to save every loaded
+    // bunker in the game at once, which is a big hitch for everyone with a lot of full bunkers loaded
+    public bool SaveAll(bool includeOccupied = false) => SaveAll(includeOccupied, null);
+
+    private bool SaveAll(bool includeOccupied, IEnumerable<Room>? only)
     {
-        var roomsToSave = _rooms.Values.Where(room => includeOccupied || !Occupied(room)).ToArray();
+        var roomsToSave = (only ?? _rooms.Values).Where(room => _rooms.ContainsValue(room))
+            .Where(room => includeOccupied || !Occupied(room)).ToArray();
         if (roomsToSave.Length == 0) return true;
         try
         {

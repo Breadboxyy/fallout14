@@ -340,7 +340,7 @@ public sealed partial class PersonalBunkerSystem
         Notice(user, Loc.GetString("bunker-expand-built", ("price", price)));
 
         // save straight away so a crash can't lose a room someone paid for
-        SaveAll(includeOccupied: true);
+        SaveAll(includeOccupied: true, only: new[] { room }); // just this bunker
 
         SendPlannerState(user, args.SenderSession);
     }
@@ -557,7 +557,7 @@ public sealed partial class PersonalBunkerSystem
         Notice(user, Loc.GetString(msg.Depth > 0 ? "bunker-floor-built-up" : "bunker-floor-built-down", ("price", price)));
 
         // save straight away so a crash can't lose a floor someone paid for
-        SaveAll(includeOccupied: true);
+        SaveAll(includeOccupied: true, only: new[] { room }); // just this bunker
 
         _xforms.SetCoordinates(planner.Eye, new EntityCoordinates(ViewGrid(planner), spot));
         SendPlannerState(user, args.SenderSession);
@@ -712,7 +712,7 @@ public sealed partial class PersonalBunkerSystem
         _roomBought.Remove((room.Key, msg.Cell));
 
         Notice(user, Loc.GetString("bunker-remove-done", ("refund", refund)));
-        SaveAll(includeOccupied: true);
+        SaveAll(includeOccupied: true, only: new[] { room }); // just this bunker
         SendPlannerState(user, args.SenderSession);
     }
 
@@ -764,7 +764,7 @@ public sealed partial class PersonalBunkerSystem
         }
 
         Notice(user, Loc.GetString("bunker-remove-floor-done", ("refund", refund)));
-        SaveAll(includeOccupied: true);
+        SaveAll(includeOccupied: true, only: new[] { room }); // just this bunker
     }
 
     // ---------------------------------------------------------------- climbing
