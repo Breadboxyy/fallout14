@@ -30,6 +30,7 @@ using Robust.Shared.Map.Components;
 using Robust.Shared.Timing;
 using Robust.Shared.Player;
 using Content.Server.Gravity;
+using Content.Server.Ghost.Roles.Components;
 using Content.Server.Warps;
 using Robust.Server.Player;
 using Robust.Shared.Enums;
@@ -94,6 +95,9 @@ public sealed partial class PersonalBunkerSystem : EntitySystem
     private readonly HashSet<EntityUid> _cryoBypass = new();
     private readonly HashSet<EntityUid> _forcedExits = new();
     private EntityUid? _savingGrid;
+    // #Cythisiax Added - the animals and bodies picked to be kept in the save going on right now
+    private HashSet<EntityUid>? _savingMobs;
+    private const int MaxMobs = 10;
     private TimeSpan _nextScan;
     private bool _stopping;
     private const int MaxRooms = 32;
@@ -474,7 +478,7 @@ public sealed partial class PersonalBunkerSystem : EntitySystem
             var children = Transform(current).ChildEnumerator;
             while (children.MoveNext(out var child))
             {
-                if (skipLiving && IsLivingEntity(child)) continue;
+                if (skipLiving && IsPlayerPossessed(child)) continue; // #Cythisiax Changed - only players are skipped now
                 into.Add(child);
                 stack.Push(child);
             }
@@ -487,16 +491,22 @@ public sealed partial class PersonalBunkerSystem : EntitySystem
         var map = Transform(entity).MapUid;
         return _rooms.Values.Any(room => room.Has(map) && room.Owner == user); // #Cythisiax Changed - any floor
     }
-    private bool IsLivingEntity(EntityUid uid) => HasComp<GhostComponent>(uid) || HasComp<MobStateComponent>(uid) || HasComp<MindContainerComponent>(uid) || HasComp<ActorComponent>(uid);
+    // #Cythisiax Changed - animals and bodies get saved now, only something a player is in never is. A dead
+    // player's body still has their mind in it, so that's left out too
+    private bool IsPlayerPossessed(EntityUid uid) =>
+        HasComp<GhostComponent>(uid) || HasComp<ActorComponent>(uid)
+        || (TryComp<MindContainerComponent>(uid, out var mind) && mind.HasMind);
 
-    /// <summary>Also excludes every child of a mob, including worn equipment and held bags.</summary>
+    /// <summary>Leaves out players and everything on them, and any mob past the 10 a bunker keeps.</summary>
     public bool IsRoomBelonging(EntityUid uid, EntityUid grid)
     {
         if (uid == grid) return true;
         var current = uid;
         for (var depth = 0; depth < 128; depth++)
         {
-            if (IsLivingEntity(current)) return false;
+            if (IsPlayerPossessed(current)) return false;
+            // #Cythisiax Added - mobs past the cap are left out, along with what they carry
+            if (_savingMobs != null && HasComp<MobStateComponent>(current) && !_savingMobs.Contains(current)) return false;
             var parent = Transform(current).ParentUid;
             if (parent == grid) return true;
             if (!parent.IsValid() || !Exists(parent)) return false;
@@ -504,6 +514,29 @@ public sealed partial class PersonalBunkerSystem : EntitySystem
         }
         return false;
     }
+    // #Cythisiax Added - the first 10 animals or bodies in the bunker, any floor. The rest aren't saved, and the
+    // owner gets told if they're inside. Kept ones lose any ghost role, so nobody can jump into a mob in
+    // someone's bunker and keep it loaded all round
+    private List<EntityUid> MobsToKeep(Room room)
+    {
+        var inside = new List<EntityUid>();
+        foreach (var floorMap in room.Maps)
+            CollectRoomEntities(floorMap, inside, skipLiving: true);
+
+        var mobs = inside.Where(uid => HasComp<MobStateComponent>(uid)).OrderBy(uid => uid).ToList();
+        var kept = mobs.Take(MaxMobs).ToList();
+        foreach (var mob in kept)
+        {
+            RemComp<GhostRoleComponent>(mob);
+            RemComp<GhostTakeoverAvailableComponent>(mob);
+        }
+
+        if (mobs.Count > MaxMobs && Exists(room.Owner) && room.Has(Transform(room.Owner).MapUid))
+            Notice(room.Owner, Loc.GetString("bunker-mobs-over-cap", ("max", MaxMobs), ("lost", mobs.Count - MaxMobs)));
+
+        return kept;
+    }
+
     private void FilterSave(Entity<MetaDataComponent> ent, ref bool serializable)
     {
         if (_savingGrid is {} grid && !IsRoomBelonging(ent, grid)) serializable = false;
@@ -543,6 +576,10 @@ public sealed partial class PersonalBunkerSystem : EntitySystem
             foreach (var depth in new[] { 1, -1 })
                 if (!room.Floors.ContainsKey(depth) && !room.UnreadableFloors.Contains(depth))
                     manifest.Remove(room.Key + ":" + depth);
+            // #Cythisiax Added - pick which animals and bodies each bunker keeps, 10 at most
+            _savingMobs = new HashSet<EntityUid>();
+            foreach (var room in roomsToSave)
+                _savingMobs.UnionWith(MobsToKeep(room));
             foreach (var room in roomsToSave)
             // #Cythisiax Changed - every floor saves to its own file, listed under the bunker's key plus the floor
             foreach (var (manifestKey, saveGrid, worth) in SaveTargets(room))
@@ -591,7 +628,7 @@ public sealed partial class PersonalBunkerSystem : EntitySystem
             Log.Error($"Bunker save failed; rooms remain loaded and prior manifest is preserved: {e}");
             return false;
         }
-        finally { _savingGrid = null; }
+        finally { _savingGrid = null; _savingMobs = null; }
     }
     public void SaveBeforeShutdown()
     {
