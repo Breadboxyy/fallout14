@@ -5,7 +5,7 @@ changes:
 - type: Add
   message: Personal bunker rooms have a roof, breathable air, lighting, and a return ladder, and save furniture and container contents.
 - type: Add
-  message: Weapons left in bunker rooms become permanent decorations after the last occupant leaves; weapons remain functional while the room is occupied. Guns cannot fire or hold ammo; melee weapons deal 1 blunt. Carried equipment is excluded.
+  message: Weapons left in bunker rooms become permanent decorations once everyone leaves, and again whenever the room loads. Guns cannot fire or be reloaded and melee weapons only do 1 damage. Tools, toolboxes and anything you carry are left alone.
 - type: Add
   message: Added a Personal Bunkers guidebook entry explaining room saves and decorative weapons.
 - type: Tweak
