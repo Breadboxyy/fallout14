@@ -1,4 +1,6 @@
+using Content.Shared.Buckle; // #Cythisiax Added
 using Content.Shared.Buckle.Components;
+using Content.Shared.Interaction; // #Cythisiax Added
 using Content.Shared.Projectiles;
 using Content.Shared.Storage.Components;
 using Content.Shared.Storage.EntitySystems;
@@ -19,6 +21,7 @@ public sealed class SharedVertibirdSystem : EntitySystem
 
     [Dependency] private readonly SharedContainerSystem _container = default!;
     [Dependency] private readonly SharedEntityStorageSystem _entityStorage = default!;
+    [Dependency] private readonly SharedInteractionSystem _interaction = default!; // #Cythisiax Added
 
     /// <summary>
     /// A closed crate can be loaded while the bay still has room. Open crates are
@@ -52,6 +55,26 @@ public sealed class SharedVertibirdSystem : EntitySystem
         // PreventCollideEvent directly (the event bus allows only one directed subscription per
         // component/event pair, which the base SharedProjectileSystem already owns).
         SubscribeLocalEvent<ProjectilePreventCollideEvent>(OnProjectilePreventCollide);
+
+        // #Cythisiax Added - has to run before the seat rule that unstraps you when you click your own seat
+        SubscribeLocalEvent<VertibirdComponent, InteractHandEvent>(OnCraftClicked,
+            before: new[] { typeof(SharedBuckleSystem) });
+    }
+
+    // #Cythisiax Fixed - clicking the craft you're strapped into counts as getting up, that's the normal seat
+    // rule. People clicked the vertibird mid-air to open its panel (to unload a crate and so on), got unstrapped
+    // by that same click and fell to their death. In the air, clicking the craft now just opens the panel.
+    // Getting out on purpose still works through the unbuckle option, and on the ground nothing changes
+    private void OnCraftClicked(Entity<VertibirdComponent> ent, ref InteractHandEvent args)
+    {
+        if (args.Handled || ent.Comp.State is VertibirdFlightState.Grounded or VertibirdFlightState.Starting)
+            return;
+
+        if (!TryComp<BuckleComponent>(args.User, out var buckle) || buckle.BuckledTo != ent.Owner)
+            return;
+
+        args.Handled = true;
+        _interaction.InteractionActivate(args.User, ent.Owner);
     }
 
     private void OnProjectilePreventCollide(ref ProjectilePreventCollideEvent args)
