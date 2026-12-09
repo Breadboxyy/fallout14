@@ -215,7 +215,7 @@ public sealed partial class PersonalBunkerSystem : EntitySystem
         var empty = _rooms.Values.Where(r => r.EmptySince is {} since && _time.CurTime - since >= TimeSpan.FromSeconds(10)).ToArray();
         if (empty.Length > 0)
         {
-            if (!SaveAll(only: empty)) return; // #Cythisiax Changed - only the bunkers about to unload
+            if (!SaveAll(includeOccupied: false, only: empty)) return; // #Cythisiax Changed - only the bunkers about to unload
             foreach (var room in empty)
             {
                 // Recheck after saving. Never delete an occupied room or its bodies.
@@ -367,7 +367,7 @@ public sealed partial class PersonalBunkerSystem : EntitySystem
         MoveWithDraggedItem(user, Transform(hatch).Coordinates);
         if (room.Has(Transform(user).MapUid)) return false; // #Cythisiax Changed - any floor
         _visitorHatches.Remove(user);
-        if (!Occupied(room)) SaveAll(only: new[] { room }); // #Cythisiax Changed - just this bunker
+        if (!Occupied(room)) SaveAll(includeOccupied: false, only: new[] { room }); // #Cythisiax Changed - just this bunker
         return true;
     }
 
