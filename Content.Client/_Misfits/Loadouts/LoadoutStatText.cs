@@ -85,7 +85,7 @@ public static class LoadoutStatText
             shot = CartridgeDamage(ballistic.Proto, prototypes, factory);
         }
         else if (entities.TryGetComponent<ItemSlotsComponent>(item, out var slots)
-                 && slots.Slots.TryGetValue(MagazineSlot, out var slot)
+                 && ReadSlots(slots).TryGetValue(MagazineSlot, out var slot)
                  && slot.StartingItem is { } magazineId
                  && prototypes.TryIndex(magazineId, out var magazine)
                  && magazine.TryGetComponent<BallisticAmmoProviderComponent>(out var magazineAmmo, factory))
@@ -111,6 +111,13 @@ public static class LoadoutStatText
 
         if (shot != null && shot.GetTotal() > 0)
             text.Append('\n').Append(Loc.GetString("loadout-stats-shot-damage", ("damage", DamageText(shot, prototypes))));
+    }
+
+    // the slot list can only be read from out here, so grab it first and look things up in the copy we hold
+    private static Dictionary<string, ItemSlot> ReadSlots(ItemSlotsComponent slots)
+    {
+        var list = slots.Slots;
+        return list;
     }
 
     // hit damage and swings per second
