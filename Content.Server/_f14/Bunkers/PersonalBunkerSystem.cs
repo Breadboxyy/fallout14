@@ -38,6 +38,7 @@ using Robust.Shared.Enums;
 using Content.Shared.Mobs;
 using Content.Shared.Ghost;
 using Content.Shared.Bed.Sleep;
+using Content.Shared.DoAfter; // #Cythisiax Added
 
 namespace Content.Server._f14.Bunkers;
 
@@ -63,6 +64,7 @@ public sealed partial class PersonalBunkerSystem : EntitySystem
     [Dependency] private readonly UserInterfaceSystem _ui = default!;
     [Dependency] private readonly SharedPopupSystem _popups = default!;
     [Dependency] private readonly MobStateSystem _mobState = default!;
+    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!; // #Cythisiax Added
     [Dependency] private readonly BunkerDisplayWeaponSystem _displays = default!;
 
     private sealed record Identity(string Account, Task<int?> Profile);
@@ -116,6 +118,7 @@ public sealed partial class PersonalBunkerSystem : EntitySystem
         // #Cythisiax Changed - the hatch works like a normal cryo pod again, so you can drag people in to cryo them.
         // Your bunker is behind right click > Interact > Bunker UI now instead of every click and drag
         SubscribeLocalEvent<PersonalBunkerEntranceComponent, GetVerbsEvent<AlternativeVerb>>(OnGetVerbs);
+        SubscribeLocalEvent<PersonalBunkerEntranceComponent, PersonalBunkerOpenDoAfterEvent>(OnOpenDoAfter); // #Cythisiax Added
         SubscribeLocalEvent<PersonalBunkerEntranceComponent, PersonalBunkerChoiceMessage>(OnChoice);
         SubscribeLocalEvent<PersonalBunkerEntranceComponent, ListBunkerVisitorsMessage>(OnListVisits);
         SubscribeLocalEvent<PersonalBunkerEntranceComponent, RequestBunkerVisitMessage>(OnRequestVisit);
@@ -166,11 +169,39 @@ public sealed partial class PersonalBunkerSystem : EntitySystem
         args.Verbs.Add(new AlternativeVerb
         {
             Text = Loc.GetString("bunker-hatch-verb"),
-            Act = () => Open(hatch, user),
+            Act = () => StartOpen(hatch, user), // #Cythisiax Changed - takes 5 seconds now
             Category = VerbCategory.Interaction,
             Priority = 2,
         });
     }
+    // #Cythisiax Added - you have to stand at the hatch for 5 seconds before the bunker menu opens, moving or
+    // getting hurt stops it
+    private static readonly TimeSpan BunkerOpenDelay = TimeSpan.FromSeconds(5);
+
+    private void StartOpen(EntityUid hatch, EntityUid user)
+    {
+        if (!CanUse(hatch, user))
+            return;
+
+        _doAfter.TryStartDoAfter(new DoAfterArgs(EntityManager, user, BunkerOpenDelay,
+            new PersonalBunkerOpenDoAfterEvent(), hatch, target: hatch)
+        {
+            BreakOnMove = true,
+            BreakOnDamage = true,
+            NeedHand = false,
+            DistanceThreshold = 2f,
+        });
+    }
+
+    private void OnOpenDoAfter(Entity<PersonalBunkerEntranceComponent> ent, ref PersonalBunkerOpenDoAfterEvent args)
+    {
+        if (args.Cancelled || args.Handled)
+            return;
+
+        args.Handled = true;
+        Open(ent.Owner, args.User);
+    }
+
     private void OnChoice(Entity<PersonalBunkerEntranceComponent> ent, ref PersonalBunkerChoiceMessage args)
     {
         var user = args.Actor;

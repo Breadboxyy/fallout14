@@ -1,3 +1,4 @@
+using Content.Shared.DoAfter; // #Cythisiax Added
 using Robust.Shared.Serialization;
 
 namespace Content.Shared._f14.Bunkers;
@@ -18,6 +19,10 @@ public sealed partial class BunkerDisplayArmorComponent : Component;
 
 [Serializable, NetSerializable]
 public enum PersonalBunkerUiKey : byte { Key }
+
+// #Cythisiax Added - fires when you finish the 5 second wait at the bunker hatch
+[Serializable, NetSerializable]
+public sealed partial class PersonalBunkerOpenDoAfterEvent : SimpleDoAfterEvent;
 
 [Serializable, NetSerializable]
 public sealed class PersonalBunkerChoiceMessage(bool room) : BoundUserInterfaceMessage
