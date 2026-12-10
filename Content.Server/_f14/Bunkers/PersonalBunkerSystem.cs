@@ -114,7 +114,7 @@ public sealed partial class PersonalBunkerSystem : EntitySystem
         SubscribeLocalEvent<PlayerDetachedEvent>(OnPlayerDetached);
         _players.PlayerStatusChanged += OnPlayerStatusChanged;
         // #Cythisiax Changed - the hatch works like a normal cryo pod again, so you can drag people in to cryo them.
-        // Your bunker is behind right click > Personal Bunker now instead of every click and drag
+        // Your bunker is behind right click > Interact > Bunker UI now instead of every click and drag
         SubscribeLocalEvent<PersonalBunkerEntranceComponent, GetVerbsEvent<AlternativeVerb>>(OnGetVerbs);
         SubscribeLocalEvent<PersonalBunkerEntranceComponent, PersonalBunkerChoiceMessage>(OnChoice);
         SubscribeLocalEvent<PersonalBunkerEntranceComponent, ListBunkerVisitorsMessage>(OnListVisits);
@@ -155,7 +155,7 @@ public sealed partial class PersonalBunkerSystem : EntitySystem
         if (CanUse(hatch, user))
             _ui.TryOpenUi(hatch, PersonalBunkerUiKey.Key, user);
     }
-    // #Cythisiax Added - right click > Personal Bunker opens the bunker menu
+    // #Cythisiax Added - right click > Interact > Bunker UI opens the bunker menu
     private void OnGetVerbs(Entity<PersonalBunkerEntranceComponent> ent, ref GetVerbsEvent<AlternativeVerb> args)
     {
         if (!args.CanAccess || !args.CanInteract || !CanUse(ent, args.User))
@@ -167,6 +167,7 @@ public sealed partial class PersonalBunkerSystem : EntitySystem
         {
             Text = Loc.GetString("bunker-hatch-verb"),
             Act = () => Open(hatch, user),
+            Category = VerbCategory.Interaction,
             Priority = 2,
         });
     }

@@ -47,4 +47,4 @@ bunker-remove-floor-done = Floor removed. {$refund} caps went back to your walle
 bunker-planner-remove-help = Click one of your rooms to remove it instead. Only rooms on the edge can come off, and never the first one.
 bunker-floor-unreadable = That floor is still yours but it could not be opened this round. Ask an admin, your things are kept safe.
 bunker-mobs-over-cap = Your bunker only keeps {$max} animals or bodies. {$lost} more will be gone when the bunker closes.
-bunker-hatch-verb = Personal Bunker
+bunker-hatch-verb = Bunker UI
