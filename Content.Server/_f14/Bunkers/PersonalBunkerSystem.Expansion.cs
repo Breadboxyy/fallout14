@@ -3,10 +3,12 @@
 // next room goes. Prices live in BunkerExpansionRules
 using System.IO;
 using System.Numerics;
+using Content.Server.Atmos.Components; // #Cythisiax Added - filling new rooms with air
 using Content.Server.Database;
 using Content.Shared._f14.Bunkers;
 using Content.Shared._Misfits.Currency.Components;
 using Content.Shared.Atmos;
+using Content.Shared.Atmos.Components; // #Cythisiax Added
 using Content.Shared.Damage;
 using Content.Shared.Interaction;
 using Content.Shared.Light.Components;
@@ -203,6 +205,11 @@ public sealed partial class PersonalBunkerSystem
         if (!TryComp<MapGridComponent>(grid, out var gridComp))
             return;
 
+        // #Cythisiax Fixed - the engine checks for a broken up grid every time a floor tile goes down. Rooms to
+        // the left or below start laying floor away from the bunker, so each column got split off as its own
+        // grid, then never saved. Bunkers never split now
+        gridComp.CanSplit = false;
+
         var roof = EnsureComp<RoofComponent>(grid);
         var corner = BunkerExpansionRules.Corner(cell);
         var size = BunkerExpansionRules.Half * 2;
@@ -223,6 +230,13 @@ public sealed partial class PersonalBunkerSystem
 
         var middle = corner + new Vector2i(BunkerExpansionRules.Half, BunkerExpansionRules.Half);
         Spawn(LightPrototype, new EntityCoordinates(grid, new Vector2(middle.X + .5f, middle.Y + .5f)));
+
+        // #Cythisiax Added - new floor starts with no air, so fill the inside once the air system knows the tiles
+        var inside = new List<Vector2i>();
+        for (var x = 1; x < size; x++)
+        for (var y = 1; y < size; y++)
+            inside.Add(corner + new Vector2i(x, y));
+        _pendingAir.Add((grid, inside, 0));
 
         // a 3 wide doorway in the middle of each shared wall
         foreach (var step in new[] { Vector2i.Up, Vector2i.Down, Vector2i.Left, Vector2i.Right })
@@ -413,6 +427,69 @@ public sealed partial class PersonalBunkerSystem
     }
 
     /// <summary>Every tick. Keeps the camera over the bunker and ends the mode when the body is in trouble.</summary>
+    // #Cythisiax Added - rooms waiting for their air, with how many ticks we've tried
+    private readonly List<(EntityUid Grid, List<Vector2i> Tiles, int Tries)> _pendingAir = new();
+    private const int MaxAirTries = 300;
+
+    /// <summary>Fills a new room's tiles with normal air as soon as the air system has set them up.</summary>
+    private void FillNewRoomAir()
+    {
+        for (var i = _pendingAir.Count - 1; i >= 0; i--)
+        {
+            var (grid, tiles, tries) = _pendingAir[i];
+            if (!Exists(grid) || Deleted(grid))
+            {
+                _pendingAir.RemoveAt(i);
+                continue;
+            }
+
+            Entity<MapAtmosphereComponent?>? map = Transform(grid).MapUid is { } mapUid
+                ? new Entity<MapAtmosphereComponent?>(mapUid, null)
+                : null;
+            tiles.RemoveAll(pos =>
+            {
+                // the map's own air is read only, so this also skips tiles the air system hasn't picked up yet
+                var air = _atmosphere.GetTileMixture(new Entity<GridAtmosphereComponent?, GasTileOverlayComponent?>(grid, null, null),
+                    map, pos, excite: true);
+                if (air is not { Immutable: false })
+                    return false;
+
+                air.Clear();
+                air.AdjustMoles(Gas.Oxygen, Atmospherics.OxygenMolesStandard);
+                air.AdjustMoles(Gas.Nitrogen, Atmospherics.NitrogenMolesStandard);
+                air.Temperature = Atmospherics.T20C;
+                return true;
+            });
+
+            if (tiles.Count == 0 || tries >= MaxAirTries)
+                _pendingAir.RemoveAt(i);
+            else
+                _pendingAir[i] = (grid, tiles, tries + 1);
+        }
+    }
+
+    /// <summary>
+    /// #Cythisiax Added - puts back rooms that older saves lost to the grid split bug. A room the bunker owns with
+    /// no floor in its middle gets built again for free, since the owner already paid for it
+    /// </summary>
+    private void RepairLostRooms(EntityUid grid)
+    {
+        if (!TryComp<MapGridComponent>(grid, out var gridComp))
+            return;
+
+        gridComp.CanSplit = false;
+        var owned = OwnedRooms(grid);
+        foreach (var cell in owned)
+        {
+            if (cell == Vector2i.Zero)
+                continue;
+
+            var middle = BunkerExpansionRules.Corner(cell) + new Vector2i(BunkerExpansionRules.Half, BunkerExpansionRules.Half);
+            if (_maps.GetTileRef(grid, gridComp, middle).Tile.IsEmpty)
+                BuildRoom(grid, cell, owned);
+        }
+    }
+
     private void UpdatePlanners()
     {
         if (_planners.Count == 0)

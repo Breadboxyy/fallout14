@@ -225,6 +225,7 @@ public sealed partial class PersonalBunkerSystem : EntitySystem
     {
         base.Update(frameTime);
         UpdatePlanners(); // #Cythisiax Added - Expand Rooms mode
+        FillNewRoomAir(); // #Cythisiax Added - new rooms get air
         // At most one room is loaded per update, with duplicate requests coalesced.
         if (_loads.TryDequeue(out var request))
         {
@@ -320,6 +321,7 @@ public sealed partial class PersonalBunkerSystem : EntitySystem
                     Spawn("F14PersonalBunkerExit", new EntityCoordinates(grid, new Vector2(.5f, -2.5f)));
                 }
                 EnsureTerminal(grid); // #Cythisiax Added - new rooms and older saves both get the bunker terminal
+                RepairLostRooms(grid); // #Cythisiax Added - bring back rooms lost to the old grid split bug
                 // #Cythisiax Fixed - every weapon and armor piece in a loaded room becomes a display now. It used
                 // to only redo ones already marked, so guns saved while the owner stood inside at round end came
                 // back fully working next round. This also only walks the room instead of the whole game
