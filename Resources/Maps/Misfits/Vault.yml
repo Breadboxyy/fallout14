@@ -231996,11 +231996,6 @@ entities:
     - type: Transform
       parent: 2
       pos: 12.5,10.5
-  - uid: 30619
-    components:
-    - type: Transform
-      parent: 2
-      pos: 12.5,9.5
   - uid: 30620
     components:
     - type: Transform
@@ -245544,4 +245539,11 @@ entities:
     - type: Transform
       parent: 2
       pos: 0.5,-1.5
+- proto: N14CryoBunkerLadder
+  entities:
+  - uid: 37756
+    components:
+    - type: Transform
+      pos: 12.5,9.5
+      parent: 2
 ...
