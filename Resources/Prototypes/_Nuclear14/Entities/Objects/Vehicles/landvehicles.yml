@@ -59,8 +59,10 @@
   - type: MovementSpeedModifier
     acceleration: 5 # #Cythisiax Edited - Nerfed from 6 for balance
     friction: 0.15 # #Cythisiax Edited - Nerfed from 0.1 for balance (less slippery)
-    baseWalkSpeed: 7 # #Cythisiax Edited - Nerfed from 8 for balance
-    baseSprintSpeed: 7 # #Cythisiax Edited - Nerfed from 8 for balance
+    # #Cythisiax Changed - 7 to 10.5. Ridden brahdohs and brahmin go 1.5x their base, so the fast brahdoh hit about
+    # 10 and outran every bike. Now a bike beats any mount without chems
+    baseWalkSpeed: 10.5
+    baseSprintSpeed: 10.5
   - type: Fixtures # So they cant fit through 1 door.
     fixtures:
       fix1:
