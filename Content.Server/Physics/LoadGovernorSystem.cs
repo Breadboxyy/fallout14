@@ -16,7 +16,8 @@ namespace Content.Server.Physics;
 ///   2. mob AI re-plans 3 times a second instead of 5
 ///   3. mobs wake at 75% of their normal distance
 ///   4. mob AI re-plans twice a second and mobs wake at 60% distance
-/// Only step 1 is on by default (governor.max_level 1). The mob steps are there if we ever need them.
+/// #Cythisiax Changed - none of the steps are on by default now (governor.max_level 0), since step 1 made bullets skip through people.
+/// It still watches and reports tick time. The steps are there if we ever need them.
 ///
 /// Everything goes back to what the config had when the governor is turned off. None of it is saved,
 /// so a restart always starts from the config again.
