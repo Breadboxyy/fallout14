@@ -38,6 +38,7 @@ public sealed class MapViewerControl : Control
     [Dependency] private readonly IResourceCache _resourceCache = default!;
 
     private readonly Font _blipLabelFont;
+    private readonly Font _landmarkFont; // #Cythisiax Added
 
     public event Action<WastelandMapAnnotation>? OnAddAnnotation;
     public event Action<int>? OnRemoveAnnotation;
@@ -48,6 +49,7 @@ public sealed class MapViewerControl : Control
         IoCManager.InjectDependencies(this);
         // #Misfits Tweak - Reduced font size from 12 to 8 so map labels are legible and don't crowd the map
         _blipLabelFont = new VectorFont(_resourceCache.GetResource<FontResource>("/Fonts/NotoSans/NotoSans-Bold.ttf"), 8);
+        _landmarkFont = new VectorFont(_resourceCache.GetResource<FontResource>("/Fonts/NotoSans/NotoSans-Regular.ttf"), 7); // #Cythisiax Added
         // Must be Stop to receive mouse wheel, click, and move events.
         MouseFilter = MouseFilterMode.Stop;
         RectClipContent = true;
@@ -110,6 +112,11 @@ public sealed class MapViewerControl : Control
     // #Cythisiax Added - named areas the scouts report on, only war maps get any
     private WastelandMapRegionBox[] _regions = [];
 
+    // #Cythisiax Added - named places for this map picture, and the spots area names took this frame so place
+    // names can keep out of their way
+    private List<WastelandMapLandmark> _landmarks = new();
+    private readonly List<UIBox2> _takenLabelSpots = new();
+
     public void SetRegions(WastelandMapRegionBox[] regions)
     {
         if (_regions.AsSpan().SequenceEqual(regions))
@@ -136,14 +143,16 @@ public sealed class MapViewerControl : Control
     {
         _regionMask = null;
         _regionShapes = null;
+        _landmarks = new(); // #Cythisiax Added
         var protoMan = IoCManager.Resolve<IPrototypeManager>();
         foreach (var config in protoMan.EnumeratePrototypes<WastelandMapConfigPrototype>())
         {
-            if (config.RegionMaskPath is not { } maskPath ||
-                (config.MapTexturePath != texturePath && config.SatelliteTexturePath != texturePath))
-            {
+            if (config.MapTexturePath != texturePath && config.SatelliteTexturePath != texturePath)
                 continue;
-            }
+
+            _landmarks = config.Landmarks; // #Cythisiax Added
+            if (config.RegionMaskPath is not { } maskPath)
+                continue;
 
             if (!RegionMaskCache.TryGetValue(maskPath, out var mask))
             {
@@ -372,8 +381,9 @@ public sealed class MapViewerControl : Control
 
             var textSize = handle.GetDimensions(_blipLabelFont, region.Name, 1f);
             var textPos = new Vector2(box.Left + 4f, box.Top + 3f);
-            handle.DrawRect(UIBox2.FromDimensions(textPos - new Vector2(2f, 1f), textSize + new Vector2(4f, 2f)),
-                new Color(0f, 0f, 0f, 0.55f));
+            var labelBox = UIBox2.FromDimensions(textPos - new Vector2(2f, 1f), textSize + new Vector2(4f, 2f));
+            _takenLabelSpots.Add(labelBox); // #Cythisiax Added
+            handle.DrawRect(labelBox, new Color(0f, 0f, 0f, 0.55f));
             handle.DrawString(_blipLabelFont, textPos, region.Name,
                 region.IsBase ? new Color(1f, 0.85f, 0.3f) : new Color(0.9f, 0.9f, 0.9f));
         }
@@ -431,8 +441,9 @@ public sealed class MapViewerControl : Control
             var region = _regions[i];
             var textSize = handle.GetDimensions(_blipLabelFont, region.Name, 1f);
             var textPos = origin + spot * size - textSize / 2f;
-            handle.DrawRect(UIBox2.FromDimensions(textPos - new Vector2(2f, 1f), textSize + new Vector2(4f, 2f)),
-                new Color(0f, 0f, 0f, 0.55f));
+            var labelBox = UIBox2.FromDimensions(textPos - new Vector2(2f, 1f), textSize + new Vector2(4f, 2f));
+            _takenLabelSpots.Add(labelBox); // #Cythisiax Added
+            handle.DrawRect(labelBox, new Color(0f, 0f, 0f, 0.55f));
             handle.DrawString(_blipLabelFont, textPos, region.Name,
                 region.Contested ? new Color(0.8f, 0.8f, 0.8f) // #Cythisiax Added - dark grey text would vanish
                 : region.OwnerColor.A > 0 ? region.OwnerColor.WithAlpha(1f)
@@ -464,6 +475,66 @@ public sealed class MapViewerControl : Control
             handle.DrawLine(a, b, ContestedStripe);
             handle.DrawLine(a + new Vector2(1f, 0f), b + new Vector2(1f, 0f), ContestedStripe);
         }
+    }
+
+    // #Cythisiax Added - small white place names with a dark edge so they read on sand and on rock. Each one tries
+    // its own spot first, then a few spots around it, and is left out when every spot would cover another label
+    private static readonly Vector2[] LandmarkNudges =
+    [
+        new(0f, 0f), new(0f, -11f), new(0f, 11f), new(24f, 0f), new(-24f, 0f),
+        new(18f, -11f), new(-18f, -11f), new(18f, 11f), new(-18f, 11f),
+    ];
+
+    private void DrawLandmarks(DrawingHandleScreen handle, float x, float y, float drawW, float drawH)
+    {
+        if (_landmarks.Count == 0 || _worldBounds.Width <= 0 || _worldBounds.Height <= 0)
+            return;
+
+        var mapBox = UIBox2.FromDimensions(x, y, drawW, drawH);
+        var edge = new Color(0f, 0f, 0f, 0.85f);
+        var text = new Color(1f, 1f, 1f, 0.95f);
+
+        foreach (var landmark in _landmarks)
+        {
+            var anchor = new Vector2(
+                x + (landmark.Position.X - _worldBounds.Left) / _worldBounds.Width * drawW,
+                y + (_worldBounds.Top - landmark.Position.Y) / _worldBounds.Height * drawH);
+            var size = handle.GetDimensions(_landmarkFont, landmark.Name, 1f);
+
+            UIBox2? spot = null;
+            foreach (var nudge in LandmarkNudges)
+            {
+                var topLeft = anchor + nudge - size / 2f;
+                var box = UIBox2.FromDimensions(topLeft - new Vector2(1f, 1f), size + new Vector2(2f, 2f));
+                if (!mapBox.Encloses(box) || OverlapsTakenSpot(box))
+                    continue;
+
+                spot = box;
+                break;
+            }
+
+            if (spot is not { } chosen)
+                continue;
+
+            _takenLabelSpots.Add(chosen);
+            var pos = chosen.TopLeft + new Vector2(1f, 1f);
+            handle.DrawString(_landmarkFont, pos + new Vector2(1f, 0f), landmark.Name, edge);
+            handle.DrawString(_landmarkFont, pos + new Vector2(-1f, 0f), landmark.Name, edge);
+            handle.DrawString(_landmarkFont, pos + new Vector2(0f, 1f), landmark.Name, edge);
+            handle.DrawString(_landmarkFont, pos + new Vector2(0f, -1f), landmark.Name, edge);
+            handle.DrawString(_landmarkFont, pos, landmark.Name, text);
+        }
+    }
+
+    private bool OverlapsTakenSpot(UIBox2 box)
+    {
+        foreach (var taken in _takenLabelSpots)
+        {
+            if (box.Left < taken.Right && taken.Left < box.Right && box.Top < taken.Bottom && taken.Top < box.Bottom)
+                return true;
+        }
+
+        return false;
     }
 
     public void SetAnnotations(WastelandMapAnnotation[] annotations)
@@ -550,7 +621,9 @@ public sealed class MapViewerControl : Control
         var y = (Size.Y - drawH) / 2f + _pan.Y;
 
         handle.DrawTextureRect(_texture, UIBox2.FromDimensions(x, y, drawW, drawH));
+        _takenLabelSpots.Clear(); // #Cythisiax Added
         DrawRegions(handle, x, y, drawW, drawH); // #Cythisiax Added - area boxes sit under every marker
+        DrawLandmarks(handle, x, y, drawW, drawH); // #Cythisiax Added - place names after area names so they can dodge them
 
         // #Cythisiax Added - how big pins are for this zoom
         _pinScale = Math.Clamp(MathF.Sqrt(drawW / PinFullSizeWidth), PinMinScale, 1f);

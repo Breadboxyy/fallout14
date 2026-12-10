@@ -23,6 +23,26 @@
     Followers: "#00BCD4"
     Eighties: "#FF4FA3"
     GreatKhans: "#9B1C1C" # #Cythisiax Added
+  # #Cythisiax Added - named places drawn as small labels on every map, positions in world tiles
+  landmarks:
+  - { name: Radiostation, position: "96,163" }
+  - { name: Ghoultown, position: "281,164" }
+  - { name: Gas Station, position: "13,88" }
+  - { name: Checkpoint, position: "93,85" }
+  - { name: Old Willowers, position: "221,72" }
+  - { name: Casino, position: "-109,14" }
+  - { name: Diner, position: "-31,5" }
+  - { name: Hotel, position: "52,17" }
+  - { name: Water Treatment, position: "114,3" }
+  - { name: Factory, position: "153,-29" }
+  - { name: Mall, position: "-104,-56" }
+  - { name: Stadium, position: "-27,-53" }
+  - { name: Dealership, position: "155,-60" }
+  - { name: Trainstation, position: "48,-98" }
+  - { name: Church, position: "110,-127" }
+  - { name: Crackhouse, position: "-30,-186" }
+  - { name: Cazador Valley, position: "298,-160" }
+  - { name: Quarry, position: "240,-263" }
   # #Cythisiax Added - named areas for scout reports and territory, bases go first so they win where boxes overlap
   regions:
   - name: the Brotherhood bunker
