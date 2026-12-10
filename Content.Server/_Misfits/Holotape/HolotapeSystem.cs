@@ -303,7 +303,9 @@ public sealed class HolotapeSystem : EntitySystem
 
     private string? GetGameProgram(EntityUid uid)
     {
-        if (EntityManager.System<ItemSlotsSystem>().TryGetSlot(uid, "game-holotape", out var slot) &&
+        // #Cythisiax Fixed - most terminals have no tape slot, so check first instead of logging an error every time one opens
+        if (TryComp<ItemSlotsComponent>(uid, out var slots) &&
+            EntityManager.System<ItemSlotsSystem>().TryGetSlot(uid, "game-holotape", out var slot, slots) &&
             slot.Item is {} tape && TryComp<HolotapeDataComponent>(tape, out var data))
             return data.GameProgram;
         return null;

@@ -129,7 +129,10 @@ public sealed partial class PersonalBunkerSystem
 
         foreach (var (visitor, origin) in _visitorHatches.ToArray())
         {
-            if (!Exists(visitor) || Transform(visitor).MapUid != origin.Map)
+            // #Cythisiax Changed - going upstairs or downstairs still counts as visiting
+            if (!Exists(visitor)
+                || _rooms.Values.FirstOrDefault(room => room.Map == origin.Map) is not { } visited
+                || !visited.Has(Transform(visitor).MapUid))
                 _visitorHatches.Remove(visitor);
         }
     }
