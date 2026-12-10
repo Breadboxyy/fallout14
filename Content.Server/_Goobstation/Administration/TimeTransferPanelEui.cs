@@ -9,6 +9,7 @@ using Content.Shared.Administration;
 using Content.Shared.Eui;
 using Robust.Server.Player;
 using Robust.Shared.Network;
+using Robust.Shared.Player; // #Cythisiax Added
 using Robust.Shared.Prototypes;
 
 namespace Content.Server._Goobstation.Administration;
@@ -65,10 +66,44 @@ public sealed class TimeTransferPanelEui : BaseEui
             return;
         }
 
+        // #Cythisiax Fixed - an online player's play time lives in memory and gets saved over the database,
+        // and rank pins read that memory copy. Writing only to the database did nothing for them, so change
+        // the live copy instead and save it straight away
+        if (_playerMan.TryGetSessionById(playerData.UserId, out var session)
+            && _playTimeMan.TryGetTrackerTimes(session, out var liveTimes))
+        {
+            ChangeLiveTime(session, liveTimes, timeData, overwrite);
+            return;
+        }
+
         if (overwrite)
             SetTime(playerData.UserId, timeData);
         else
             AddTime(playerData.UserId, timeData);
+    }
+
+    // #Cythisiax Added - adds or sets time on someone who's online right now
+    private void ChangeLiveTime(ICommonSession session, Dictionary<string, TimeSpan> liveTimes,
+        List<TimeTransferData> timeData, bool overwrite)
+    {
+        foreach (var data in timeData)
+        {
+            var time = TimeSpan.FromMinutes(PlayTimeCommandUtilities.CountMinutes(data.TimeString));
+            if (overwrite)
+                time -= liveTimes.GetValueOrDefault(data.PlaytimeTracker);
+
+            _playTimeMan.AddTimeToTracker(session, data.PlaytimeTracker, time);
+        }
+
+        _playTimeMan.QueueRefreshTrackers(session);
+        _playTimeMan.QueueSendTimers(session);
+        _playTimeMan.FlushTracker(session);
+
+        _sawmill.Info($"{Player.Name} ({Player.UserId}) {(overwrite ? "set" : "added")} {timeData.Count} trackers for online player {session.Name}");
+
+        SendMessage(new TimeTransferWarningEuiMessage(
+            Loc.GetString(overwrite ? "time-transfer-panel-warning-set-success" : "time-transfer-panel-warning-add-success"),
+            Color.LightGreen));
     }
 
     public async void SetTime(NetUserId userId, List<TimeTransferData> timeData)

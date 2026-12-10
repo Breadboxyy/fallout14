@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks; // #Cythisiax Added
 using Content.Server._Misfits.Expeditions.Generation;
 using Content.Shared._Misfits.Expeditions;
 using Robust.Shared.GameObjects;
@@ -9,6 +10,7 @@ using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Maths;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Timing; // #Cythisiax Added
 using Content.Server.Decals;
 
 // #Misfits Add - Procedural underground expedition map generator (Vault / Sewer / Metro themes)
@@ -32,6 +34,37 @@ public sealed class UndergroundExpeditionMapGenerator : EntitySystem
     [Dependency] private readonly DecalSystem _decalSystem = default!;
     [Dependency] private readonly ExpeditionBossSystem _bosses = default!;
     [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
+    [Dependency] private readonly IGameTiming _timing = default!; // #Cythisiax Added
+
+    // #Cythisiax Added - building a map works for a few milliseconds, then waits for the next server tick and
+    // carries on, so launching an expedition no longer freezes the whole server while the map is made
+    private static readonly TimeSpan SliceBudget = TimeSpan.FromMilliseconds(4);
+    private readonly List<TaskCompletionSource> _waitingForNextTick = new();
+    private TimeSpan _sliceStart;
+
+    public override void Update(float frameTime)
+    {
+        base.Update(frameTime);
+        if (_waitingForNextTick.Count == 0)
+            return;
+
+        var waiting = _waitingForNextTick.ToArray();
+        _waitingForNextTick.Clear();
+        _sliceStart = _timing.RealTime;
+        foreach (var task in waiting)
+            task.TrySetResult();
+    }
+
+    // Carries straight on while this tick still has time left, otherwise waits for the next tick
+    private Task Pause()
+    {
+        if (_timing.RealTime - _sliceStart < SliceBudget)
+            return Task.CompletedTask;
+
+        var task = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        _waitingForNextTick.Add(task);
+        return task.Task;
+    }
 
     // ─────────────────────────────────────────────────────────────────────────
     // Tile IDs
@@ -219,8 +252,10 @@ public sealed class UndergroundExpeditionMapGenerator : EntitySystem
     // #Misfits Change - Resolve structured ThemeProfile + EnvironmentalState modifiers
     // before entering the pipeline. Profile replaces scattered switch-per-theme logic.
     // #Misfits Fix - Returns hub positions so the expedition system can spawn players at faction hubs
-    public List<(Vector2i position, int factionIndex)> GenerateMap(UndergroundGenParams p, EntityUid gridUid, MapGridComponent grid)
+    // #Cythisiax Changed - spread over several ticks now, see Pause
+    public async Task<List<(Vector2i position, int factionIndex)>> GenerateMapAsync(UndergroundGenParams p, EntityUid gridUid, MapGridComponent grid)
     {
+        _sliceStart = _timing.RealTime; // #Cythisiax Added
         int W = p.GridWidth;
         int H = p.GridHeight;
 
@@ -269,6 +304,7 @@ public sealed class UndergroundExpeditionMapGenerator : EntitySystem
 
         for (var attempt = 0; attempt < maxGeometryAttempts; attempt++)
         {
+            await Pause(); // #Cythisiax Added
             var attemptMap = new CellType[W, H];
             var attemptRooms = new List<RoomDef>();
             var attemptRoomsById = new Dictionary<string, RoomDef>();
@@ -304,14 +340,16 @@ public sealed class UndergroundExpeditionMapGenerator : EntitySystem
         ValidateDoors(doorways, cellMap, rooms, W, H);
 
         ValidateGeneratedLayout(cellMap, rooms, doorways, profile, p, plan, roomsById, W, H);
+        await Pause(); // #Cythisiax Added
 
         // #Misfits Add - WFC-style per-room tile map with primary/accent/edge and neighbor smoothing
         var tileRandom = ExpeditionSeedStreams.Create(p.Seed, "tiles");
         var roomTileMap = BuildRoomTileMapWFC(rooms, profile, cellMap, tileRandom, W, H);
-        PaintTiles(cellMap, gridUid, grid, profile, envMods, tileRandom, W, H, roomTileMap);
+        await Pause(); // #Cythisiax Added
+        await PaintTiles(cellMap, gridUid, grid, profile, envMods, tileRandom, W, H, roomTileMap); // #Cythisiax Changed
 
         var objectiveRoom = roomsById[plan.ObjectiveRoomId];
-        SpawnEntities(cellMap, rooms, doorways, gridUid, grid, profile, envMods, p.DifficultyTier, p.PartySize,
+        await SpawnEntities(cellMap, rooms, doorways, gridUid, grid, profile, envMods, p.DifficultyTier, p.PartySize,
             ExpeditionSeedStreams.Create(p.Seed, "entities"), W, H, objectiveRoom, plan, roomsById);
 
         Log.Info($"[N14 ProcGen] identity='{plan.Identity.SiteType}', failure='{plan.Identity.FailureCause}', " +
@@ -1998,7 +2036,8 @@ public sealed class UndergroundExpeditionMapGenerator : EntitySystem
     // =========================================================================
 
     // #Misfits Change - PaintTiles driven by ThemeProfile.TilePalette + WFC room tile map + env state rubble
-    private void PaintTiles(
+    // #Cythisiax Changed - async so it can pause between columns
+    private async Task PaintTiles(
         CellType[,] cellMap, EntityUid gridUid, MapGridComponent grid,
         ThemeProfile profile, EnvironmentalStateModifiers envMods, Random rng, int W, int H,
         Dictionary<(int, int), string>? roomTileMap = null)
@@ -2006,6 +2045,8 @@ public sealed class UndergroundExpeditionMapGenerator : EntitySystem
         var palette = profile.TilePalette;
 
         for (int x = 0; x < W; x++)
+        {
+            await Pause(); // #Cythisiax Added
             for (int y = 0; y < H; y++)
             {
                 string tileId = cellMap[x, y] switch
@@ -2023,6 +2064,7 @@ public sealed class UndergroundExpeditionMapGenerator : EntitySystem
 
                 SetTile(gridUid, grid, x, y, tileId);
             }
+        } // #Cythisiax Added
     }
 
     /// <summary>
@@ -2147,7 +2189,8 @@ public sealed class UndergroundExpeditionMapGenerator : EntitySystem
     // =========================================================================
 
     // #Misfits Change - SpawnEntities now driven by ThemeProfile + EnvironmentalStateModifiers
-    private void SpawnEntities(
+    // #Cythisiax Changed - async so it can pause between columns and rooms
+    private async Task SpawnEntities(
         CellType[,] cellMap, List<RoomDef> rooms, HashSet<(int, int)> doorways,
         EntityUid gridUid, MapGridComponent grid,
         ThemeProfile profile, EnvironmentalStateModifiers envMods, int difficultyTier, int partySize, Random rng, int W, int H,
@@ -2160,6 +2203,8 @@ public sealed class UndergroundExpeditionMapGenerator : EntitySystem
 
         // ── 1. Wall and water pass ─────────────────────────────────────────────
         for (int x = 0; x < W; x++)
+        {
+            await Pause(); // #Cythisiax Added
             for (int y = 0; y < H; y++)
             {
                 var cell = cellMap[x, y];
@@ -2198,6 +2243,7 @@ public sealed class UndergroundExpeditionMapGenerator : EntitySystem
 
                 SpawnAt(wallProto, gridUid, grid, x, y);
             }
+        } // #Cythisiax Added
 
         // ── 2. Door pass: threshold cells between corridor and room ────────────
         foreach (var (dx, dy) in doorways)
@@ -2253,6 +2299,7 @@ public sealed class UndergroundExpeditionMapGenerator : EntitySystem
 
         foreach (var room in rooms)
         {
+            await Pause(); // #Cythisiax Added
             if (theme == UndergroundTheme.Vault && room.RoomType == RoomType.VaultReactor && !reactorCenter.HasValue)
                 reactorCenter = room.Center;
 
@@ -2406,6 +2453,7 @@ public sealed class UndergroundExpeditionMapGenerator : EntitySystem
         // }
 
         // ── 5. Navigation marker pass ──────────────────────────────────────────
+        await Pause(); // #Cythisiax Added
         {
             var hubCenters = rooms
                 .Where(r => r.RoomType == RoomType.FactionHub)
@@ -2446,6 +2494,7 @@ public sealed class UndergroundExpeditionMapGenerator : EntitySystem
         }
 
         // ── 6. LV wire routing: Vault only ─────────────────────────────────────
+        await Pause(); // #Cythisiax Added
         if (theme == UndergroundTheme.Vault && reactorCenter.HasValue)
         {
             foreach (var floorPos in lightFloorPositions)

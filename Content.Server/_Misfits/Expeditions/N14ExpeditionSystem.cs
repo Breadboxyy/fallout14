@@ -1,15 +1,12 @@
 using System.Linq;
 using System.Numerics;
-using System.Threading.Tasks;
-using Content.Shared.Physics;
-using Robust.Shared.Physics.Components;
+using System.Threading.Tasks; // #Cythisiax Added
 using Content.Server.Administration;
 using Content.Server.Atmos.EntitySystems; // #Misfits Add - SetMapAtmosphere for static breathable air on expedition maps
 using Content.Server.Chat.Managers;
 using Content.Server.Chat.Systems;
 using Content.Server.Gravity;
 using Content.Server.Procedural;
-using Content.Server._f14.Expeditions;
 using Content.Server.Warps;
 using Content.Shared.Atmos; // #Misfits Add - GasMixture, Gas enum, Atmospherics constants
 using Content.Shared.Atmos.Components; // #Misfits Add - MapAtmosphereComponent
@@ -70,8 +67,9 @@ public sealed class N14ExpeditionSystem : EntitySystem
     // #Misfits Add - procedural underground expedition generator
     [Dependency] private readonly UndergroundExpeditionMapGenerator _proceduralGen = default!;
 
-    private readonly HashSet<EntityUid> _launchingBoards = new();
     private int _expeditionSeedCounter;
+    // #Cythisiax Added - boards whose expedition map is still being built over several ticks
+    private readonly HashSet<EntityUid> _launchingBoards = new();
     private bool _enabled;
 
     // #Misfits Tweak - Throttle session-timer scanning. Warnings fire at 10-min, 5-min, 1-min, 30-sec
@@ -109,13 +107,12 @@ public sealed class N14ExpeditionSystem : EntitySystem
         var boardQuery = EntityQueryEnumerator<N14ExpeditionBoardComponent, TransformComponent>();
         while (boardQuery.MoveNext(out var uid, out var board, out var xform))
         {
+            // #Cythisiax Changed - skip boards still building their map, ExecuteLaunch clears the countdown when done
             if (board.PendingLaunchTime == null || _launchingBoards.Contains(uid))
                 continue;
 
             if (now >= board.PendingLaunchTime.Value)
-            {
                 ExecuteLaunch(uid, board, xform);
-            }
         }
 
         // --- Check active expedition session timers (multi-session) ---
@@ -393,7 +390,7 @@ public sealed class N14ExpeditionSystem : EntitySystem
             return;
 
         // Block if busy or cooling down
-        if (board.ActiveExpedition != null || board.PendingLaunchTime != null || _launchingBoards.Contains(boardUid))
+        if (board.ActiveExpedition != null || board.PendingLaunchTime != null || _launchingBoards.Contains(boardUid)) // #Cythisiax Changed
             return;
 
         if (board.CooldownEnd != null && _timing.CurTime < board.CooldownEnd.Value)
@@ -425,6 +422,7 @@ public sealed class N14ExpeditionSystem : EntitySystem
     /// If another board already rolled the same map path, adds a new session to the existing
     /// expedition instead of loading a duplicate.
     /// </summary>
+    // #Cythisiax Added - runs the launch while the map builds over several ticks, then clears the countdown
     private async void ExecuteLaunch(EntityUid boardUid, N14ExpeditionBoardComponent board, TransformComponent boardXform)
     {
         if (!_launchingBoards.Add(boardUid))
@@ -510,7 +508,6 @@ public sealed class N14ExpeditionSystem : EntitySystem
         Dictionary<int, EntityCoordinates>? factionSpawnMap = null;
         List<(Vector2i position, int factionIndex)>? proceduralHubs = null;
         UndergroundGenParams? genParams = null;
-        Vector2? dungeonArrival = null;
 
         // Either reuse the existing map or load a new one
         if (existingExpedition != null)
@@ -539,22 +536,9 @@ public sealed class N14ExpeditionSystem : EntitySystem
 
                 try
                 {
-                    // Yield to DungeonSystem's job queue instead of blocking the server tick.
-                    var generated = await _dungeon.GenerateDungeonAsync(dungeonConfig, gridUid, gridEnt.Comp, Vector2i.Zero, runtimeSeed);
-                    if (!Exists(boardUid) || Deleted(boardUid) || !Exists(mapUid) || Deleted(mapUid))
-                    {
-                        if (Exists(mapUid) && !Deleted(mapUid))
-                            QueueDel(mapUid);
-                        return;
-                    }
-
-                    EntityManager.System<ExpeditionBuildingSystem>().Finish(gridUid, gridEnt.Comp, generated);
-                    dungeonArrival = FindCentralDungeonFloor(gridUid, gridEnt.Comp, generated);
-                    EntityManager.System<ExpeditionDressingSystem>().Dress(gridUid, gridEnt.Comp, generated, dungeonArrival.Value, runtimeSeed);
-                    var air = new GasMixture(Atmospherics.CellVolume) { Temperature = Atmospherics.T20C };
-                    air.AdjustMoles(Gas.Oxygen, Atmospherics.OxygenMolesStandard);
-                    air.AdjustMoles(Gas.Nitrogen, Atmospherics.NitrogenMolesStandard);
-                    _atmosphere.SetMapAtmosphere(mapUid, false, air);
+                    _dungeon.GenerateDungeonAsync(dungeonConfig, gridUid, gridEnt.Comp, Vector2i.Zero, runtimeSeed)
+                        .GetAwaiter()
+                        .GetResult();
                 }
                 catch (Exception e)
                 {
@@ -627,7 +611,15 @@ public sealed class N14ExpeditionSystem : EntitySystem
                     _log.Info($"Current heap: {currentHeap} Bytes");
                     _log.Info($"Tick remaining: {curRealTime}");
                     // #Misfits Fix - Capture hub positions for player spawn + exit placement
-                    hubPositions = _proceduralGen.GenerateMap(genParams, gridUid, gridEnt.Comp);
+                    hubPositions = await _proceduralGen.GenerateMapAsync(genParams, gridUid, gridEnt.Comp); // #Cythisiax Changed
+
+                    // #Cythisiax Added - the board or map can go away while the map is being built
+                    if (!Exists(boardUid) || Deleted(boardUid) || !Exists(mapUid) || Deleted(mapUid))
+                    {
+                        if (Exists(mapUid) && !Deleted(mapUid))
+                            QueueDel(mapUid);
+                        return;
+                    }
 
                     _log.Info($"Procedural dungeon done. Post-Gen statistics differences");
                     gameThreadAlloc = GC.GetAllocatedBytesForCurrentThread() - gameThreadAlloc;
@@ -697,11 +689,7 @@ public sealed class N14ExpeditionSystem : EntitySystem
         List<(Vector2i position, int factionIndex)>? procHubPositions = null;
         UndergroundGenParams? procGenParams = null;
 
-        if (dungeonArrival is { } arrival)
-        {
-            defaultSpawn = new EntityCoordinates(gridUid, arrival);
-        }
-        else if (mapEntry.RuntimeProcedural && mapEntry.ProceduralGridSize > 0)
+        if (mapEntry.RuntimeProcedural && mapEntry.ProceduralGridSize > 0)
         {
             // These locals are only in scope inside the procedural branch above;
             // hoist them via the variables we declared just before the if/else chain.
@@ -745,6 +733,9 @@ public sealed class N14ExpeditionSystem : EntitySystem
         // #Misfits Fix - Per-faction spawn: each player goes to their faction's hub, not all to center
         foreach (var ent in nearby)
         {
+            if (!Exists(ent) || Deleted(ent)) // #Cythisiax Added - someone may have gone while the map was built
+                continue;
+
             EntityCoordinates dest = defaultSpawn;
             if (mapEntry.RuntimeProcedural && procFactionSpawnMap is { Count: > 1 } && procGenParams != null)
             {
@@ -771,15 +762,7 @@ public sealed class N14ExpeditionSystem : EntitySystem
         expedition.Sessions.Add(session);
 
         if (existingExpedition == null)
-        {
-            if (dungeonArrival is { } exitPosition)
-            {
-                var exit = Spawn("N14ExpeditionExitPoint", new EntityCoordinates(gridUid, exitPosition));
-                EnsureComp<N14ExpeditionExitComponent>(exit).ExpeditionMap = mapUid;
-            }
-            else
-                SpawnExitPoints(mapEntry, gridUid, mapUid, procHubPositions);
-        }
+            SpawnExitPoints(mapEntry, gridUid, mapUid, procHubPositions);
 
         board.ActiveExpedition = mapUid;
         Dirty(boardUid, board);
@@ -789,40 +772,6 @@ public sealed class N14ExpeditionSystem : EntitySystem
             ("tier", Loc.GetString(diff.Name)));
         AnnounceToSession(mapUid, session, launchMsg);
         ChatAnnounceToSession(mapUid, session, launchMsg);
-    }
-
-    /// <summary>Choose a clear interior floor nearest the generated building's center.</summary>
-    public Vector2 FindCentralDungeonFloor(EntityUid gridUid, MapGridComponent grid, Dungeon dungeon)
-    {
-        var tiles = dungeon.RoomTiles.Union(dungeon.CorridorTiles).ToArray();
-        if (tiles.Length == 0)
-            throw new InvalidOperationException("Expedition dungeon has no interior tiles.");
-
-        var center = new Vector2((tiles.Min(t => t.X) + tiles.Max(t => t.X)) / 2f,
-            (tiles.Min(t => t.Y) + tiles.Max(t => t.Y)) / 2f);
-        foreach (var tile in tiles.OrderBy(t => Vector2.DistanceSquared(new Vector2(t.X, t.Y), center))
-                     .ThenBy(t => t.X).ThenBy(t => t.Y))
-        {
-            if (_mapManager.GetTileRef(gridUid, grid, tile).Tile.IsEmpty)
-                continue;
-
-            var blocked = false;
-            var anchored = _mapManager.GetAnchoredEntitiesEnumerator(gridUid, grid, tile);
-            while (anchored.MoveNext(out var entity))
-            {
-                if (TryComp<PhysicsComponent>(entity, out var physics) && physics.CanCollide &&
-                    (physics.CollisionLayer & (int) (CollisionGroup.Impassable | CollisionGroup.HighImpassable | CollisionGroup.MidImpassable)) != 0)
-                {
-                    blocked = true;
-                    break;
-                }
-            }
-
-            if (!blocked)
-                return new Vector2(tile.X + 0.5f, tile.Y + 0.5f);
-        }
-
-        throw new InvalidOperationException("Expedition dungeon has no clear interior arrival floor.");
     }
 
     private int GetRuntimeExpeditionSeed(EntityUid boardUid, string difficultyId)

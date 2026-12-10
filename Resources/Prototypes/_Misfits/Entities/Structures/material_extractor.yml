@@ -150,7 +150,7 @@
         N14MobSuperMutantSuicider: 10
       bosses:
         N14MobSuperMutantNCO: 55
-        N14MobSuperMutantArmored: 35
+        # #Cythisiax Removed - N14MobSuperMutantArmored, its sprite is blank so it showed up invisible
         N14MobBehemoth: 10
     - name: nightkin hunting party
       weight: 20

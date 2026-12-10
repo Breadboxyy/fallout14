@@ -71,11 +71,11 @@
       - !type:HealthChange #Misfits Change /Add:/ Overdose — suffocates the player when stacking too much Berserker mix
         conditions:
         - !type:ReagentThreshold
-          min: 26 # the od was for packets in the first place, stop nerfing our chems bro theyre shit enough as it is
+          min: 20 # #Cythisiax Changed - 59% of the way from the old 11 to the buffed 26
         - !type:MobStateCondition #Misfits Tweak: OD can push to crit but never kill
         damage:
           types:
             Asphyxiation: 6
-      - !type:MovespeedModifier
-        walkSpeedModifier: 1.05
-        sprintSpeedModifier: 1.05
+      - !type:MovespeedModifier # #Cythisiax Changed - 3% faster, down from the buffed 5%
+        walkSpeedModifier: 1.03
+        sprintSpeedModifier: 1.03

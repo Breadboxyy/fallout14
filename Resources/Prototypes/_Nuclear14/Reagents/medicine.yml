@@ -598,8 +598,9 @@
       - !type:HealthChange
         damage:
           types:
-            Radiation: -1
-            Poison: -1.5 #our meds are trash, no one uses cleansing powder its a meme, please just let us have ONE half decent anti poison chem.
+            # #Cythisiax Changed - meets the old and buffed healing 59% of the way up, was 0.5 and 1 before, 1 and 1.5 buffed
+            Radiation: -0.8
+            Poison: -1.3
       - !type:Emote
         emote: Cough
         showInChat: true

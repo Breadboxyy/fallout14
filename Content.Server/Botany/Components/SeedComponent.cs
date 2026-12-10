@@ -4,7 +4,8 @@ using Content.Shared.Botany.Components;
 
 namespace Content.Server.Botany.Components
 {
-    [RegisterComponent, Access(typeof(BotanySystem))]
+    // #Cythisiax Changed - bunkers turn mutated seeds back to normal when they load
+    [RegisterComponent, Access(typeof(BotanySystem), typeof(Content.Server._f14.Bunkers.PersonalBunkerSystem))]
     public sealed partial class SeedComponent : SharedSeedComponent
     {
         /// <summary>

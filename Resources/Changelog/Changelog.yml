@@ -13709,3 +13709,17 @@ Entries:
   id: 6620
   time: '2026-12-10T02:13:53.0000000+00:00'
   url: https://github.com/fallout14/fallout14/pull/36
+- author: hobolyra
+  changes:
+    - type: Add
+      message: Bunker hatch added to the vault.
+  id: 6621
+  time: '2026-12-10T06:23:49.0000000+00:00'
+  url: https://github.com/fallout14/fallout14/pull/43
+- author: iamjimmi-1
+  changes:
+    - type: Tweak
+      message: Allows Nightkin to be resized.
+  id: 6622
+  time: '2026-12-10T06:24:23.0000000+00:00'
+  url: https://github.com/fallout14/fallout14/pull/40
