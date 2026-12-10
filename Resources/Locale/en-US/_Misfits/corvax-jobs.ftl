@@ -9,6 +9,7 @@ job-name-ncr-prisoner = NCR Prisoner
 job-name-raider = Raider
 job-name-townshopkeeperhelper = Town Shopkeeper Helper
 job-name-great-khan = Great Khan
+job-name-chief-khan = Chief Khan
 # #Misfits Removed - Jackal/Viper/Gunner/Fiend jobs removed as part of Outlaws faction overhaul
 # job-name-jackal = Jackal
 # job-name-viper = Viper
@@ -38,7 +39,8 @@ job-description-ncr-mp-investegator = You are a Military Police Investigator for
 job-description-ncr-prisoner = You are a prisoner held by the New California Republic. Serve your sentence, follow orders, and perhaps find a way to earn your freedom — or take it.
 job-description-raider = You are a raider of the wasteland. Scavenge, fight, and survive by any means necessary. The strong take what they want.
 job-description-townshopkeeperhelper = You are a shopkeeper's helper in town. Assist with inventory, serve customers, and keep the shop running smoothly. It's honest work in a dishonest world.
-job-description-great-khan = You are a Great Khan. Lead your warband, raid the wasteland, and make every enemy regret challenging your tribe.
+job-description-great-khan = You are a Great Khan. Ride with your warband, raid the wasteland, and make every enemy regret challenging your tribe.
+job-description-chief-khan = You are the Chief Khan. Lead the warband, speak for the Great Khans to every other faction, and plant the banner where the Khans will ride next.
 # #Misfits Removed - Jackal/Viper/Gunner/Fiend descriptions removed as part of Outlaws faction overhaul
 # job-description-jackal = You are a Jackal of the Outlaws. Strike quickly, loot efficiently, and disappear before the counterattack.
 # job-description-viper = You are a Viper of the Outlaws. Use intimidation and speed to break resistance and secure the haul.
@@ -60,7 +62,8 @@ job-description-whitelegs-pain-maker = You are a White Leg Sower. Close the gap,
 # #Misfits Add - "Yuma" or Willower Elder role description
 job-description-willow-elder = You are a Willower Elder, a sagely old tribal whose wisdom guides the tribe. Mentor the young, advise the Chieftan, and lighten the Shaman's burden. You are deeply respected, but you are not a commander — the Chieftan leads.
 
-job-supervisors-great-khan = your own judgement
+job-supervisors-great-khan = the Chief Khan
+job-supervisors-chief-khan = your own judgement
 # #Misfits Add - Eighties supervisor keys
 job-supervisors-eighties = The Block
 job-supervisors-eighties-the-block = your own judgement

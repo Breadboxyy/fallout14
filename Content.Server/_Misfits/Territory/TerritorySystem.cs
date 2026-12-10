@@ -48,7 +48,17 @@ public sealed class TerritorySystem : EntitySystem
     /// <summary>
     /// The only factions that can hold ground. Everything else is a spectator.
     /// </summary>
-    public static readonly string[] MajorFactions = { "NCR", "CaesarLegion", "Enclave", "BrotherhoodOfSteel" };
+    // #Cythisiax Changed - the Tribe and the Great Khans can hold ground with their banners too
+    public static readonly string[] MajorFactions = { "NCR", "CaesarLegion", "Enclave", "BrotherhoodOfSteel", "Tribal", "GreatKhans" };
+
+    // #Cythisiax Added - factions with no home region. Their first banner becomes the anchor they chain from
+    private static readonly HashSet<string> NoHomeFactions = new() { "Enclave", "GreatKhans" };
+
+    // #Cythisiax Added - Rangers fight under the NCR banner, so their station and their people count as NCR
+    private static string? Canon(string? faction)
+    {
+        return faction == "Rangers" ? "NCR" : faction;
+    }
 
     private sealed class Region
     {
@@ -69,7 +79,8 @@ public sealed class TerritorySystem : EntitySystem
     private readonly Dictionary<(MapId Map, int Index, string Faction), int> _counts = new();
 
     // #F14 Add - the Enclave has no home region. Their first banner becomes the anchor they chain from.
-    private readonly Dictionary<MapId, int> _claveAnchor = new();
+    // #Cythisiax Changed - kept per faction now so the Great Khans get an anchor of their own
+    private readonly Dictionary<(MapId Map, string Faction), int> _anchors = new();
 
     private float _accumulator;
     private float _noticeAccumulator;
@@ -102,7 +113,7 @@ public sealed class TerritorySystem : EntitySystem
         _banners.Clear();
         _waitingBanners.Clear(); // #Cythisiax Added
         _counts.Clear();
-        _claveAnchor.Clear();
+        _anchors.Clear();
         _lastTerritoryNotice.Clear();
         _territoryNoticeSent.Clear(); // #Cythisiax Added
         _gameMapByMapId.Clear();
@@ -164,7 +175,7 @@ public sealed class TerritorySystem : EntitySystem
             return region.Owner;
 
         return TryGetConfig(map, out var config) && index >= 0 && index < config.Regions.Count
-            ? config.Regions[index].HomeOf
+            ? Canon(config.Regions[index].HomeOf) // #Cythisiax Changed
             : null;
     }
 
@@ -180,9 +191,16 @@ public sealed class TerritorySystem : EntitySystem
             return null;
 
         if (config.Regions[index].HomeOf is { } home)
-            return home;
+            return Canon(home); // #Cythisiax Changed
 
-        return _claveAnchor.TryGetValue(map, out var anchor) && anchor == index ? "Enclave" : null;
+        // #Cythisiax Changed - any faction anchored here, not just the Enclave
+        foreach (var ((anchorMap, faction), anchor) in _anchors)
+        {
+            if (anchorMap == map && anchor == index)
+                return faction;
+        }
+
+        return null;
     }
 
     public int GetCount(MapId map, int index)
@@ -255,6 +273,8 @@ public sealed class TerritorySystem : EntitySystem
             "CaesarLegion" => Loc.GetString("scout-faction-legion"),
             "BrotherhoodOfSteel" => Loc.GetString("scout-faction-brotherhood"),
             "Enclave" => Loc.GetString("scout-faction-enclave"),
+            "Tribal" => Loc.GetString("scout-faction-tribal"), // #Cythisiax Added
+            "GreatKhans" => Loc.GetString("scout-faction-khans"), // #Cythisiax Added
             _ => faction,
         };
     }
@@ -481,8 +501,9 @@ public sealed class TerritorySystem : EntitySystem
             return;
 
         // the Enclave's first banner is the base connection for everything they take after it
-        if (faction == "Enclave" && !_claveAnchor.ContainsKey(xform.MapID))
-            _claveAnchor[xform.MapID] = index;
+        // #Cythisiax Changed - same for the Great Khans
+        if (NoHomeFactions.Contains(faction) && !_anchors.ContainsKey((xform.MapID, faction)))
+            _anchors[(xform.MapID, faction)] = index;
 
         region.State = TerritoryState.Contesting;
         region.Claimant = faction;
@@ -517,8 +538,12 @@ public sealed class TerritorySystem : EntitySystem
         region.CaptureEnd = TimeSpan.Zero;
 
         // #F14 Add - losing the anchor banner means the Enclave has to start over somewhere
-        if (_claveAnchor.TryGetValue(map, out var anchor) && anchor == index)
-            _claveAnchor.Remove(map);
+        // #Cythisiax Changed - works for every faction without a home
+        foreach (var faction in NoHomeFactions)
+        {
+            if (_anchors.TryGetValue((map, faction), out var anchor) && anchor == index)
+                _anchors.Remove((map, faction));
+        }
 
         Version++;
     }
@@ -534,7 +559,7 @@ public sealed class TerritorySystem : EntitySystem
         region = new Region
         {
             Owner = config != null && index >= 0 && index < config.Regions.Count
-                ? config.Regions[index].HomeOf
+                ? Canon(config.Regions[index].HomeOf) // #Cythisiax Changed
                 : null,
         };
 
@@ -589,7 +614,7 @@ public sealed class TerritorySystem : EntitySystem
     {
         // the Enclave starts with no home, so the first banner may go anywhere
         if (HomeRegionIndex(map, faction) < 0)
-            return faction == "Enclave";
+            return NoHomeFactions.Contains(faction); // #Cythisiax Changed - Khans too
 
         var bounds = config.Regions[index].Bounds;
 
@@ -617,7 +642,8 @@ public sealed class TerritorySystem : EntitySystem
                 return i;
         }
 
-        return faction == "Enclave" && _claveAnchor.TryGetValue(map, out var anchor) ? anchor : -1;
+        // #Cythisiax Changed - every faction without a home uses its own anchor
+        return NoHomeFactions.Contains(faction) && _anchors.TryGetValue((map, faction), out var anchor) ? anchor : -1;
     }
 
     // #F14 Add - walks owned regions outward from the home or anchor
@@ -687,6 +713,10 @@ public sealed class TerritorySystem : EntitySystem
 
     private string? GetFaction(EntityUid uid)
     {
+        // #Cythisiax Added - Rangers count as NCR
+        if (_npcFaction.IsMember(uid, "Rangers"))
+            return "NCR";
+
         foreach (var faction in MajorFactions)
         {
             if (_npcFaction.IsMember(uid, faction))

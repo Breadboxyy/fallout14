@@ -29,6 +29,7 @@ scout-faction-townsfolk = Townsfolk
 scout-faction-vault = Vault
 scout-faction-tribal = Tribal
 scout-faction-eighties = 80s
+scout-faction-khans = Great Khans
 scout-map-force = {$size} {$faction} force
 scout-map-dug-in = {$faction} dug in
 scout-map-base = {$faction} at base

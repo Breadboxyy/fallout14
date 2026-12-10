@@ -246,6 +246,8 @@
   - type: Construction
     graph: DecorationFlagKhans
     node: FlagKhans
+  - type: TerritoryBanner # #Cythisiax Added - plants the Great Khans claim, they have no base so the first one anchors them like the Enclave
+    faction: GreatKhans
 
 - type: entity
   parent: N14DecorationFlagFlammable

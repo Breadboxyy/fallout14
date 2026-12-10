@@ -1170,6 +1170,15 @@
   - type: SpawnPoint
     job_id: GreatKhan
 
+# #Cythisiax Added
+- type: entity
+  parent: MisfitsSpawnPointEightiesBase
+  id: MisfitsSpawnPointChiefKhan
+  name: Chief Khan
+  components:
+  - type: SpawnPoint
+    job_id: ChiefKhan
+
 #Misfits Add: Legacy Washington BoS spawnpoint aliases kept for old map compatibility.
 - type: entity
   parent: MisfitsSpawnPointBoSHeadKnight
