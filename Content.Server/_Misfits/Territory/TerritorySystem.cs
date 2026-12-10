@@ -107,6 +107,9 @@ public sealed class TerritorySystem : EntitySystem
     private readonly Dictionary<(EntityUid, string), TimeSpan> _territoryNoticeSent = new();
     private static readonly TimeSpan TerritoryNoticeCooldown = TimeSpan.FromMinutes(5);
 
+    // #Cythisiax Added - same idea for leaving, so you also know when you are back out of someone's ground
+    private readonly Dictionary<(EntityUid, string), TimeSpan> _territoryLeaveSent = new();
+
     /// <summary>
     /// Bumped whenever a region changes state. The tacmap caches its region boxes against this.
     /// </summary>
@@ -129,6 +132,7 @@ public sealed class TerritorySystem : EntitySystem
         _anchors.Clear();
         _lastTerritoryNotice.Clear();
         _territoryNoticeSent.Clear(); // #Cythisiax Added
+        _territoryLeaveSent.Clear(); // #Cythisiax Added
         _gameMapByMapId.Clear();
         Version++;
     }
@@ -268,11 +272,21 @@ public sealed class TerritorySystem : EntitySystem
             _lastTerritoryNotice.TryGetValue(uid, out var last);
             _lastTerritoryNotice[uid] = owner;
 
+            var now = _timing.CurTime;
+
+            // #Cythisiax Added - one line when you walk back out of another faction's ground
+            if (last != null && owner != last
+                && (!_territoryLeaveSent.TryGetValue((uid, last), out var leftAt) || now >= leftAt + TerritoryNoticeCooldown))
+            {
+                _territoryLeaveSent[(uid, last)] = now;
+                _chat.DispatchServerMessage(actor.PlayerSession,
+                    Loc.GetString("territory-leave-notice", ("faction", FactionName(last))));
+            }
+
             if (owner == null || owner == last)
                 continue;
 
             // #Cythisiax Added - already warned about this faction a moment ago
-            var now = _timing.CurTime;
             if (_territoryNoticeSent.TryGetValue((uid, owner), out var sent) && now < sent + TerritoryNoticeCooldown)
                 continue;
 

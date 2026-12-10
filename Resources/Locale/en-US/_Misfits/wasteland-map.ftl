@@ -17,6 +17,8 @@ scout-report-dug-in = [Scout Report] {$faction} force has dug in at {$region}.
 scout-report-took-area = [Scout Report] {$faction} has taken control of {$region}.
 # #F14 Add - territory entry warning
 territory-enter-notice = You are entering {$faction} territory, proceed with caution.
+# #Cythisiax Added - walking back out of it
+territory-leave-notice = You have left {$faction} region.
 # #Cythisiax Added - a spare banner in a region that already has one
 territory-banner-already-here = This area already has a banner. This one won't claim anything.
 # #Cythisiax Added - banner capture circle

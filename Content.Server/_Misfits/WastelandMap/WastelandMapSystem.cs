@@ -485,7 +485,7 @@ public sealed class WastelandMapSystem : EntitySystem
             sharedAnnotations,
             overwatch,
             communications,
-            GetScoutRegionBoxes(comp, mapId, feed)); // #Cythisiax Added - area boxes on war maps
+            GetScoutRegionBoxes(comp, mapId, feed)); // #Cythisiax Added - area boxes on every map
     }
 
     // #Cythisiax Added - the big war factions that get the area boxes and the aerial photo picture
@@ -510,11 +510,11 @@ public sealed class WastelandMapSystem : EntitySystem
         return texPath;
     }
 
-    // #Cythisiax Added - only the war factions with their own tactical map get the area boxes
+    // #Cythisiax Added - the area boxes and who holds them
+    // #Cythisiax Changed - every map shows them now, not just the war factions' tactical maps, so anyone with a
+    // map can see what is going on around Wendover
     private WastelandMapRegionBox[] GetScoutRegionBoxes(WastelandMapComponent comp, MapId mapId, WastelandMapTacticalFeedKind feed)
     {
-        if (!IsWarFeed(feed))
-            return [];
 
         WastelandMapConfigPrototype? config = null;
         if (comp.MapConfigId != null)
