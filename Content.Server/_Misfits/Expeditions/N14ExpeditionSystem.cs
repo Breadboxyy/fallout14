@@ -1,5 +1,6 @@
 using System.Linq;
 using System.Numerics;
+using System.Threading.Tasks; // #Cythisiax Added
 using Content.Server.Administration;
 using Content.Server.Atmos.EntitySystems; // #Misfits Add - SetMapAtmosphere for static breathable air on expedition maps
 using Content.Server.Chat.Managers;
@@ -67,6 +68,8 @@ public sealed class N14ExpeditionSystem : EntitySystem
     [Dependency] private readonly UndergroundExpeditionMapGenerator _proceduralGen = default!;
 
     private int _expeditionSeedCounter;
+    // #Cythisiax Added - boards whose expedition map is still being built over several ticks
+    private readonly HashSet<EntityUid> _launchingBoards = new();
     private bool _enabled;
 
     // #Misfits Tweak - Throttle session-timer scanning. Warnings fire at 10-min, 5-min, 1-min, 30-sec
@@ -104,17 +107,12 @@ public sealed class N14ExpeditionSystem : EntitySystem
         var boardQuery = EntityQueryEnumerator<N14ExpeditionBoardComponent, TransformComponent>();
         while (boardQuery.MoveNext(out var uid, out var board, out var xform))
         {
-            if (board.PendingLaunchTime == null)
+            // #Cythisiax Changed - skip boards still building their map, ExecuteLaunch clears the countdown when done
+            if (board.PendingLaunchTime == null || _launchingBoards.Contains(uid))
                 continue;
 
             if (now >= board.PendingLaunchTime.Value)
-            {
                 ExecuteLaunch(uid, board, xform);
-                board.PendingLaunchTime = null;
-                board.PendingDifficulty = null;
-                Dirty(uid, board);
-                UpdateBoardUi(uid, board);
-            }
         }
 
         // --- Check active expedition session timers (multi-session) ---
@@ -392,7 +390,7 @@ public sealed class N14ExpeditionSystem : EntitySystem
             return;
 
         // Block if busy or cooling down
-        if (board.ActiveExpedition != null || board.PendingLaunchTime != null)
+        if (board.ActiveExpedition != null || board.PendingLaunchTime != null || _launchingBoards.Contains(boardUid)) // #Cythisiax Changed
             return;
 
         if (board.CooldownEnd != null && _timing.CurTime < board.CooldownEnd.Value)
@@ -424,7 +422,36 @@ public sealed class N14ExpeditionSystem : EntitySystem
     /// If another board already rolled the same map path, adds a new session to the existing
     /// expedition instead of loading a duplicate.
     /// </summary>
-    private void ExecuteLaunch(EntityUid boardUid, N14ExpeditionBoardComponent board, TransformComponent boardXform)
+    // #Cythisiax Added - runs the launch while the map builds over several ticks, then clears the countdown
+    private async void ExecuteLaunch(EntityUid boardUid, N14ExpeditionBoardComponent board, TransformComponent boardXform)
+    {
+        if (!_launchingBoards.Add(boardUid))
+            return;
+
+        try
+        {
+            await ExecuteLaunchAsync(boardUid, board, boardXform);
+        }
+        catch (Exception e)
+        {
+            Log.Error($"Failed to launch expedition: {e}");
+            if (Exists(boardUid) && !Deleted(boardUid))
+                AnnounceNearby(boardUid, board.GatherRadius, Loc.GetString("n14-expedition-launch-failed"));
+        }
+        finally
+        {
+            _launchingBoards.Remove(boardUid);
+            if (Exists(boardUid) && !Deleted(boardUid))
+            {
+                board.PendingLaunchTime = null;
+                board.PendingDifficulty = null;
+                Dirty(boardUid, board);
+                UpdateBoardUi(boardUid, board);
+            }
+        }
+    }
+
+    private async Task ExecuteLaunchAsync(EntityUid boardUid, N14ExpeditionBoardComponent board, TransformComponent boardXform)
     {
         _log.Info($"Attempting to execute expedition on Coords:{boardXform.Coordinates}");
         if (board.PendingDifficulty == null)
@@ -584,7 +611,15 @@ public sealed class N14ExpeditionSystem : EntitySystem
                     _log.Info($"Current heap: {currentHeap} Bytes");
                     _log.Info($"Tick remaining: {curRealTime}");
                     // #Misfits Fix - Capture hub positions for player spawn + exit placement
-                    hubPositions = _proceduralGen.GenerateMap(genParams, gridUid, gridEnt.Comp);
+                    hubPositions = await _proceduralGen.GenerateMapAsync(genParams, gridUid, gridEnt.Comp); // #Cythisiax Changed
+
+                    // #Cythisiax Added - the board or map can go away while the map is being built
+                    if (!Exists(boardUid) || Deleted(boardUid) || !Exists(mapUid) || Deleted(mapUid))
+                    {
+                        if (Exists(mapUid) && !Deleted(mapUid))
+                            QueueDel(mapUid);
+                        return;
+                    }
 
                     _log.Info($"Procedural dungeon done. Post-Gen statistics differences");
                     gameThreadAlloc = GC.GetAllocatedBytesForCurrentThread() - gameThreadAlloc;
@@ -698,6 +733,9 @@ public sealed class N14ExpeditionSystem : EntitySystem
         // #Misfits Fix - Per-faction spawn: each player goes to their faction's hub, not all to center
         foreach (var ent in nearby)
         {
+            if (!Exists(ent) || Deleted(ent)) // #Cythisiax Added - someone may have gone while the map was built
+                continue;
+
             EntityCoordinates dest = defaultSpawn;
             if (mapEntry.RuntimeProcedural && procFactionSpawnMap is { Count: > 1 } && procGenParams != null)
             {
