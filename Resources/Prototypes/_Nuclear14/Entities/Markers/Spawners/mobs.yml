@@ -1293,4 +1293,4 @@
   - type: ConditionalSpawner
     prototypes:
       - N14MobCentaur
-      - N14MobSuperMutantArmored
+      # #Cythisiax Removed - N14MobSuperMutantArmored, its sprite is blank so it showed up invisible
