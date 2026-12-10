@@ -30,6 +30,12 @@ public sealed partial class TerritoryBannerComponent : Component
     public string Faction = string.Empty;
 }
 
+// #Cythisiax Added - the one grey used for contested ground, on the war map and on banner circles alike
+public static class TerritoryColors
+{
+    public static readonly Color Contested = new(0.18f, 0.18f, 0.18f);
+}
+
 // #Cythisiax Added - what a capture circle is doing right now, the bar colour follows this
 [Serializable, NetSerializable]
 public enum TerritoryCaptureStatus : byte

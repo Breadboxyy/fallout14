@@ -11,6 +11,7 @@ public sealed class TerritoryCaptureOverlay : Overlay
 {
     private const float CircleFill = 0.06f;
     private const float CircleLine = 0.85f;
+    private const float ContestedFill = 0.3f;
     private const float BarWidth = 90f;
     private const float BarHeight = 9f;
     private const float BarLift = 46f;
@@ -50,8 +51,11 @@ public sealed class TerritoryCaptureOverlay : Overlay
                 if (!args.WorldAABB.Enlarged(capture.Radius).Contains(pos))
                     continue;
 
-                args.WorldHandle.DrawCircle(pos, capture.Radius, capture.Color.WithAlpha(CircleFill));
-                args.WorldHandle.DrawCircle(pos, capture.Radius, capture.Color.WithAlpha(CircleLine), filled: false);
+                // faction colour while holding, the war map's contested grey while enemies fight over it
+                var fought = capture.Status == TerritoryCaptureStatus.Paused;
+                var color = fought ? TerritoryColors.Contested : capture.Color;
+                args.WorldHandle.DrawCircle(pos, capture.Radius, color.WithAlpha(fought ? ContestedFill : CircleFill));
+                args.WorldHandle.DrawCircle(pos, capture.Radius, color.WithAlpha(CircleLine), filled: false);
                 continue;
             }
 

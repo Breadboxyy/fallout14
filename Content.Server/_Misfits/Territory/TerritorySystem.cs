@@ -81,6 +81,8 @@ public sealed class TerritorySystem : EntitySystem
         // #Cythisiax Changed - how long the faction has held the circle so far, and how long it has stood empty
         public TimeSpan Held;
         public TimeSpan Empty;
+        // #Cythisiax Added - enemies in the banner circle match the holders, so the area shows grey
+        public bool Fought;
     }
 
     private readonly Dictionary<(MapId Map, int Index), Region> _regions = new();
@@ -175,6 +177,14 @@ public sealed class TerritorySystem : EntitySystem
         return _regions.TryGetValue((map, index), out var region) ? region.State : TerritoryState.Neutral;
     }
 
+    // #Cythisiax Added - grey and striped on the war map. Either a held area with enemies in it, or a banner
+    // capture with enemies in its circle
+    public bool IsContested(MapId map, int index)
+    {
+        return _regions.TryGetValue((map, index), out var region)
+            && (region.State == TerritoryState.Contested || region.State == TerritoryState.Contesting && region.Fought);
+    }
+
     public string? GetOwner(MapId map, int index)
     {
         if (_regions.TryGetValue((map, index), out var region))
@@ -231,9 +241,10 @@ public sealed class TerritorySystem : EntitySystem
 
         return state switch
         {
-            TerritoryState.Contested => new Color(0.18f, 0.18f, 0.18f), // #Cythisiax Changed - darker grey, light grey vanished on the sand
+            TerritoryState.Contested => TerritoryColors.Contested, // #Cythisiax Changed - darker grey, light grey vanished on the sand
+            // #Cythisiax Changed - a capture being fought over shows the contested grey too
             TerritoryState.Contesting => _regions.TryGetValue((map, index), out var region)
-                ? palette.GetValueOrDefault(region.Claimant ?? string.Empty, Color.White)
+                ? region.Fought ? TerritoryColors.Contested : palette.GetValueOrDefault(region.Claimant ?? string.Empty, Color.White)
                 : Color.White,
             TerritoryState.Captured => palette.GetValueOrDefault(owner ?? string.Empty, Color.White),
             _ => Color.Transparent,
@@ -457,6 +468,14 @@ public sealed class TerritorySystem : EntitySystem
 
             region.Empty = friends == 0 ? region.Empty + HoldStep : TimeSpan.Zero;
 
+            // #Cythisiax Added - flip the map area grey while the circle is being fought over
+            var fought = status == TerritoryCaptureStatus.Paused;
+            if (fought != region.Fought)
+            {
+                region.Fought = fought;
+                Version++;
+            }
+
             if (!TryGetConfig(map, out var config) || index >= config.Regions.Count)
                 continue;
 
@@ -479,6 +498,7 @@ public sealed class TerritorySystem : EntitySystem
                 region.State = TerritoryState.Captured;
                 region.Held = TimeSpan.Zero;
                 region.Empty = TimeSpan.Zero;
+                region.Fought = false;
                 RemComp<TerritoryCaptureComponent>(region.Banner);
                 TellFaction(faction, Loc.GetString("territory-radio-captured", ("faction", FactionName(faction)), ("area", areaName)));
                 Version++;
@@ -651,6 +671,7 @@ public sealed class TerritorySystem : EntitySystem
         region.Banner = EntityUid.Invalid;
         region.Held = TimeSpan.Zero; // #Cythisiax Changed
         region.Empty = TimeSpan.Zero;
+        region.Fought = false;
 
         // #F14 Add - losing the anchor banner means the Enclave has to start over somewhere
         // #Cythisiax Changed - works for every faction without a home
