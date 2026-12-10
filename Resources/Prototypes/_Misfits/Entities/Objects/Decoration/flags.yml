@@ -10,6 +10,8 @@
   - type: Construction
     graph: MisfitsFlagTribe
     node: FlagTribe
+  - type: TerritoryBanner # #Cythisiax Added - plants the Tribe claim on a region
+    faction: Tribal
 
 - type: entity
   parent: N14DecorationFlagFlammable

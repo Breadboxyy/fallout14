@@ -92,6 +92,71 @@
   items:
     -  MisfitsClothingOuterKhansBattlecoatBlack
 
+# #Misfits Add - cut Khan gear restored to the loadout menu.
+- type: loadout
+  id: MisfitsLoadoutOuterKhansArmoredJacket
+  category: Outer
+  cost: 4
+  # #Misfits Add - paint colour choice in the lobby
+  customColorTint: true
+  exclusive: true
+  requirements:
+    - !type:CharacterItemGroupRequirement
+      group: N14LoadoutOuter
+    - !type:CharacterDepartmentRequirement
+      departments:
+        - GreatKhans
+  items:
+    - MisfitsClothingOuterKhansArmoredJacket
+
+- type: loadout
+  id: MisfitsLoadoutOuterKhansArmoredVest
+  category: Outer
+  cost: 4
+  # #Misfits Add - paint colour choice in the lobby
+  customColorTint: true
+  exclusive: true
+  requirements:
+    - !type:CharacterItemGroupRequirement
+      group: N14LoadoutOuter
+    - !type:CharacterDepartmentRequirement
+      departments:
+        - GreatKhans
+  items:
+    - MisfitsClothingOuterKhansArmoredVest
+
+- type: loadout
+  id: MisfitsLoadoutOuterKhansBattlecoatRed
+  category: Outer
+  cost: 6
+  # #Misfits Add - paint colour choice in the lobby
+  customColorTint: true
+  exclusive: true
+  requirements:
+    - !type:CharacterItemGroupRequirement
+      group: N14LoadoutOuter
+    - !type:CharacterDepartmentRequirement
+      departments:
+        - GreatKhans
+  items:
+    - MisfitsClothingOuterKhansBattlecoatRed
+
+- type: loadout
+  id: MisfitsLoadoutOuterKhanbatCombatArmor
+  category: Outer
+  cost: 6
+  # #Misfits Add - paint colour choice in the lobby
+  customColorTint: true
+  exclusive: true
+  requirements:
+    - !type:CharacterItemGroupRequirement
+      group: N14LoadoutOuter
+    - !type:CharacterDepartmentRequirement
+      departments:
+        - GreatKhans
+  items:
+    - N14ClothingOuterKhanbatCombatArmor
+
 
 # Uniforms
 - type: loadout

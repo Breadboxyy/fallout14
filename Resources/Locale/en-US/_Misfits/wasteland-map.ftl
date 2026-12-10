@@ -17,6 +17,22 @@ scout-report-dug-in = [Scout Report] {$faction} force has dug in at {$region}.
 scout-report-took-area = [Scout Report] {$faction} has taken control of {$region}.
 # #F14 Add - territory entry warning
 territory-enter-notice = You are entering {$faction} territory, proceed with caution.
+# #Cythisiax Added - a spare banner in a region that already has one
+territory-banner-already-here = This area already has a banner. This one won't claim anything.
+# #Cythisiax Added - banner capture circle
+territory-banner-no-area = This spot isn't part of any area. This banner won't claim anything.
+territory-banner-base = This is the {$faction} base. Bases can't be taken.
+territory-banner-own = Your faction already holds this area.
+territory-banner-held = {$faction} holds this area. Break their banner first.
+territory-banner-not-touching = This area has to touch ground {$faction} already holds.
+territory-capture-started = Hold this ground. {$needed} {$faction} inside the circle for {$minutes} minutes.
+territory-capture-abandoned = Nobody held this banner. It no longer claims anything.
+territory-capture-bar = {$count} / {$needed} {$faction}
+territory-capture-bar-paused = {$count} / {$needed} {$faction}, enemies in the circle
+territory-radio-started = [Territory] A {$faction} banner is going up at {$area}. Get 3 people inside its circle.
+territory-radio-captured = [Territory] {$faction} took {$area}.
+territory-radio-broken = [Territory] Our banner at {$area} was broken.
+territory-radio-abandoned = [Territory] Our banner at {$area} was left empty and gave up.
 scout-size-large = Large
 scout-size-medium = Medium
 scout-size-small = Small
@@ -29,6 +45,7 @@ scout-faction-townsfolk = Townsfolk
 scout-faction-vault = Vault
 scout-faction-tribal = Tribal
 scout-faction-eighties = 80s
+scout-faction-khans = Great Khans
 scout-map-force = {$size} {$faction} force
 scout-map-dug-in = {$faction} dug in
 scout-map-base = {$faction} at base

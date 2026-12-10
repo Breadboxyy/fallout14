@@ -532,7 +532,8 @@ public sealed class WastelandMapSystem : EntitySystem
             var region = config.Regions[i];
             var color = _territory.GetColor(mapId, i, config.FactionColors);
             boxes[i] = new WastelandMapRegionBox(region.Name, region.Bounds.Left, region.Bounds.Bottom,
-                region.Bounds.Right, region.Bounds.Top, region.HomeOf != null, color);
+                region.Bounds.Right, region.Bounds.Top, region.HomeOf != null, color,
+                _territory.IsContested(mapId, i)); // #Cythisiax Changed - also grey while a banner circle is fought over
         }
 
         _scoutRegionBoxes[(config.ID, mapId)] = (_territory.Version, boxes);

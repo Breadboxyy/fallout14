@@ -9,3 +9,12 @@
     state: Khans_ID
   - type: PresetIdCard
     job: GreatKhan
+
+# #Cythisiax Added - Chief Khan ID
+- type: entity
+  parent: MisfitsKhansIDCard
+  id: MisfitsKhansChiefIDCard
+  name: Chief Khan ID tattoo card
+  components:
+  - type: PresetIdCard
+    job: ChiefKhan

@@ -124,9 +124,19 @@
     - type: loadout
       id: MisfitsLoadoutOuterArmorKitShoulder
     - type: loadout
-      id: MisfitsClothingOuterKhansVest
+      id: MisfitsLoadoutOuterKhansJacket
+    - type: loadout
+      id: MisfitsLoadoutOuterKhansVest
+    - type: loadout
+      id: MisfitsLoadoutOuterKhansArmoredJacket
+    - type: loadout
+      id: MisfitsLoadoutOuterKhansArmoredVest
+    - type: loadout
+      id: MisfitsLoadoutOuterKhansBattlecoatRed
     - type: loadout
       id: MisfitsLoadoutOuterKhansBattlecoatBlack
+    - type: loadout
+      id: MisfitsLoadoutOuterKhanbatCombatArmor
     - type: loadout
       id: MisfitsLoadoutOuterCombatTalon
     - type: loadout

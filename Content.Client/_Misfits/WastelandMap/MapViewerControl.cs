@@ -365,7 +365,9 @@ public sealed class MapViewerControl : Control
             }
 
             // #Cythisiax Added - maps with no land picture still show who holds an area
-            if (region.OwnerColor.A > 0)
+            if (region.Contested)
+                DrawContested(handle, box);
+            else if (region.OwnerColor.A > 0)
                 handle.DrawRect(box, region.OwnerColor.WithAlpha(0.25f));
 
             var textSize = handle.GetDimensions(_blipLabelFont, region.Name, 1f);
@@ -390,6 +392,13 @@ public sealed class MapViewerControl : Control
         foreach (var (region, topLeft, bottomRight) in _regionShapes.Fills)
         {
             var box = _regions[region];
+            // #Cythisiax Added - contested ground is dark with diagonal stripes so it stands out
+            if (box.Contested)
+            {
+                DrawContested(handle, new UIBox2(origin + topLeft * size, origin + bottomRight * size));
+                continue;
+            }
+
             var fill = box.OwnerColor.A > 0 ? box.OwnerColor.WithAlpha(0.25f)
                 : box.IsBase ? new Color(1f, 0.85f, 0.3f, 0.12f) : default;
             if (fill.A > 0)
@@ -425,8 +434,35 @@ public sealed class MapViewerControl : Control
             handle.DrawRect(UIBox2.FromDimensions(textPos - new Vector2(2f, 1f), textSize + new Vector2(4f, 2f)),
                 new Color(0f, 0f, 0f, 0.55f));
             handle.DrawString(_blipLabelFont, textPos, region.Name,
-                region.OwnerColor.A > 0 ? region.OwnerColor.WithAlpha(1f)
+                region.Contested ? new Color(0.8f, 0.8f, 0.8f) // #Cythisiax Added - dark grey text would vanish
+                : region.OwnerColor.A > 0 ? region.OwnerColor.WithAlpha(1f)
                 : region.IsBase ? new Color(1f, 0.85f, 0.3f) : new Color(0.9f, 0.9f, 0.9f));
+        }
+    }
+
+    // #Cythisiax Added - a dark wash with / / / stripes. The stripes line up across the whole screen,
+    // so an area built from many small boxes still looks like one striped patch
+    private static readonly Color ContestedFill = new(0.1f, 0.1f, 0.1f, 0.4f);
+    private static readonly Color ContestedStripe = new(0.08f, 0.08f, 0.08f, 0.85f);
+    private const float ContestedStripeGap = 9f;
+
+    private static void DrawContested(DrawingHandleScreen handle, UIBox2 box)
+    {
+        handle.DrawRect(box, ContestedFill);
+
+        // each stripe is the line x + y = c, cut to fit inside the box
+        var start = MathF.Ceiling((box.Left + box.Top) / ContestedStripeGap) * ContestedStripeGap;
+        for (var c = start; c <= box.Right + box.Bottom; c += ContestedStripeGap)
+        {
+            var x1 = MathF.Max(box.Left, c - box.Bottom);
+            var x2 = MathF.Min(box.Right, c - box.Top);
+            if (x2 <= x1)
+                continue;
+
+            var a = new Vector2(x1, c - x1);
+            var b = new Vector2(x2, c - x2);
+            handle.DrawLine(a, b, ContestedStripe);
+            handle.DrawLine(a + new Vector2(1f, 0f), b + new Vector2(1f, 0f), ContestedStripe);
         }
     }
 
