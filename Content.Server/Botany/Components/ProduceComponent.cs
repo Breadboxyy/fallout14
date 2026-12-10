@@ -5,7 +5,8 @@ using Content.Shared.Botany.Components;
 namespace Content.Server.Botany.Components;
 
 [RegisterComponent]
-[Access(typeof(BotanySystem))]
+// #Cythisiax Changed - bunkers turn mutated produce back to normal when they load
+[Access(typeof(BotanySystem), typeof(Content.Server._f14.Bunkers.PersonalBunkerSystem))]
 public sealed partial class ProduceComponent : SharedProduceComponent
 {
     [DataField("targetSolution")] public string SolutionName { get; set; } = "food";

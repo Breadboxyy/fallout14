@@ -112,6 +112,7 @@ public sealed partial class PersonalBunkerSystem : EntitySystem
     {
         base.Initialize();
         SubscribeLocalEvent<PlayerSpawnCompleteEvent>(OnSpawn);
+        InitializeBlacklist(); // #Cythisiax Added - items bunkers won't keep
         SubscribeLocalEvent<MobStateChangedEvent>(OnMobStateChanged);
         SubscribeLocalEvent<PlayerDetachedEvent>(OnPlayerDetached);
         _players.PlayerStatusChanged += OnPlayerStatusChanged;
@@ -327,8 +328,9 @@ public sealed partial class PersonalBunkerSystem : EntitySystem
                 // back fully working next round. This also only walks the room instead of the whole game
                 var loaded = new List<EntityUid>();
                 CollectRoomEntities(grid, loaded, skipLiving: true);
+                ScrubLoaded(loaded); // #Cythisiax Added - wipe banned items older saves still have
                 foreach (var item in loaded)
-                    _displays.Decommission(item);
+                    if (!TerminatingOrDeleted(item)) _displays.Decommission(item);
                 var air = new GasMixture(Atmospherics.CellVolume) { Temperature = Atmospherics.T20C };
                 air.AdjustMoles(Gas.Oxygen, Atmospherics.OxygenMolesStandard);
                 air.AdjustMoles(Gas.Nitrogen, Atmospherics.NitrogenMolesStandard);
@@ -572,6 +574,8 @@ public sealed partial class PersonalBunkerSystem : EntitySystem
     private void FilterSave(Entity<MetaDataComponent> ent, ref bool serializable)
     {
         if (_savingGrid is {} grid && !IsRoomBelonging(ent, grid)) serializable = false;
+        // #Cythisiax Added - banned items and whatever is inside them are left out of the save
+        else if (_savingGrid is {} saving && BannedOrInsideBanned(ent, saving)) serializable = false;
     }
 
     private string Folder => Path.Combine(_resources.UserData.RootDir ?? throw new IOException("Server storage unavailable."), "f14_bunkers");

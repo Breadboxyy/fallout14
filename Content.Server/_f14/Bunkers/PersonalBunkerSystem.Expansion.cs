@@ -623,8 +623,9 @@ public sealed partial class PersonalBunkerSystem
 
                 var loaded = new List<EntityUid>();
                 CollectRoomEntities(floor.Grid, loaded, skipLiving: true);
+                ScrubLoaded(loaded); // #Cythisiax Added - wipe banned items older saves still have
                 foreach (var item in loaded)
-                    _displays.Decommission(item);
+                    if (!TerminatingOrDeleted(item)) _displays.Decommission(item);
 
                 room.Floors[depth] = floor;
             }
