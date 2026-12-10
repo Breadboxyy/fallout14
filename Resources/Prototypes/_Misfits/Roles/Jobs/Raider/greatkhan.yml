@@ -39,7 +39,10 @@
   name: job-name-chief-khan
   description: job-description-chief-khan
   playTimeTracker: ChiefKhan
-  whitelisted: false
+  # #Cythisiax Changed - whitelist only now. Khans Representatives on Discord get it on their own, everyone else
+  # asks in #apply-for-whitelist. Having the whitelist skips the 10 hour wait, like other faction leaders
+  whitelisted: true
+  jobWhitelistBypassesRoleTimers: true
   requirements:
   - !type:CharacterSpeciesRequirement
     species:
