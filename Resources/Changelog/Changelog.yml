@@ -13590,3 +13590,36 @@ Entries:
   id: 6617
   time: '2026-12-09T18:27:53.0000000+00:00'
   url: https://github.com/fallout14/fallout14/pull/15
+- author: cythisiax
+  changes:
+    - type: Add
+      message: Your first bunker now costs 5,000 caps, taken from your wallet
+    - type: Add
+      message: >-
+        Bunkers have a terminal in the first room. Expand Rooms lets you fly
+        around your bunker and click a glowing spot to add a room, up to 5 rooms
+        for 10,000, 15,000, 20,000 and 25,000 caps
+    - type: Add
+      message: >-
+        Bunkers can get an upstairs and a downstairs for 20,000 caps each. You
+        pick the tile and choose a ladder or stairs to reach it
+    - type: Add
+      message: >-
+        Rooms and floors can be removed for caps back. Full price within 5
+        minutes of buying, half after that. The room has to be empty and only
+        rooms on the edge can come off
+    - type: Add
+      message: >-
+        Animals and bodies you bring into your bunker are now kept, up to 10.
+        Anything a player is in is never kept
+    - type: Tweak
+      message: >-
+        Guns and armor on bodies in a bunker become displays like everything
+        else
+    - type: Fix
+      message: >-
+        Bunkers save and check who is inside much more cheaply, so big bunkers
+        no longer cause hitches for everyone
+  id: 6618
+  time: '2026-12-10T00:11:27.0000000+00:00'
+  url: https://github.com/fallout14/fallout14/pull/22
