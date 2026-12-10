@@ -1,0 +1,361 @@
+- type: constructionGraph
+  id: F14WeaponPlaque
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: finished
+      steps:
+      - material: WoodPlank
+        amount: 2
+        doAfter: 2
+  - node: finished
+    entity: F14WeaponPlaque
+    edges:
+    - to: start
+      conditions:
+      - !type:ContainerEmpty
+        container: weapon
+      steps:
+      - tool: Screwing
+        doAfter: 2
+      completed:
+      - !type:SpawnPrototype
+        prototype: MaterialWoodPlank1
+        amount: 2
+      - !type:DeleteEntity {}
+
+- type: constructionGraph
+  id: F14BunkerWallLight
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: finished
+      steps:
+      - material: Steel
+        amount: 2
+        doAfter: 2
+  - node: finished
+    entity: F14BunkerWallLight
+    edges:
+    - to: start
+      conditions:
+      - !type:ContainerEmpty
+        container: light_bulb
+      steps:
+      - tool: Screwing
+        doAfter: 2
+      completed:
+      - !type:SpawnPrototype
+        prototype: SheetSteel1
+        amount: 2
+      - !type:DeleteEntity {}
+
+- type: constructionGraph
+  id: F14CarpetRed
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: finished
+      steps:
+      - material: Cloth
+        amount: 2
+        doAfter: 2
+  - node: finished
+    entity: F14CarpetRed
+
+- type: constructionGraph
+  id: F14CarpetBlack
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: finished
+      steps:
+      - material: Cloth
+        amount: 2
+        doAfter: 2
+  - node: finished
+    entity: F14CarpetBlack
+
+- type: constructionGraph
+  id: F14CarpetBlue
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: finished
+      steps:
+      - material: Cloth
+        amount: 2
+        doAfter: 2
+  - node: finished
+    entity: F14CarpetBlue
+
+- type: constructionGraph
+  id: F14CarpetGreen
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: finished
+      steps:
+      - material: Cloth
+        amount: 2
+        doAfter: 2
+  - node: finished
+    entity: F14CarpetGreen
+
+- type: constructionGraph
+  id: F14CarpetOrange
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: finished
+      steps:
+      - material: Cloth
+        amount: 2
+        doAfter: 2
+  - node: finished
+    entity: F14CarpetOrange
+
+- type: constructionGraph
+  id: F14CarpetSkyBlue
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: finished
+      steps:
+      - material: Cloth
+        amount: 2
+        doAfter: 2
+  - node: finished
+    entity: F14CarpetSkyBlue
+
+- type: constructionGraph
+  id: F14CarpetPurple
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: finished
+      steps:
+      - material: Cloth
+        amount: 2
+        doAfter: 2
+  - node: finished
+    entity: F14CarpetPurple
+
+- type: constructionGraph
+  id: F14CarpetPink
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: finished
+      steps:
+      - material: Cloth
+        amount: 2
+        doAfter: 2
+  - node: finished
+    entity: F14CarpetPink
+
+- type: constructionGraph
+  id: F14CarpetCyan
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: finished
+      steps:
+      - material: Cloth
+        amount: 2
+        doAfter: 2
+  - node: finished
+    entity: F14CarpetCyan
+
+- type: constructionGraph
+  id: F14CarpetWhite
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: finished
+      steps:
+      - material: Cloth
+        amount: 2
+        doAfter: 2
+  - node: finished
+    entity: F14CarpetWhite
+
+- type: constructionGraph
+  id: F14LightTubeWhite
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: finished
+      steps:
+      - material: Glass
+        amount: 2
+        doAfter: 2
+  - node: finished
+    entity: F14LightTubeWhite
+
+- type: constructionGraph
+  id: F14LightTubeWarmWhite
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: finished
+      steps:
+      - material: Glass
+        amount: 2
+        doAfter: 2
+  - node: finished
+    entity: F14LightTubeWarmWhite
+
+- type: constructionGraph
+  id: F14LightTubeRed
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: finished
+      steps:
+      - material: Glass
+        amount: 2
+        doAfter: 2
+  - node: finished
+    entity: F14LightTubeRed
+
+- type: constructionGraph
+  id: F14LightTubeOrange
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: finished
+      steps:
+      - material: Glass
+        amount: 2
+        doAfter: 2
+  - node: finished
+    entity: F14LightTubeOrange
+
+- type: constructionGraph
+  id: F14LightTubeYellow
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: finished
+      steps:
+      - material: Glass
+        amount: 2
+        doAfter: 2
+  - node: finished
+    entity: F14LightTubeYellow
+
+- type: constructionGraph
+  id: F14LightTubeGreen
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: finished
+      steps:
+      - material: Glass
+        amount: 2
+        doAfter: 2
+  - node: finished
+    entity: F14LightTubeGreen
+
+- type: constructionGraph
+  id: F14LightTubeCyan
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: finished
+      steps:
+      - material: Glass
+        amount: 2
+        doAfter: 2
+  - node: finished
+    entity: F14LightTubeCyan
+
+- type: constructionGraph
+  id: F14LightTubeSkyBlue
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: finished
+      steps:
+      - material: Glass
+        amount: 2
+        doAfter: 2
+  - node: finished
+    entity: F14LightTubeSkyBlue
+
+- type: constructionGraph
+  id: F14LightTubeBlue
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: finished
+      steps:
+      - material: Glass
+        amount: 2
+        doAfter: 2
+  - node: finished
+    entity: F14LightTubeBlue
+
+- type: constructionGraph
+  id: F14LightTubePurple
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: finished
+      steps:
+      - material: Glass
+        amount: 2
+        doAfter: 2
+  - node: finished
+    entity: F14LightTubePurple
+
+- type: constructionGraph
+  id: F14LightTubePink
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: finished
+      steps:
+      - material: Glass
+        amount: 2
+        doAfter: 2
+  - node: finished
+    entity: F14LightTubePink
+
+- type: constructionGraph
+  id: F14LightTubeBlacklight
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: finished
+      steps:
+      - material: Glass
+        amount: 2
+        doAfter: 2
+  - node: finished
+    entity: F14LightTubeBlacklight

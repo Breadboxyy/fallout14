@@ -1,5 +1,7 @@
 using System.Collections.Generic;
 using Content.Server.Atmos.EntitySystems;
+using Content.Server.Destructible; // #Cythisiax Added
+using Content.Server.Destructible.Thresholds.Triggers; // #Cythisiax Added
 using Content.Shared._Misfits.TribalHunt;
 using Content.Shared.Maps;
 using Content.Shared.Mobs;
@@ -191,6 +193,29 @@ public sealed partial class LegendaryCreatureSpawnerSystem : EntitySystem
         ScaleThreshold(creature, MobState.SoftCritical, thresholds);
         ScaleThreshold(creature, MobState.Critical, thresholds);
         ScaleThreshold(creature, MobState.Dead, thresholds);
+        ScaleDestructible(creature); // #Cythisiax Added
+    }
+
+    // #Cythisiax Added - every mob blows apart after 1000 blunt (and burns to ash after 1500 heat). A legendary
+    // deathclaw has 3 times the health so it only dies at 1500, which meant clubs and fists blew it up before it
+    // died. No body, no leather and the hunt failed. Raise those limits by the same amount as the health
+    private void ScaleDestructible(EntityUid creature)
+    {
+        if (!TryComp<DestructibleComponent>(creature, out var destructible))
+            return;
+
+        foreach (var threshold in destructible.Thresholds)
+        {
+            threshold.Trigger = threshold.Trigger switch
+            {
+                DamageTypeTrigger type => new DamageTypeTrigger
+                    { DamageType = type.DamageType, Damage = type.Damage * LegendaryHealthMultiplier },
+                DamageGroupTrigger group => new DamageGroupTrigger
+                    { DamageGroup = group.DamageGroup, Damage = group.Damage * LegendaryHealthMultiplier },
+                DamageTrigger total => new DamageTrigger { Damage = total.Damage * LegendaryHealthMultiplier },
+                var other => other,
+            };
+        }
     }
 
     private void ScaleThreshold(EntityUid creature, MobState state, MobThresholdsComponent thresholds)

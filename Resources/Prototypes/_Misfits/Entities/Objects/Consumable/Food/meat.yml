@@ -274,3 +274,65 @@
           Quantity: 90
         - ReagentId: Protein
           Quantity: 45
+
+- type: entity
+  parent: MisfitsFoodBase
+  id: MisfitsFoodPeamealBacon
+  name: peameal bacon
+  description: How the hell is this bacon?
+  components:
+  - type: Item
+    size: Small
+  - type: Sprite
+    sprite: _Misfits/Objects/Consumable/Food/canadian.rsi
+    state: peameal
+  - type: SliceableFood
+    count: 4
+    slice: MisfitsFoodPeamealBaconSlice
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 30
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 12
+        - ReagentId: Protein
+          Quantity: 12
+        - ReagentId: TableSalt
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - peameal
+    - meaty
+  - type: Tag
+    tags:
+    - Meat
+
+- type: entity
+  parent: MisfitsFoodSmallBase
+  id: MisfitsFoodPeamealBaconSlice
+  name: slice of peameal bacon
+  description: Eh, now you kind of see it.
+  components:
+  - type: Sprite
+    sprite: _Misfits/Objects/Consumable/Food/canadian.rsi
+    state: peameal-slice
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 8
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 3
+        - ReagentId: Protein
+          Quantity: 3
+        - ReagentId: TableSalt
+          Quantity: 0.5
+  - type: FlavorProfile
+    flavors:
+    - peameal
+    - meaty
+  - type: Tag
+    tags:
+    - Meat
+    - Slice

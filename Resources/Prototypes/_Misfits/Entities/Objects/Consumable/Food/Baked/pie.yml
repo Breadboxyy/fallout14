@@ -20,3 +20,121 @@
               Quantity: 15
             - ReagentId: Theobromine
               Quantity: 2
+
+- type: entity
+  parent: N14CookedFoodPieBase
+  id: MisfitsFoodTourtiere
+  name: tourtiere
+  description: Looks like Christmas came early!
+  components:
+  - type: Sprite
+    sprite: _Misfits/Objects/Consumable/Food/canadian.rsi
+    state: tourtiere
+  - type: SliceableFood
+    count: 4
+    slice: MisfitsFoodTourtiereSlice
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 40
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 20
+        - ReagentId: Protein
+          Quantity: 10
+        - ReagentId: Vitamin
+          Quantity: 5
+  - type: FlavorProfile
+    flavors:
+    - tourtiere
+    - meaty
+  - type: Tag
+    tags:
+    - Meat
+    - Pie
+
+- type: entity
+  parent: N14CookedFoodPieSliceBase
+  id: MisfitsFoodTourtiereSlice
+  name: slice of tourtiere
+  description: A wedge of spiced meat pie.
+  components:
+  - type: Sprite
+    sprite: _Misfits/Objects/Consumable/Food/canadian.rsi
+    state: tourtiere-slice
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 5
+        - ReagentId: Protein
+          Quantity: 2.5
+        - ReagentId: Vitamin
+          Quantity: 1.25
+  - type: FlavorProfile
+    flavors:
+    - tourtiere
+    - meaty
+  - type: Tag
+    tags:
+    - Meat
+    - Pie
+    - Slice
+
+- type: entity
+  parent: N14CookedFoodPieBase
+  id: MisfitsFoodButterTarts
+  name: tin of butter tarts
+  description: A tin of gooey little tarts.
+  components:
+  - type: Sprite
+    sprite: _Misfits/Objects/Consumable/Food/canadian.rsi
+    state: buttertarts
+  - type: SliceableFood
+    count: 4
+    slice: MisfitsFoodButterTart
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 32
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 16
+        - ReagentId: Sugar
+          Quantity: 8
+        - ReagentId: MapleSyrup
+          Quantity: 4
+  - type: FlavorProfile
+    flavors:
+    - buttertart
+    - sweet
+  - type: Tag
+    tags:
+    - Pie
+
+- type: entity
+  parent: N14CookedFoodBakedBase
+  id: MisfitsFoodButterTart
+  name: butter tart
+  description: Its going to drip on your shirt, get over it.
+  components:
+  - type: Sprite
+    sprite: _Misfits/Objects/Consumable/Food/canadian.rsi
+    state: buttertart
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 8
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: Sugar
+          Quantity: 2
+        - ReagentId: MapleSyrup
+          Quantity: 1
+  - type: FlavorProfile
+    flavors:
+    - buttertart
+    - sweet

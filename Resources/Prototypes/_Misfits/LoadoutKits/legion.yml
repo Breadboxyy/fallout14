@@ -18,14 +18,14 @@
     CaesarLegionOptio: 7
     CaesarLegionCenturion: 8
     CaesarLegionLegate: 9
-    CaesarLegionExplorer: 1
-    CaesarLegionHoundmaster: 1
+    CaesarLegionExplorer: 2
+    CaesarLegionHoundmaster: 2
     CaesarLegionSpeculatore: 1
     CaesarLegionFrumentarii: 1
     CaesarLegionAuxilia: 1
     CaesarLegionTempleGuard: 2
     CaesarLegionAcolyteOfMars: 1
-    CaesarLegionPriestessOfMars: 2
+    CaesarLegionPriestessOfMars: 3
   parent: Default # #Cythisiax Edited - slots come from the Default kit
   sections:
   # everything every Legion role spawns with
@@ -129,7 +129,6 @@
     - { id: MisfitsOptioShoes, slot: Boots, tier: 7 }
     - { id: N14WeaponRifle762Marksman, slot: Primary, tier: 8 }
     - { id: N14WeaponRifleM1GarandRepublicsDemise, slot: Primary, tier: 8 }
-    - { id: N14WeaponThermospear, slot: Primary, tier: 8 }
     # #Cythisiax Fixed - the old Centurion vanquisher kit had the thermospear and the 5.56 carbine together
     - { id: N14WeaponThermospear, slot: Secondary, tier: 8 }
     - { id: N14WeaponRifle556Carbine, slot: Primary, tier: 8 }

@@ -1,0 +1,56 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "fallout14",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "states": [
+        {
+            "name": "poutine"
+        },
+        {
+            "name": "tourtiere"
+        },
+        {
+            "name": "tourtiere-slice"
+        },
+        {
+            "name": "gingerbeef"
+        },
+        {
+            "name": "buttertarts"
+        },
+        {
+            "name": "buttertart"
+        },
+        {
+            "name": "beavertail"
+        },
+        {
+            "name": "nanaimo-tray"
+        },
+        {
+            "name": "nanaimo-bar"
+        },
+        {
+            "name": "windsor"
+        },
+        {
+            "name": "windsor-slice"
+        },
+        {
+            "name": "californiaroll"
+        },
+        {
+            "name": "cinnamonbun"
+        },
+        {
+            "name": "peameal"
+        },
+        {
+            "name": "peameal-slice"
+        }
+    ]
+}

@@ -42,9 +42,17 @@ public sealed class IgnitionSourceSystem : EntitySystem
         ent.Comp.Ignited = ignited;
     }
 
+    // #Cythisiax Changed - the air only reads this heat on its own updates, so pushing it every game tick was mostly wasted
+    private float _accumulator;
+
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
+
+        _accumulator += frameTime;
+        if (_accumulator < _atmosphere.AtmosTime)
+            return;
+        _accumulator = 0f;
 
         var query = EntityQueryEnumerator<IgnitionSourceComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out var comp, out var xform))

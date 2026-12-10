@@ -99,6 +99,8 @@
   - type: Construction # Forge-Change
     graph: DecorationFlagNCR
     node: FlagNCR
+  - type: TerritoryBanner # #F14 Add - plants the NCR claim on a region
+    faction: NCR
 
 - type: entity
   parent: N14DecorationFlagFlammable
@@ -164,6 +166,8 @@
   - type: Construction
     graph: DecorationFlagEnclave
     node: FlagEnclave
+  - type: TerritoryBanner # #F14 Add - plants the Enclave claim on a region
+    faction: Enclave
 
 - type: entity
   parent: N14DecorationFlagFlammable
@@ -242,6 +246,8 @@
   - type: Construction
     graph: DecorationFlagKhans
     node: FlagKhans
+  - type: TerritoryBanner # #Cythisiax Added - plants the Great Khans claim, they have no base so the first one anchors them like the Enclave
+    faction: GreatKhans
 
 - type: entity
   parent: N14DecorationFlagFlammable

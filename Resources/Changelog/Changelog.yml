@@ -13509,3 +13509,203 @@ Entries:
   id: 6615
   time: '2026-12-05T07:34:16.0000000+00:00'
   url: https://github.com/fallout14/fallout14/pull/26
+- author: cythisiax
+  changes:
+    - type: Add
+      message: >-
+        Personal bunkers. A bunker hatch now offers cryo or your own room that
+        is saved between rounds
+    - type: Add
+      message: You can ask to visit someone's bunker, and only the owner can let you in
+    - type: Add
+      message: >-
+        Bunker computers with public chat, direct messages, a map and a password
+        lock
+    - type: Add
+      message: >-
+        Mannequins to show off armor, plus colored carpets and colored light
+        tubes
+    - type: Add
+      message: Holotape video games
+    - type: Add
+      message: Wooden roofs you can build
+    - type: Add
+      message: >-
+        New expedition buildings. Experiment, Haunted, Lava Brig, Mineshaft and
+        Snowy Labs
+    - type: Add
+      message: >-
+        Faction territory. NCR, Legion, Brotherhood and Enclave plant their flag
+        to claim a region, and each region shows its owner's color on the tacmap
+    - type: Tweak
+      message: >-
+        Raiding another big faction now needs you to hold the region next to
+        their base and turn their base grey first
+    - type: Tweak
+      message: >-
+        The tacmap shows every group of 3 or more from the other big factions,
+        not only ones you are fighting
+    - type: Tweak
+      message: >-
+        Protectron Police, Builder and Firefighter models are open to anyone who
+        can play a Protectron
+    - type: Tweak
+      message: Junk piles can give extra loot
+    - type: Tweak
+      message: Curtains no longer come with a lock and key
+    - type: Tweak
+      message: More furniture shows up in the build menu, including showers
+    - type: Tweak
+      message: Walking through puddles leaves footprints
+    - type: Fix
+      message: Rounds now end on their own when the time limit is reached
+  id: 6616
+  time: '2026-12-09T16:07:49.0000000+00:00'
+  url: https://github.com/fallout14/fallout14/pull/4
+- author: cythisiax
+  changes:
+    - type: Add
+      message: >-
+        Hovering a loadout item now shows its stats. Armor shows what it blocks,
+        guns show fire rate, rounds held and damage per shot, and melee weapons
+        show hit damage and swing speed
+    - type: Fix
+      message: >-
+        Legendary deathclaws no longer blow apart when killed with clubs or
+        fists, so you get the body, the leather and the hunt win
+    - type: Fix
+      message: >-
+        The Pip-Boy map program is back. Adding the radio had pushed it out of
+        the Pip-Boy's program space
+    - type: Fix
+      message: Picking the Pip-Boy radio program now opens the jukebox
+    - type: Fix
+      message: >-
+        Clicking a flying vertibird you are strapped into, like to unload a
+        crate, opens its panel instead of throwing you out to fall to your death
+    - type: Fix
+      message: >-
+        Any vault Pip-Boy now counts for the Corporate Espionage trader
+        contract, not only the plain one
+  id: 6617
+  time: '2026-12-09T18:27:53.0000000+00:00'
+  url: https://github.com/fallout14/fallout14/pull/15
+- author: cythisiax
+  changes:
+    - type: Add
+      message: Your first bunker now costs 5,000 caps, taken from your wallet
+    - type: Add
+      message: >-
+        Bunkers have a terminal in the first room. Expand Rooms lets you fly
+        around your bunker and click a glowing spot to add a room, up to 5 rooms
+        for 10,000, 15,000, 20,000 and 25,000 caps
+    - type: Add
+      message: >-
+        Bunkers can get an upstairs and a downstairs for 20,000 caps each. You
+        pick the tile and choose a ladder or stairs to reach it
+    - type: Add
+      message: >-
+        Rooms and floors can be removed for caps back. Full price within 5
+        minutes of buying, half after that. The room has to be empty and only
+        rooms on the edge can come off
+    - type: Add
+      message: >-
+        Animals and bodies you bring into your bunker are now kept, up to 10.
+        Anything a player is in is never kept
+    - type: Tweak
+      message: >-
+        Guns and armor on bodies in a bunker become displays like everything
+        else
+    - type: Fix
+      message: >-
+        Bunkers save and check who is inside much more cheaply, so big bunkers
+        no longer cause hitches for everyone
+  id: 6618
+  time: '2026-12-10T00:11:27.0000000+00:00'
+  url: https://github.com/fallout14/fallout14/pull/22
+- author: Tytos
+  changes:
+    - type: Tweak
+      message: >-
+        ncr basic troopers cant start with grenade launchers, combat medkits,
+        c4, and defibs now.
+    - type: Tweak
+      message: Centurion cant spawn with 2 thermic lances anymore
+    - type: Tweak
+      message: legion trader now sells the acolyte drip
+    - type: Tweak
+      message: tweaked stats of m60 and m240b
+    - type: Tweak
+      message: restored old optio drip
+    - type: Tweak
+      message: adjusted bitterdrink healing
+    - type: Tweak
+      message: adjusted berserker effects
+    - type: Tweak
+      message: adjusted barkskin recipe
+  id: 6619
+  time: '2026-12-10T00:14:36.0000000+00:00'
+  url: https://github.com/fallout14/fallout14/pull/20
+- author: cythisiax
+  changes:
+    - type: Tweak
+      message: >-
+        80s bikes are faster, 10.5 up from 7, so they beat any ridden brahmin or
+        brahdoh
+    - type: Fix
+      message: >-
+        Bunker hatches work like cryo pods again, so you can drag people in to
+        cryo them
+    - type: Add
+      message: >-
+        The Willowers banner and the Great Khans banner can now claim territory.
+        The Khans have no base, so their first banner anchors them like the
+        Enclave
+    - type: Tweak
+      message: Rangers count as NCR for territory and help NCR banners
+    - type: Add
+      message: Chief Khan, a new one slot leader for the Great Khans with Khanbat armor
+    - type: Tweak
+      message: Great Khan slots go from 5 to 8
+    - type: Add
+      message: Follower Mr. Handy, a one slot robot doctor for the Followers clinic
+    - type: Add
+      message: >-
+        Khan armored jacket, armored vest, red battlecoat and Khanbat armor are
+        back in the loadout menu with paint colors
+    - type: Tweak
+      message: >-
+        Robots no longer heal on their own over time. They can weld their own
+        chassis instead, slower than someone else doing it
+    - type: Fix
+      message: >-
+        Only one banner counts per area. A spare banner planted where one
+        already stands does nothing and says so
+    - type: Tweak
+      message: >-
+        Contested areas on war maps are darker with diagonal stripes so you can
+        actually see them
+    - type: Fix
+      message: >-
+        Bunkers take the caps you carry, in your hands or bags or wallet, and
+        then your bank. You no longer need to deposit them first
+    - type: Tweak
+      message: >-
+        The bunker menu is under right click, Interact, Bunker UI on cryo
+        bunkers now
+    - type: Add
+      message: >-
+        Placing a faction banner draws a big circle in your faction colour with
+        a capture bar. Keep 3 of your faction inside for 5 minutes to take the
+        area. Drop below 3 and it starts over
+    - type: Add
+      message: >-
+        Enemies matching your numbers in the circle pause the capture and turn
+        it grey, same as contested areas on the map
+    - type: Add
+      message: >-
+        A banner that cannot claim an area now tells you why, and your faction
+        gets a message when a capture starts, finishes or falls
+  id: 6620
+  time: '2026-12-10T02:13:53.0000000+00:00'
+  url: https://github.com/fallout14/fallout14/pull/36

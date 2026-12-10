@@ -1,0 +1,15 @@
+# Reuse the existing wasteland litter artwork as cleanable floor decals.
+- type: decal
+  id: F14ExpeditionTinLitter
+  defaultCleanable: true
+  sprite: { sprite: _Nuclear14/Objects/Consumable/Food/dogfood.rsi, state: trash }
+
+- type: decal
+  id: F14ExpeditionPacketLitter
+  defaultCleanable: true
+  sprite: { sprite: _Nuclear14/Objects/Consumable/Food/pre-war.rsi, state: crisps_trash }
+
+- type: decal
+  id: F14ExpeditionBoxLitter
+  defaultCleanable: true
+  sprite: { sprite: _Nuclear14/Objects/Consumable/Food/pre-war.rsi, state: cram_trash }

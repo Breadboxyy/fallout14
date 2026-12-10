@@ -87,3 +87,56 @@
   - type: Construction
     graph: WasterBurritoGraph
     node: WasterBurrito
+
+- type: entity
+  parent: N14CookedFoodMealBase
+  id: MisfitsFoodPoutine
+  name: poutine
+  description: Fries and cheese curds drowned in gravy, eh?
+  components:
+  - type: Sprite
+    sprite: _Misfits/Objects/Consumable/Food/canadian.rsi
+    state: poutine
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 40
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 25
+        - ReagentId: MisfitsGravy
+          Quantity: 5
+        - ReagentId: TableSalt
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - poutine
+    - salty
+
+- type: entity
+  parent: N14CookedFoodMealBase
+  id: MisfitsFoodGingerBeef
+  name: ginger beef
+  description: Your fingers are going to smell like this for a week.
+  components:
+  - type: Sprite
+    sprite: _Misfits/Objects/Consumable/Food/canadian.rsi
+    state: gingerbeef
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 35
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 15
+        - ReagentId: Protein
+          Quantity: 8
+        - ReagentId: Sugar
+          Quantity: 3
+        - ReagentId: Vitamin
+          Quantity: 5
+  - type: FlavorProfile
+    flavors:
+    - gingerbeef
+    - rice
+    - spicy

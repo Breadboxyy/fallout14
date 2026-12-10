@@ -59,6 +59,31 @@
 
 # Deserts
 - type: microwaveMealRecipe
+  id: MisfitsRecipeBeaverTail
+  name: beaver tail recipe
+  result: MisfitsFoodBeaverTail
+  time: 5
+  solids:
+    N14FoodDoughSlice: 1
+  reagents:
+    Cornoil: 5
+    Sugar: 5
+
+- type: microwaveMealRecipe
+  id: MisfitsRecipeButterTarts
+  name: butter tarts recipe
+  result: MisfitsFoodButterTarts
+  time: 15
+  solids:
+    N14FoodDoughPie: 1
+    FoodPlateTin: 1
+    N14FoodButter: 1
+    N14FoodEggChicken: 1
+  reagents:
+    Sugar: 10
+    MapleSyrup: 5
+
+- type: microwaveMealRecipe
   id: MisfitsRecipeCarrotGummy
   name: Carrot Vitamin Gummy
   result: MisfitsFoodCarrotGummy
@@ -66,6 +91,19 @@
   reagents:
     JuiceCarrot: 5
     Sugar: 5
+
+- type: microwaveMealRecipe
+  id: MisfitsRecipeCinnamonBun
+  name: cinnamon bun recipe
+  result: MisfitsFoodCinnamonBun
+  time: 10
+  solids:
+    N14FoodDoughSlice: 1
+    N14FoodButter: 1
+    N14FloraProduceWildMesquitePods: 1
+  reagents:
+    Sugar: 10
+    N14MilkBrahmin: 5
 
 - type: microwaveMealRecipe
   id: MisfitsRecipeMugCake
@@ -77,6 +115,19 @@
   solids:
     DrinkMug: 1
     N14FoodDoughSlice: 1
+
+- type: microwaveMealRecipe
+  id: MisfitsRecipeNanaimoBars
+  name: Nanaimo bars recipe
+  result: MisfitsFoodNanaimoBarTray
+  time: 10
+  solids:
+    MisfitsFoodChocolateBar: 2
+    N14FoodButter: 1
+  reagents:
+    ExtractRazorgrainFlour: 5
+    Sugar: 5
+    CreamOfCoconut: 10
 
 - type: microwaveMealRecipe
   id: MisfitsRecipeShortcakeCookie
@@ -260,6 +311,19 @@
     N14MaterialLeather1: 1
 
 # Italian
+- type: microwaveMealRecipe
+  id: MisfitsRecipePizzaWindsor
+  name: Windsor pizza recipe
+  result: MisfitsFoodPizzaWindsor
+  time: 30
+  solids:
+    FoodDoughFlat: 1
+    N14FoodCheeseSlice: 1
+    N14FloraProduceWildCaveFungus: 1
+    N14FoodMeatRadhogCutlet: 1
+  reagents:
+    TomatoSauce: 5
+    ExtractMaize: 5
 
 
 # Kebabs & Skewers
@@ -273,6 +337,20 @@
     N14FoodMeatBrahmin: 5
 
 # Meat
+- type: microwaveMealRecipe
+  id: MisfitsRecipeGingerBeef
+  name: ginger beef recipe
+  result: MisfitsFoodGingerBeef
+  time: 10
+  solids:
+    N14CookedFoodRiceBoiled: 1
+    N14FoodMeatBrahminCutlet: 2
+    N14FloraProduceWildXander: 1
+  reagents:
+    ExtractRazorgrainFlour: 5
+    Sugar: 5
+    Vinegar: 5
+
 - type: microwaveMealRecipe
   id: MisfitsRecipeMeatJerky1 # this one uses vanilla ingredients (technically irrelevant recipe)
   name: Meat Jerky
@@ -304,6 +382,17 @@
     N14FoodMeatRadCutletCooked: 1
 
 - type: microwaveMealRecipe
+  id: MisfitsRecipePeamealBacon
+  name: peameal bacon recipe
+  result: MisfitsFoodPeamealBacon
+  time: 15
+  solids:
+    N14FoodMeatRadhog: 1
+  reagents:
+    ExtractMaize: 10
+    TableSalt: 5
+
+- type: microwaveMealRecipe
   id: MisfitsRecipePemmison
   name: Pemmison
   result: MisfitsFoodPemmison
@@ -312,6 +401,31 @@
     N14FoodMeatRadstagCutlet: 1
     N14FloraProduceWildPinyonNuts: 2
     N14FloraProduceWildBlackberries: 2
+
+- type: microwaveMealRecipe
+  id: MisfitsRecipePoutine
+  name: poutine recipe
+  result: MisfitsFoodPoutine
+  time: 5
+  solids:
+    N14CookedFoodMealFries: 1
+    N14FoodCheeseSlice: 2
+  reagents:
+    MisfitsGravy: 10
+
+- type: microwaveMealRecipe
+  id: MisfitsRecipeTourtiere
+  name: tourtiere recipe
+  result: MisfitsFoodTourtiere
+  time: 15
+  solids:
+    N14FoodDoughPie: 1
+    FoodPlateTin: 1
+    N14FloraProduceWildTato: 1
+    N14FoodOnionRedSlice: 1
+  reagents:
+    N14UncookedAnimalProteinsRad: 10
+    Blackpepper: 5
 
 # Rice
 - type: microwaveMealRecipe
@@ -325,6 +439,18 @@
     N14CookedFoodRiceBoiled: 1
 
 # Sushi
+- type: microwaveMealRecipe
+  id: MisfitsRecipeCaliforniaRoll
+  name: California roll recipe
+  result: MisfitsFoodCaliforniaRoll
+  time: 5
+  solids:
+    Crabstick: 1
+    N14FloraProduceWildCabbage: 1
+  reagents:
+    Rice: 10
+    Mayo: 5
+
 - type: microwaveMealRecipe
   id: MisfitsRecipeLegionSuperRaw
   name: Fried Legion Patriotic Roll

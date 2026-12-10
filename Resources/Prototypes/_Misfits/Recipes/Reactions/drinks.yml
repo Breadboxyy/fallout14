@@ -44,3 +44,35 @@
       amount: 5
   products:
     Eggnog: 10
+
+- type: reaction
+  id: Mayojito
+  reactants:
+    Mojito:
+      amount: 1
+    Mayo:
+      amount: 1
+  products:
+    Mayojito: 2
+
+- type: reaction
+  id: MisfitsClamato
+  reactants:
+    JuiceTomato:
+      amount: 3
+    N14UncookedAnimalProteinsRad:
+      amount: 1
+  products:
+    MisfitsClamato: 4
+
+- type: reaction
+  id: MisfitsCaesar
+  reactants:
+    Vodka:
+      amount: 1
+    MisfitsClamato:
+      amount: 3
+    Hotsauce:
+      amount: 1
+  products:
+    MisfitsCaesar: 5

@@ -41,11 +41,12 @@ public sealed class LoadGovernorCVars : CVars
 
     /// <summary>
     /// The furthest it's allowed to turn things down, 0 to 4. 0 means it only watches.
-    /// Defaults to 1, physics only. Steps 2 to 4 make mobs think slower and wake closer,
-    /// which players notice, so they're only used if someone raises this by hand.
+    /// #Cythisiax Changed - defaults to 0 now. Step 1 halved physics, and at 30 physics steps a second
+    /// bullets move about a tile per step and skip right through people (issue 38).
+    /// Steps 2 to 4 make mobs think slower and wake closer, so they're only used if someone raises this by hand.
     /// </summary>
     public static readonly CVarDef<int> MaxLevel =
-        CVarDef.Create("governor.max_level", 1, CVar.SERVERONLY);
+        CVarDef.Create("governor.max_level", 0, CVar.SERVERONLY);
 
     /// <summary>
     /// Shrinks how close a player has to be before a sleeping mob wakes up. 1 is normal,

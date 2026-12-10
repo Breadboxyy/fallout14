@@ -22,6 +22,56 @@
   icon: "JobIconKhan"
   supervisors: job-supervisors-great-khan
   canBeAntag: false
+  # #Cythisiax Added - Khans join the GreatKhans faction so they can plant banners and hold ground
+  special:
+  - !type:AddComponentSpecial
+    components:
+      - type: NpcFactionMember
+        factions:
+          - GreatKhans
+          - Wastelander
+
+# #Cythisiax Added - Chief Khan, the one leader and representative of the Great Khans
+- type: job
+  id: ChiefKhan
+  setPreference: true
+  weight: 60
+  name: job-name-chief-khan
+  description: job-description-chief-khan
+  playTimeTracker: ChiefKhan
+  whitelisted: false
+  requirements:
+  - !type:CharacterSpeciesRequirement
+    species:
+    - Human
+    - Ghoul
+  - !type:CharacterPlaytimeRequirement
+    tracker: GreatKhan
+    min: 36000 # 10 hours as a Great Khan
+  startingGear: ChiefKhanGear
+  alwaysUseSpawner: true
+  icon: "JobIconKhan"
+  supervisors: job-supervisors-chief-khan
+  canBeAntag: false
+  special:
+  - !type:AddComponentSpecial
+    components:
+      - type: NpcFactionMember
+        factions:
+          - GreatKhans
+          - Wastelander
+      - type: SpeechFontOverride
+        fontSizeBonus: 4
+
+- type: startingGear
+  id: ChiefKhanGear
+  parent: GreatKhanGear
+  equipment:
+    id: MisfitsKhansChiefIDCard
+    outerClothing: N14ClothingOuterKhanbatCombatArmorMK2
+
+- type: playTimeTracker
+  id: ChiefKhan
 
 - type: startingGear
   id: GreatKhanGear

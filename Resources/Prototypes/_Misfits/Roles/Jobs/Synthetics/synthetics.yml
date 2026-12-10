@@ -3,8 +3,8 @@
 # locked to that species via CharacterSpeciesRequirement. The species restrictedJobs
 # field ensures only the matching species can see each job in the lobby.
 # #Cythisiax Edited - Mr. Handy and Protectron are open non-faction silicon roles; other synthetic jobs remain whitelisted.
-# #Cythisiax Note - the Police/Firefighter/Constructron chassis stay whitelist-only through each variant species'
-# own whitelistRequired + jobWhitelistUnlock (SyntheticProtectron), not through this job's whitelist flag.
+# #Cythisiax Note - the Police, Firefighter and Constructron chassis are open with the Protectron job itself: their species
+# no longer set whitelistRequired, so anyone who can pick a Protectron can pick those models too.
 
 # #Misfits Add - Empty gear prototype: triggers EquipIdCard in StationSpawningSystem
 # so the job's access tags are applied to the robot's nav card on spawn.

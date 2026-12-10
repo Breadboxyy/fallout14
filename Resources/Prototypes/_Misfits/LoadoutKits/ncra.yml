@@ -30,11 +30,11 @@
     - { id: N14WeaponSMG9mm, slot: Primary, tier: 1 }
     - { id: N14WeaponShotgunShort, slot: Primary, tier: 1 }
     - { id: N14WeaponShotgunAuto, slot: Primary, tier: 1 }
-    - { id: N14WeaponRifleGrenade, slot: Primary, tier: 1 }
-    - { id: N14WeaponRifle308SniperRifle, slot: Primary, tier: 1 }
+    - { id: N14WeaponRifleGrenade, slot: Primary, tier: 3 }
+    - { id: N14WeaponRifle308SniperRifle, slot: Primary, tier: 3 }
     - { id: N14WeaponSMG9mminfiltrator, slot: Primary, tier: 1 }
-    - { id: N14WeaponSMG12mm, slot: Primary, tier: 1 }
-    - { id: N14WeaponRifleOperative, slot: Primary, tier: 1 }
+    - { id: N14WeaponSMG12mm, slot: Primary, tier: 2 }
+    - { id: N14WeaponRifleOperative, slot: Primary, tier: 2 }
     - { id: N14WeaponRifle556Carbine, slot: Primary, tier: 2 }
     - { id: N14WeaponLMG, slot: Primary, tier: 2 }
     - { id: N14WeaponRifle308Battle, slot: Primary, tier: 2 }
@@ -73,8 +73,8 @@
     - { id: N14ClothingOuterNCRPlateDesert, slot: Armor, tier: 1 }
     - { id: N14ClothingOuterNCRTrenchRaider, slot: Armor, tier: 1 }
     - { id: N14ClothingOuterNCREngineerVest, slot: Armor, tier: 1 }
-    - { id: MisfitsClothingOuterNCRMedicCombatArmor, slot: Armor, tier: 1 }
-    - { id: MisfitsClothingOuterNCRMedicLabCoat, slot: Armor, tier: 1 }
+    - { id: MisfitsClothingOuterNCRMedicCombatArmor, slot: Armor, tier: 1, jobs: [NCRMedic, NCRDoctor] }
+    - { id: MisfitsClothingOuterNCRMedicLabCoat, slot: Armor, tier: 1, jobs: [NCRMedic, NCRDoctor] }
     - { id: N14ClothingOuterNCRVestCoatBlack, slot: Armor, tier: 1 }
     - { id: MisfitsNCRPouchedCombatArmor, slot: Armor, tier: 1 }
     - { id: MisfitsNCRMSLArmor, slot: Armor, tier: 2 }
@@ -147,7 +147,7 @@
     - { id: RadioHandheld, slot: Misc, tier: 1 }
     - { id: MisfitsClothingHeadsetNCRMaster, slot: Radio, tier: 3 }
     - { id: SmokeGrenade, slot: Misc, tier: 1 }
-    - { id: C4, slot: Misc, tier: 1 }
+    - { id: C4, slot: Misc, tier: 2 }
     - { id: N14Stimpak, slot: Misc, tier: 1 }
     - { id: N14RadXPill, slot: Misc, tier: 1 }
     - { id: N14CleanGauze10, slot: Misc, tier: 1 }
@@ -159,15 +159,12 @@
     - { id: N14ToolboxMechanical, slot: Misc, tier: 1 }
     - { id: N14RadAwayBloodbag, slot: Misc, tier: 1 }
     - { id: ClothingNeckStethoscope, slot: Misc, tier: 1 }
-    - { id: N14MedkitCombatFilled, slot: Misc, tier: 1 }
-    - { id: DefibrillatorCompact, slot: Misc, tier: 1 }
     - { id: N14HandheldHealthAnalyzer, slot: Misc, tier: 1 }
     - { id: N14Traumapack, slot: Misc, tier: 1 }
     - { id: N14Ointment10, slot: Misc, tier: 1 }
     - { id: N14Antidote, slot: Misc, tier: 1 }
     - { id: N14SmellingSalts, slot: Misc, tier: 1 }
     - { id: Bloodpack, slot: Misc, tier: 1 }
-    - { id: N14SuperStimpak, slot: Misc, tier: 1 }
     - { id: SurgicalSterilanSpray, slot: Misc, tier: 1 }
     - { id: MisfitsHealingSalve5, slot: Misc, tier: 1 }
     - { id: MisfitsHerbalAnodyne5, slot: Misc, tier: 1 }
@@ -192,3 +189,5 @@
     # #Cythisiax Edited - Platoon Sergeant dropped from the officer revolver belts
     - { id: ClothingBeltRevolverfilled, slot: Belt, tier: 2, jobs: [NCRCommander, NCRLTCol, NCRExecutiveOfficer, NCRRO, NCRVertibirdPilot] }
     - { id: ClothingBeltRevolverCaptainfilled, slot: Belt, tier: 2, jobs: [NCRCommander, NCRLTCol, NCRExecutiveOfficer, NCRRO, NCRVertibirdPilot] }
+    - { id: DefibrillatorCompact, slot: Misc, tier: 1, jobs: [NCRMedic, NCRDoctor] }
+    - { id: N14MedkitCombatFilled, slot: Misc, tier: 1, jobs: [NCRMedic, NCRDoctor] }

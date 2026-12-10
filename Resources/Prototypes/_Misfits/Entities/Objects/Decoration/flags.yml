@@ -10,6 +10,8 @@
   - type: Construction
     graph: MisfitsFlagTribe
     node: FlagTribe
+  - type: TerritoryBanner # #Cythisiax Added - plants the Tribe claim on a region
+    faction: Tribal
 
 - type: entity
   parent: N14DecorationFlagFlammable
@@ -57,6 +59,8 @@
   - type: Construction
     graph: MisfitsFlagBOS509
     node: FlagBOS509
+  - type: TerritoryBanner # #F14 Add - plants the Brotherhood claim on a region
+    faction: BrotherhoodOfSteel
 
 # #Misfits Add - 509th Brotherhood of Steel flagpole item (sprite by enchantedcrocolisk)
 - type: entity

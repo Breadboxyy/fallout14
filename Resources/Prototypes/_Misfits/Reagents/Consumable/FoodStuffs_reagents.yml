@@ -156,3 +156,19 @@
       - !type:AdjustReagent
         reagent: Nutriment
         amount: .01
+
+- type: reagent
+  id: MisfitsGravy
+  name: reagent-name-misfits-gravy
+  group: Foods
+  desc: reagent-desc-misfits-gravy
+  physicalDesc: reagent-physical-desc-thick
+  flavor: gravy
+  color: "#6b4226"
+  recognizable: true
+  metabolisms:
+    Food:
+      effects:
+      - !type:AdjustReagent
+        reagent: Nutriment
+        amount: 0.5

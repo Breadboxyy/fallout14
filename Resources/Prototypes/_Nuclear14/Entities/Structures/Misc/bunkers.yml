@@ -13,6 +13,11 @@
     - state: dasbunker_open
       map: ["base"]
   - type: InteractionOutline
+  - type: PersonalBunkerEntrance
+  - type: UserInterface
+    interfaces:
+      enum.PersonalBunkerUiKey.Key:
+        type: PersonalBunkerBoundUserInterface
   - type: Cryostorage
   - type: Physics
     canCollide: false
@@ -50,3 +55,159 @@
         base:
           True: { state: enclave }
           False: { state: enclave_open }
+- type: entity
+  parent: BaseStructure
+  id: F14PersonalBunkerExit
+  name: bunker ladder
+  description: Return to the hatch you entered through. Your room is saved when empty.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Misc/laddersms13.rsi
+    state: dasbunker_open
+    noRot: true
+  - type: InteractionOutline
+  - type: PersonalBunkerExit
+  - type: PointLight
+    radius: 8
+    energy: 1.5
+    color: "#ffd6a0"
+
+- type: entity
+  parent: N14WallConcreteLight
+  id: F14PersonalBunkerWall
+  name: reinforced bunker wall
+  components:
+  - type: Damageable
+    damageContainer: Inorganic
+    damageModifierSet: StructuralMetallicStrong
+  - type: Destructible
+    thresholds: []
+
+# #Cythisiax Added - the bunker terminal. Hangs on the first room's top wall and only has the Bunker screen,
+# no notes or holotapes. Can't be broken or taken down, it's how you buy more rooms
+- type: entity
+  parent: BaseStructure
+  id: N14ComputerTerminalPlayerBunker
+  name: bunker terminal
+  description: A wall mounted RobCo terminal wired into your bunker. Use it to add more rooms.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+    canCollide: false
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Machines/Terminals/terminal_classic.rsi
+    offset: 0, 1
+    drawdepth: Overdoors
+    noRot: true
+    layers:
+    - state: computer
+    - state: screens
+      shader: unshaded
+  - type: WallMount
+  - type: InteractionOutline
+  - type: BunkerTerminal
+  - type: ActivatableUI
+    key: enum.BunkerTerminalUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.BunkerTerminalUiKey.Key:
+        type: BunkerTerminalBoundUserInterface
+
+# #Cythisiax Added - the camera you fly around with in Expand Rooms mode. Never saved
+- type: entity
+  parent: Incorporeal
+  id: F14BunkerPlannerEye
+  name: bunker planner
+  categories: [ HideSpawnMenu ]
+  save: false
+  components:
+  - type: InputMover
+  - type: MobMover
+  - type: Eye
+    drawFov: false
+  - type: ContentEye
+
+# #Cythisiax Added - lights up each room you buy, same light as the ladder in the first room
+- type: entity
+  id: F14PersonalBunkerLight
+  name: bunker light
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Transform
+    anchored: true
+  - type: PointLight
+    radius: 8
+    energy: 1.5
+    color: "#ffd6a0"
+
+# #Cythisiax Added - ladders and stairs between bunker floors. Click one to go to the same spot on the other floor
+- type: entity
+  parent: BaseStructure
+  id: F14BunkerFloorLinkBase
+  abstract: true
+  components:
+  - type: Physics
+    bodyType: Static
+    canCollide: false
+  - type: InteractionOutline
+  - type: BunkerFloorLink
+
+- type: entity
+  parent: F14BunkerFloorLinkBase
+  id: F14BunkerLadderUp
+  name: ladder up
+  description: Climbs up to the next floor of the bunker.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Misc/laddersms13.rsi
+    state: ladder10
+    drawdepth: FloorObjects
+    noRot: true
+    offset: 0, 0.25
+  - type: BunkerFloorLink
+    offset: 1
+
+- type: entity
+  parent: F14BunkerFloorLinkBase
+  id: F14BunkerLadderDown
+  name: ladder down
+  description: Climbs down to the floor below.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Misc/laddersms13.rsi
+    state: ladder01
+    drawdepth: FloorObjects
+    noRot: true
+    offset: 0, 0.25
+  - type: BunkerFloorLink
+    offset: -1
+
+- type: entity
+  parent: F14BunkerFloorLinkBase
+  id: F14BunkerStairsUp
+  name: stairs up
+  description: Leads up to the next floor of the bunker.
+  components:
+  - type: Sprite
+    sprite: Structures/stairs.rsi
+    state: stairs_steel
+    drawdepth: FloorTiles
+  - type: BunkerFloorLink
+    offset: 1
+
+- type: entity
+  parent: F14BunkerFloorLinkBase
+  id: F14BunkerStairsDown
+  name: stairs down
+  description: Leads down to the floor below.
+  components:
+  - type: Sprite
+    sprite: Structures/stairs.rsi
+    state: stairs_dark
+    drawdepth: FloorTiles
+  - type: BunkerFloorLink
+    offset: -1

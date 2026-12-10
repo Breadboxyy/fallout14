@@ -127,5 +127,6 @@
   weight: -99
   uiCategory: MinorFaction
   roles:
+  - ChiefKhan # #Cythisiax Added
   - GreatKhan
 

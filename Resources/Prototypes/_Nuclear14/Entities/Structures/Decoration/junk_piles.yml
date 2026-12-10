@@ -10,6 +10,21 @@
   - type: JunkPileSearchable
     searchDuration: 0.2
     cooldownSeconds: 3600
+    bonusContents:
+    - id: F14HolotapeRedMenace
+      prob: 0.05
+    - id: F14HolotapeClassicRedMenace
+      prob: 0.05
+    - id: F14HolotapeAtomicDefense
+      prob: 0.05
+    - id: F14HolotapeZetanSiege
+      prob: 0.05
+    - id: F14HolotapeVaultRunner
+      prob: 0.05
+    - id: F14HolotapeWastelandQuest
+      prob: 0.05
+    - id: F14HolotapeRobotRevolt
+      prob: 0.05
   - type: LuckJunkBonus
   - type: Sprite
     sprite: _Nuclear14/Structures/Decoration/crafting_junk.rsi

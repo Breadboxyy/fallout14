@@ -1,6 +1,8 @@
 # Player-controlled Synthetic robots for the Misfits server.
 # These inherit directly from N14BaseRobotChassis so they do NOT have the
 # GhostRole component that pre-placed map robots carry.
+# #Misfits Change - passive self-repair removed. Player robots now self weld through
+# the Repairable component on N14BaseRobotChassis, at a slower rate than an assisted repair.
 
 - type: entity
   parent: N14BaseRobotChassis
@@ -145,17 +147,6 @@
   - type: NpcFactionMember
     factions:
     - Wastelander
-  - type: PassiveDamage # #Misfits Change: gradual self-repair, ~30 per type per minute
-    allowedStates:
-    - Alive
-    - Critical
-    damage:
-      groups:
-        Brute: -0.5
-      types:
-        Heat: -0.5
-        Shock: -0.5
-        Caustic: -0.5
   - type: RobotSelfRepairAnnouncer # #Misfits Change: hull integrity warnings + self-repair popups
   - type: Sanitized # #Misfits Change: makes mr handy not do damage in surgery
 
@@ -271,17 +262,6 @@
   - type: NpcFactionMember
     factions:
     - Wastelander
-  - type: PassiveDamage # #Misfits Change: gradual self-repair, ~30 per type per minute
-    allowedStates:
-    - Alive
-    - Critical
-    damage:
-      groups:
-        Brute: -0.5
-      types:
-        Heat: -0.5
-        Shock: -0.5
-        Caustic: -0.5
   - type: RobotSelfRepairAnnouncer # #Misfits Change: hull integrity warnings + self-repair popups
 
   - type: Tag # #Misfits Change: Protectron walks, so it should have footstep sounds
@@ -358,17 +338,6 @@
   - type: NpcFactionMember
     factions:
     - Wastelander
-  - type: PassiveDamage # #Misfits Change: gradual self-repair, ~30 per type per minute
-    allowedStates:
-    - Alive
-    - Critical
-    damage:
-      groups:
-        Brute: -0.5
-      types:
-        Heat: -0.5
-        Shock: -0.5
-        Caustic: -0.5
   - type: RobotSelfRepairAnnouncer # #Misfits Change: hull integrity warnings + self-repair popups
 
   - type: Gun # #Misfits Add: built-in plasma caster — right-click in combat mode to fire
@@ -839,17 +808,6 @@
   - type: NpcFactionMember
     factions:
     - Wastelander
-  - type: PassiveDamage # #Misfits Change: gradual self-repair, ~30 per type per minute
-    allowedStates:
-    - Alive
-    - Critical
-    damage:
-      groups:
-        Brute: -0.5
-      types:
-        Heat: -0.5
-        Shock: -0.5
-        Caustic: -0.5
   - type: RobotSelfRepairAnnouncer # #Misfits Change: hull integrity warnings + self-repair popups
 
   - type: Tag # #Misfits Change: Assaultron walks, so it should have footstep sounds
@@ -995,17 +953,6 @@
   - type: NpcFactionMember
     factions:
     - Wastelander
-  - type: PassiveDamage # #Misfits Add: sentry bots self-repair slowly
-    allowedStates:
-    - Alive
-    - Critical
-    damage:
-      groups:
-        Brute: -0.5
-      types:
-        Heat: -0.5
-        Shock: -0.5
-        Caustic: -0.5
   - type: RobotSelfRepairAnnouncer
   - type: Tag
     tags:
@@ -1172,17 +1119,6 @@
   - type: NpcFactionMember
     factions:
     - Wastelander
-  - type: PassiveDamage
-    allowedStates:
-    - Alive
-    - Critical
-    damage:
-      groups:
-        Brute: -0.5
-      types:
-        Heat: -0.5
-        Shock: -0.5
-        Caustic: -0.5
   - type: RobotSelfRepairAnnouncer
   - type: Tag
     tags:
