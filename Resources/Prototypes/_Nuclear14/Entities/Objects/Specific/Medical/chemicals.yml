@@ -875,7 +875,7 @@
         maxVol: 10
         reagents:
         - ReagentId: Berserkermix
-          Quantity: 25
+          Quantity: 10 # #Cythisiax Changed - back to 10, it was raised to 25 which overfilled the 10 sized pouch
 
 - type: entity
   parent: N14HealingPowder
