@@ -13,6 +13,10 @@ time-transfer-panel-warning-transfer-process = Time transfer in progress...
 time-transfer-panel-checkbox-group = Group
 time-transfer-overall-checkbox = Overall
 time-transfer-panel-search-placeholder = Search jobs
+# #Cythisiax Added - these were missing, so the panel showed the raw names
+time-transfer-panel-player-skey = Player name
+time-transfer-panel-add-time-tooltip = Adds this time on top of what the player already has
+time-transfer-panel-set-time-tooltip = Replaces the player's time with this, press twice to confirm
 
 
 cmd-timetransferpanel-desc = Opens time transfer menu
