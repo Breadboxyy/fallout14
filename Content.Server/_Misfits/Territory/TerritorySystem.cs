@@ -227,7 +227,7 @@ public sealed class TerritorySystem : EntitySystem
 
         return state switch
         {
-            TerritoryState.Contested => Color.Gray,
+            TerritoryState.Contested => new Color(0.18f, 0.18f, 0.18f), // #Cythisiax Changed - darker grey, light grey vanished on the sand
             TerritoryState.Contesting => _regions.TryGetValue((map, index), out var region)
                 ? palette.GetValueOrDefault(region.Claimant ?? string.Empty, Color.White)
                 : Color.White,

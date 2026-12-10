@@ -86,7 +86,7 @@ public readonly record struct WastelandMapTrackedBlip(float X, float Y, string L
 // #Cythisiax Added - a named area drawn on war maps, whoever holds it paints it their colour
 [Serializable, NetSerializable]
 public readonly record struct WastelandMapRegionBox(string Name, float Left, float Bottom, float Right, float Top, bool IsBase,
-    Color OwnerColor = default);
+    Color OwnerColor = default, bool Contested = false); // #Cythisiax Changed - Contested draws the area dark and striped
 
 [Serializable, NetSerializable]
 public enum WastelandMapCommunicationsChannelKind : byte
