@@ -1406073,7 +1406073,7 @@ entities:
       pos: -24.5,-119.5
 - proto: MisfitsSpawnPointChiefKhan
   entities:
-  - uid: 297360
+  - uid: 297361
     components:
     - type: Transform
       parent: 1
