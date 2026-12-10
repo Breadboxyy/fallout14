@@ -1026,6 +1026,15 @@
   - type: SpawnPoint
     job_id: FollowerDoctor
 
+# #Misfits Add - Follower Mr. Handy spawn marker, placed with the clinic staff.
+- type: entity
+  parent: N14SpawnPointFollowers
+  id: MisfitsSpawnPointFollowerMrHandy
+  name: follower mr. handy
+  components:
+  - type: SpawnPoint
+    job_id: FollowerMrHandy
+
 - type: entity
   parent: N14SpawnPointFollowers
   id: MisfitsSpawnPointFollowerGuard
@@ -1169,6 +1178,15 @@
   components:
   - type: SpawnPoint
     job_id: GreatKhan
+
+# #Cythisiax Added
+- type: entity
+  parent: MisfitsSpawnPointEightiesBase
+  id: MisfitsSpawnPointChiefKhan
+  name: Chief Khan
+  components:
+  - type: SpawnPoint
+    job_id: ChiefKhan
 
 #Misfits Add: Legacy Washington BoS spawnpoint aliases kept for old map compatibility.
 - type: entity

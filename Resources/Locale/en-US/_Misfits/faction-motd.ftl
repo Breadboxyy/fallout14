@@ -9,6 +9,7 @@ faction-motd-name-followers = Followers of the Apocalypse
 faction-motd-name-vault = Vault
 faction-motd-name-tribe = Tribe
 faction-motd-name-eighties = The Eighties
+faction-motd-name-khans = The Great Khans
 faction-motd-name-town = Wendover Town
 
 faction-motd-command-description = Open your faction's message of the day.

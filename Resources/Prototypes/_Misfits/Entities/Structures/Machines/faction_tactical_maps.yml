@@ -90,6 +90,7 @@
     tacticalFeed: Followers
     communicationsJobs:
     - FollowerDoctor
+    - FollowerMrHandy
     - SuperMutantFollowerDoctor
   # #Misfits Fix - Override the OverwatchConsole inherited from N14BrotherhoodTacticalmap
   # so this map's Overwatch tab only tracks Followers (IdCardFollowers), not Brotherhood
@@ -128,6 +129,7 @@
     tacticalFeed: Followers
     communicationsJobs:
     - FollowerDoctor
+    - FollowerMrHandy
     - SuperMutantFollowerDoctor
   # #Misfits Fix - Override the OverwatchConsole inherited from N14BrotherhoodTacticalmapBroken
   # (which was repurposed as an NCR map) so this broken Followers map's Overwatch tab only

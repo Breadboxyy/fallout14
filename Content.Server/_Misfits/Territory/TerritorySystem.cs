@@ -17,6 +17,7 @@ using Content.Shared.GameTicking; // #F14 Add - clear territory between rounds
 using Content.Shared.Mobs.Systems;
 using Content.Shared.NPC.Components;
 using Content.Shared.NPC.Systems;
+using Content.Shared.Popups; // #Cythisiax Added - tells people a spare banner won't count
 using Robust.Server.GameObjects;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
@@ -30,7 +31,8 @@ namespace Content.Server._Misfits.Territory;
 
 /// <summary>
 /// Owns every region on every Wasteland map. One scan a minute counts the major factions in each
-/// region, drops the states to where they belong and finishes any capture whose banner is still up.
+/// region and drops the states to where they belong. Banner capture circles are checked every second.
+/// #Cythisiax Changed - captures run on the circle around the banner now, see UpdateCaptures
 /// </summary>
 public sealed class TerritorySystem : EntitySystem
 {
@@ -40,15 +42,35 @@ public sealed class TerritorySystem : EntitySystem
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly SharedTransformSystem _transform = default!;
     [Dependency] private readonly IChatManager _chat = default!;
+    [Dependency] private readonly SharedPopupSystem _popup = default!; // #Cythisiax Added
 
     public const int MinForce = 3;
     public const float ScanInterval = 60f;
     public static readonly TimeSpan CaptureTime = TimeSpan.FromMinutes(5);
 
+    // #Cythisiax Added - a placed banner draws a circle this many tiles out. Your faction holds it with 3 or more
+    // inside for the full capture time. Dropping below 3 starts the timer over, enemies matching you pause it
+    public const float CaptureRadius = 9f;
+    private const float HoldTick = 1f;
+    private static readonly TimeSpan HoldStep = TimeSpan.FromSeconds(HoldTick);
+
+    // #Cythisiax Added - a banner nobody stands at for this long gives up, so one person can't lock an area forever
+    private static readonly TimeSpan AbandonTime = TimeSpan.FromMinutes(5);
+
     /// <summary>
     /// The only factions that can hold ground. Everything else is a spectator.
     /// </summary>
-    public static readonly string[] MajorFactions = { "NCR", "CaesarLegion", "Enclave", "BrotherhoodOfSteel" };
+    // #Cythisiax Changed - the Tribe and the Great Khans can hold ground with their banners too
+    public static readonly string[] MajorFactions = { "NCR", "CaesarLegion", "Enclave", "BrotherhoodOfSteel", "Tribal", "GreatKhans" };
+
+    // #Cythisiax Added - factions with no home region. Their first banner becomes the anchor they chain from
+    private static readonly HashSet<string> NoHomeFactions = new() { "Enclave", "GreatKhans" };
+
+    // #Cythisiax Added - Rangers fight under the NCR banner, so their station and their people count as NCR
+    private static string? Canon(string? faction)
+    {
+        return faction == "Rangers" ? "NCR" : faction;
+    }
 
     private sealed class Region
     {
@@ -56,22 +78,25 @@ public sealed class TerritorySystem : EntitySystem
         public string? Owner;
         public string? Claimant;
         public EntityUid Banner;
-        public TimeSpan CaptureEnd;
+        // #Cythisiax Changed - how long the faction has held the circle so far, and how long it has stood empty
+        public TimeSpan Held;
+        public TimeSpan Empty;
+        // #Cythisiax Added - enemies in the banner circle match the holders, so the area shows grey
+        public bool Fought;
     }
 
     private readonly Dictionary<(MapId Map, int Index), Region> _regions = new();
     private readonly Dictionary<EntityUid, (MapId Map, int Index)> _banners = new();
 
-    // #Cythisiax Added - banners players planted that couldn't start yet. Only these get retried, so
-    // flags the mappers placed around Wendover stay as decoration and never claim ground on their own
-    private readonly HashSet<EntityUid> _waitingBanners = new();
     private readonly Dictionary<MapId, string> _gameMapByMapId = new();
     private readonly Dictionary<(MapId Map, int Index, string Faction), int> _counts = new();
 
     // #F14 Add - the Enclave has no home region. Their first banner becomes the anchor they chain from.
-    private readonly Dictionary<MapId, int> _claveAnchor = new();
+    // #Cythisiax Changed - kept per faction now so the Great Khans get an anchor of their own
+    private readonly Dictionary<(MapId Map, string Faction), int> _anchors = new();
 
     private float _accumulator;
+    private float _holdAccumulator; // #Cythisiax Added
     private float _noticeAccumulator;
 
     // what each player was last told they were standing in, so the warning only fires on entry
@@ -100,9 +125,8 @@ public sealed class TerritorySystem : EntitySystem
     {
         _regions.Clear();
         _banners.Clear();
-        _waitingBanners.Clear(); // #Cythisiax Added
         _counts.Clear();
-        _claveAnchor.Clear();
+        _anchors.Clear();
         _lastTerritoryNotice.Clear();
         _territoryNoticeSent.Clear(); // #Cythisiax Added
         _gameMapByMapId.Clear();
@@ -113,19 +137,8 @@ public sealed class TerritorySystem : EntitySystem
     {
         _gameMapByMapId[ev.Map] = ev.GameMap.ID;
 
-        // #F14 Add - flags that spawned during map load start their capture now that the map is known
-        var query = EntityQueryEnumerator<TerritoryBannerComponent>();
-        while (query.MoveNext(out var uid, out var banner))
-        {
-            if (_banners.ContainsKey(uid))
-                continue;
-
-            var xform = Transform(uid);
-            if (xform.MapID != ev.Map)
-                continue;
-
-            TryStartCapture((uid, banner));
-        }
+        // #Cythisiax Changed - flags the mappers placed no longer start captures here. They are decoration,
+        // only banners players place during the round claim ground
     }
 
     public override void Update(float frameTime)
@@ -141,13 +154,19 @@ public sealed class TerritorySystem : EntitySystem
             CheckTerritoryEntry();
         }
 
+        // #Cythisiax Added - banner circles are checked every second so the capture bar moves smoothly
+        _holdAccumulator += frameTime;
+        if (_holdAccumulator >= HoldTick)
+        {
+            _holdAccumulator -= HoldTick;
+            UpdateCaptures();
+        }
+
         if (_accumulator < ScanInterval)
             return;
 
         _accumulator = 0f;
         Scan();
-        RetryIdleBanners(); // #Cythisiax Added
-        FinishCaptures();
         Version++;
     }
 
@@ -158,13 +177,21 @@ public sealed class TerritorySystem : EntitySystem
         return _regions.TryGetValue((map, index), out var region) ? region.State : TerritoryState.Neutral;
     }
 
+    // #Cythisiax Added - grey and striped on the war map. Either a held area with enemies in it, or a banner
+    // capture with enemies in its circle
+    public bool IsContested(MapId map, int index)
+    {
+        return _regions.TryGetValue((map, index), out var region)
+            && (region.State == TerritoryState.Contested || region.State == TerritoryState.Contesting && region.Fought);
+    }
+
     public string? GetOwner(MapId map, int index)
     {
         if (_regions.TryGetValue((map, index), out var region))
             return region.Owner;
 
         return TryGetConfig(map, out var config) && index >= 0 && index < config.Regions.Count
-            ? config.Regions[index].HomeOf
+            ? Canon(config.Regions[index].HomeOf) // #Cythisiax Changed
             : null;
     }
 
@@ -180,9 +207,16 @@ public sealed class TerritorySystem : EntitySystem
             return null;
 
         if (config.Regions[index].HomeOf is { } home)
-            return home;
+            return Canon(home); // #Cythisiax Changed
 
-        return _claveAnchor.TryGetValue(map, out var anchor) && anchor == index ? "Enclave" : null;
+        // #Cythisiax Changed - any faction anchored here, not just the Enclave
+        foreach (var ((anchorMap, faction), anchor) in _anchors)
+        {
+            if (anchorMap == map && anchor == index)
+                return faction;
+        }
+
+        return null;
     }
 
     public int GetCount(MapId map, int index)
@@ -207,9 +241,10 @@ public sealed class TerritorySystem : EntitySystem
 
         return state switch
         {
-            TerritoryState.Contested => Color.Gray,
+            TerritoryState.Contested => TerritoryColors.Contested, // #Cythisiax Changed - darker grey, light grey vanished on the sand
+            // #Cythisiax Changed - a capture being fought over shows the contested grey too
             TerritoryState.Contesting => _regions.TryGetValue((map, index), out var region)
-                ? palette.GetValueOrDefault(region.Claimant ?? string.Empty, Color.White)
+                ? region.Fought ? TerritoryColors.Contested : palette.GetValueOrDefault(region.Claimant ?? string.Empty, Color.White)
                 : Color.White,
             TerritoryState.Captured => palette.GetValueOrDefault(owner ?? string.Empty, Color.White),
             _ => Color.Transparent,
@@ -255,6 +290,8 @@ public sealed class TerritorySystem : EntitySystem
             "CaesarLegion" => Loc.GetString("scout-faction-legion"),
             "BrotherhoodOfSteel" => Loc.GetString("scout-faction-brotherhood"),
             "Enclave" => Loc.GetString("scout-faction-enclave"),
+            "Tribal" => Loc.GetString("scout-faction-tribal"), // #Cythisiax Added
+            "GreatKhans" => Loc.GetString("scout-faction-khans"), // #Cythisiax Added
             _ => faction,
         };
     }
@@ -394,108 +431,219 @@ public sealed class TerritorySystem : EntitySystem
         }
     }
 
-    private void FinishCaptures()
+    // #Cythisiax Added - runs every second for each banner circle. 3 or more of the faction inside fills the
+    // timer, fewer starts it over, enemies matching them pause it. A full timer takes the area
+    private void UpdateCaptures()
     {
-        var now = _timing.CurTime;
-
         foreach (var ((map, index), region) in _regions)
         {
-            if (region.State != TerritoryState.Contesting)
+            if (region.State != TerritoryState.Contesting || region.Claimant is not { } faction)
                 continue;
 
-            if (now < region.CaptureEnd)
-                continue;
-
-            if (region.Banner == EntityUid.Invalid || Deleted(region.Banner))
+            if (region.Banner == EntityUid.Invalid || TerminatingOrDeleted(region.Banner))
             {
                 Reset(map, index, region);
                 continue;
             }
 
-            region.Owner = region.Claimant;
-            region.State = TerritoryState.Captured;
+            var bannerXform = Transform(region.Banner);
+            var center = _transform.GetMapCoordinates(region.Banner, bannerXform);
+            CountAround(center, faction, out var friends, out var enemies);
+
+            TerritoryCaptureStatus status;
+            if (friends < MinForce)
+            {
+                region.Held = TimeSpan.Zero;
+                status = TerritoryCaptureStatus.Short;
+            }
+            else if (enemies >= friends)
+            {
+                status = TerritoryCaptureStatus.Paused;
+            }
+            else
+            {
+                region.Held += HoldStep;
+                status = TerritoryCaptureStatus.Holding;
+            }
+
+            region.Empty = friends == 0 ? region.Empty + HoldStep : TimeSpan.Zero;
+
+            // #Cythisiax Added - flip the map area grey while the circle is being fought over
+            var fought = status == TerritoryCaptureStatus.Paused;
+            if (fought != region.Fought)
+            {
+                region.Fought = fought;
+                Version++;
+            }
+
+            if (!TryGetConfig(map, out var config) || index >= config.Regions.Count)
+                continue;
+
+            var areaName = config.Regions[index].Name;
+
+            if (region.Empty >= AbandonTime)
+            {
+                _popup.PopupEntity(Loc.GetString("territory-capture-abandoned"), region.Banner, PopupType.MediumCaution);
+                TellFaction(faction, Loc.GetString("territory-radio-abandoned", ("area", areaName)));
+                var abandoned = region.Banner;
+                RemComp<TerritoryCaptureComponent>(abandoned);
+                _banners.Remove(abandoned);
+                Reset(map, index, region);
+                continue;
+            }
+
+            if (region.Held >= CaptureTime)
+            {
+                region.Owner = faction;
+                region.State = TerritoryState.Captured;
+                region.Held = TimeSpan.Zero;
+                region.Empty = TimeSpan.Zero;
+                region.Fought = false;
+                RemComp<TerritoryCaptureComponent>(region.Banner);
+                TellFaction(faction, Loc.GetString("territory-radio-captured", ("faction", FactionName(faction)), ("area", areaName)));
+                Version++;
+                continue;
+            }
+
+            if (!TryComp<TerritoryCaptureComponent>(region.Banner, out var capture))
+                continue;
+
+            capture.Progress = (float) (region.Held.TotalSeconds / CaptureTime.TotalSeconds);
+            capture.Count = friends;
+            capture.Status = status;
+            Dirty(region.Banner, capture);
+        }
+    }
+
+    // #Cythisiax Added - counts who stands inside a banner circle. Same rules as the area count, alive, not cuffed
+    // and not stealthed. Enemies are anyone from another faction that can hold ground
+    private void CountAround(MapCoordinates center, string faction, out int friends, out int enemies)
+    {
+        friends = 0;
+        enemies = 0;
+        const float rangeSquared = CaptureRadius * CaptureRadius;
+
+        var query = EntityQueryEnumerator<ActorComponent, NpcFactionMemberComponent, TransformComponent>();
+        while (query.MoveNext(out var uid, out _, out _, out var xform))
+        {
+            if (xform.MapID != center.MapId || !_mobState.IsAlive(uid))
+                continue;
+
+            if (TryComp<CuffableComponent>(uid, out var cuffs) && cuffs.CuffedHandCount > 0)
+                continue;
+
+            if (HasComp<StealthBoyActiveComponent>(uid))
+                continue;
+
+            if ((_transform.GetMapCoordinates(uid, xform).Position - center.Position).LengthSquared() > rangeSquared)
+                continue;
+
+            var theirs = GetFaction(uid);
+            if (theirs == null)
+                continue;
+
+            if (theirs == faction)
+                friends++;
+            else
+                enemies++;
+        }
+    }
+
+    // #Cythisiax Added - a chat line to every online member of a faction, like a radio call
+    private void TellFaction(string faction, string message)
+    {
+        var query = EntityQueryEnumerator<ActorComponent, NpcFactionMemberComponent>();
+        while (query.MoveNext(out var uid, out var actor, out _))
+        {
+            if (GetFaction(uid) == faction)
+                _chat.DispatchServerMessage(actor.PlayerSession, message);
         }
     }
 
     // ---------------------------------------------------------------- banners
 
-    // #Cythisiax Added - a banner planted before 3 members were in the region used to just sit there doing
-    // nothing forever. Now every scan tries again, so it starts once enough people show up
-    private void RetryIdleBanners()
-    {
-        foreach (var uid in _waitingBanners.ToArray())
-        {
-            if (_banners.ContainsKey(uid) || !TryComp<TerritoryBannerComponent>(uid, out var banner))
-            {
-                _waitingBanners.Remove(uid);
-                continue;
-            }
-
-            TryStartCapture((uid, banner));
-            if (_banners.ContainsKey(uid))
-                _waitingBanners.Remove(uid);
-        }
-    }
-
+    // #Cythisiax Changed - a banner placed during the round either starts a capture circle right away or says
+    // why it won't count. Mapped flags spawn before the map is known and stay decoration
     private void OnBannerStartup(Entity<TerritoryBannerComponent> ent, ref ComponentStartup args)
     {
-        TryStartCapture(ent);
+        if (!TryGetConfig(Transform(ent).MapID, out _))
+            return;
 
-        // #Cythisiax Added - if the map is already known this was planted during the round, so keep
-        // trying it. Mapped flags start before the map is known and never get added here
-        if (!_banners.ContainsKey(ent) && TryGetConfig(Transform(ent).MapID, out _))
-            _waitingBanners.Add(ent);
+        if (TryStartCapture(ent) is { } reason)
+            _popup.PopupEntity(reason, ent, PopupType.MediumCaution);
     }
 
-    private void TryStartCapture(Entity<TerritoryBannerComponent> ent)
+    /// <summary>
+    /// Starts a capture circle on this banner, or returns the reason it can't.
+    /// </summary>
+    // #Cythisiax Changed - no longer needs 3 people to start. The circle goes up and the timer only runs while
+    // 3 or more stand in it. Every rule that stops a banner now gives a reason
+    private string? TryStartCapture(Entity<TerritoryBannerComponent> ent)
     {
         var faction = ent.Comp.Faction;
         if (Array.IndexOf(MajorFactions, faction) < 0)
-            return;
+            return null;
 
         var xform = Transform(ent);
         if (!TryGetConfig(xform.MapID, out var config))
-            return;
+            return null;
 
         var index = FindRegion(config, _transform.GetMapCoordinates(ent, xform).Position);
         if (index < 0)
-            return;
+            return Loc.GetString("territory-banner-no-area");
 
         var region = GetOrCreateRegion(xform.MapID, index);
+        var home = BaseFactionOf(xform.MapID, index);
 
-        // the owner cannot capture their own ground, and an enemy banner blocks a new one
-        if (region.Owner == faction && region.State is TerritoryState.Captured or TerritoryState.Contested)
-            return;
+        if (home != null && home != faction)
+            return Loc.GetString("territory-banner-base", ("faction", FactionName(home)));
 
-        if (region.State is TerritoryState.Contesting or TerritoryState.Contested)
-            return;
+        if (region.Owner == faction || home == faction)
+            return Loc.GetString("territory-banner-own");
 
-        if (region.State == TerritoryState.Captured)
-            return; // the defending banner has to be broken first
+        if (region.State is TerritoryState.Contesting)
+            return Loc.GetString("territory-banner-already-here");
 
-        if (CountFactionInRegion(faction, xform.MapID, config, index) < MinForce)
-            return;
+        if ((region.State is TerritoryState.Captured or TerritoryState.Contested) && region.Owner != null)
+            return Loc.GetString("territory-banner-held", ("faction", FactionName(region.Owner)));
 
         // #F14 Add - banners go next to ground you already hold, except the Enclave's very first one
         if (!CanPlantHere(faction, xform.MapID, config, index))
-            return;
+            return Loc.GetString("territory-banner-not-touching", ("faction", FactionName(faction)));
 
         // the Enclave's first banner is the base connection for everything they take after it
-        if (faction == "Enclave" && !_claveAnchor.ContainsKey(xform.MapID))
-            _claveAnchor[xform.MapID] = index;
+        // #Cythisiax Changed - same for the Great Khans
+        if (NoHomeFactions.Contains(faction) && !_anchors.ContainsKey((xform.MapID, faction)))
+            _anchors[(xform.MapID, faction)] = index;
 
         region.State = TerritoryState.Contesting;
         region.Claimant = faction;
         region.Banner = ent;
-        region.CaptureEnd = _timing.CurTime + CaptureTime;
+        region.Held = TimeSpan.Zero;
+        region.Empty = TimeSpan.Zero;
         _banners[ent] = (xform.MapID, index);
         Version++;
+
+        // #Cythisiax Added - the circle and capture bar everyone sees
+        var capture = EnsureComp<TerritoryCaptureComponent>(ent);
+        capture.Radius = CaptureRadius;
+        capture.Color = config.FactionColors.GetValueOrDefault(faction, Color.White);
+        capture.Needed = MinForce;
+        capture.FactionName = FactionName(faction);
+        capture.Progress = 0f;
+        capture.Count = 0;
+        capture.Status = TerritoryCaptureStatus.Short;
+        Dirty(ent, capture);
+
+        var areaName = config.Regions[index].Name;
+        _popup.PopupEntity(Loc.GetString("territory-capture-started", ("needed", MinForce), ("faction", FactionName(faction)),
+            ("minutes", (int) CaptureTime.TotalMinutes)), ent, PopupType.Medium);
+        TellFaction(faction, Loc.GetString("territory-radio-started", ("faction", FactionName(faction)), ("area", areaName)));
+        return null;
     }
 
     private void OnBannerShutdown(Entity<TerritoryBannerComponent> ent, ref ComponentShutdown args)
     {
-        _waitingBanners.Remove(ent); // #Cythisiax Added
-
         if (!_banners.Remove(ent, out var key))
             return;
 
@@ -504,6 +652,13 @@ public sealed class TerritorySystem : EntitySystem
 
         if (region.Banner != ent.Owner)
             return;
+
+        // #Cythisiax Added - let the faction know their capture fell
+        if (region.State == TerritoryState.Contesting && region.Claimant is { } claimant
+            && TryGetConfig(key.Map, out var config) && key.Index < config.Regions.Count)
+        {
+            TellFaction(claimant, Loc.GetString("territory-radio-broken", ("area", config.Regions[key.Index].Name)));
+        }
 
         Reset(key.Map, key.Index, region);
     }
@@ -514,11 +669,17 @@ public sealed class TerritorySystem : EntitySystem
         region.Owner = null;
         region.Claimant = null;
         region.Banner = EntityUid.Invalid;
-        region.CaptureEnd = TimeSpan.Zero;
+        region.Held = TimeSpan.Zero; // #Cythisiax Changed
+        region.Empty = TimeSpan.Zero;
+        region.Fought = false;
 
         // #F14 Add - losing the anchor banner means the Enclave has to start over somewhere
-        if (_claveAnchor.TryGetValue(map, out var anchor) && anchor == index)
-            _claveAnchor.Remove(map);
+        // #Cythisiax Changed - works for every faction without a home
+        foreach (var faction in NoHomeFactions)
+        {
+            if (_anchors.TryGetValue((map, faction), out var anchor) && anchor == index)
+                _anchors.Remove((map, faction));
+        }
 
         Version++;
     }
@@ -534,7 +695,7 @@ public sealed class TerritorySystem : EntitySystem
         region = new Region
         {
             Owner = config != null && index >= 0 && index < config.Regions.Count
-                ? config.Regions[index].HomeOf
+                ? Canon(config.Regions[index].HomeOf) // #Cythisiax Changed
                 : null,
         };
 
@@ -589,7 +750,7 @@ public sealed class TerritorySystem : EntitySystem
     {
         // the Enclave starts with no home, so the first banner may go anywhere
         if (HomeRegionIndex(map, faction) < 0)
-            return faction == "Enclave";
+            return NoHomeFactions.Contains(faction); // #Cythisiax Changed - Khans too
 
         var bounds = config.Regions[index].Bounds;
 
@@ -617,7 +778,8 @@ public sealed class TerritorySystem : EntitySystem
                 return i;
         }
 
-        return faction == "Enclave" && _claveAnchor.TryGetValue(map, out var anchor) ? anchor : -1;
+        // #Cythisiax Changed - every faction without a home uses its own anchor
+        return NoHomeFactions.Contains(faction) && _anchors.TryGetValue((map, faction), out var anchor) ? anchor : -1;
     }
 
     // #F14 Add - walks owned regions outward from the home or anchor
@@ -662,31 +824,12 @@ public sealed class TerritorySystem : EntitySystem
             && b.Bottom - margin <= a.Top;
     }
 
-    private int CountFactionInRegion(string faction, MapId map, WastelandMapConfigPrototype config, int index)
-    {
-        var count = 0;
-        var bounds = config.Regions[index].Bounds;
-
-        var query = EntityQueryEnumerator<ActorComponent, NpcFactionMemberComponent, TransformComponent>();
-        while (query.MoveNext(out var uid, out _, out _, out var xform))
-        {
-            if (xform.MapID != map || !_mobState.IsAlive(uid))
-                continue;
-
-            if (!_npcFaction.IsMember(uid, faction))
-                continue;
-
-            if (!bounds.Contains(_transform.GetMapCoordinates(uid, xform).Position))
-                continue;
-
-            count++;
-        }
-
-        return count;
-    }
-
     private string? GetFaction(EntityUid uid)
     {
+        // #Cythisiax Added - Rangers count as NCR
+        if (_npcFaction.IsMember(uid, "Rangers"))
+            return "NCR";
+
         foreach (var faction in MajorFactions)
         {
             if (_npcFaction.IsMember(uid, faction))

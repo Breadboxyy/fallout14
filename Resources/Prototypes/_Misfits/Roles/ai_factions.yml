@@ -244,3 +244,7 @@
   - SuperMutant
   - Enclave
   - EnclaveSecureArea
+
+# #Cythisiax Added - marks Great Khans so territory and faction systems can tell them apart
+- type: npcFaction
+  id: GreatKhans

@@ -20,6 +20,7 @@
   jobWhitelistUnlock: SyntheticMrHandy # #Misfits Change
   restrictedJobs: # #Misfits Change
   - SyntheticMrHandy
+  - FollowerMrHandy
   sprites: RobotSprites
   markingLimits: RobotMarkingLimits
   prototype: N14PlayerSyntheticMrHandy

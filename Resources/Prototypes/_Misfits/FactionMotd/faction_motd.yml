@@ -130,6 +130,16 @@
   - EightiesTheBlock
   - EightiesCylinders
 
+# #Cythisiax Added - the Great Khans are a faction now, the Chief Khan leads
+- type: factionMotd
+  id: GreatKhans
+  name: faction-motd-name-khans
+  color: "#9B1C1C"
+  departments:
+  - GreatKhans
+  leadership:
+  - ChiefKhan
+
 - type: factionMotd
   id: Townsfolk
   name: faction-motd-name-town

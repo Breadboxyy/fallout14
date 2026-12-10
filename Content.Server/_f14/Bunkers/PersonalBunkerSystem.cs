@@ -20,6 +20,7 @@ using Content.Shared.Mind.Components;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Popups;
+using Content.Shared.Verbs;
 using Robust.Server.GameObjects;
 using Robust.Shared.ContentPack;
 using Robust.Shared.Containers;
@@ -112,9 +113,9 @@ public sealed partial class PersonalBunkerSystem : EntitySystem
         SubscribeLocalEvent<MobStateChangedEvent>(OnMobStateChanged);
         SubscribeLocalEvent<PlayerDetachedEvent>(OnPlayerDetached);
         _players.PlayerStatusChanged += OnPlayerStatusChanged;
-        SubscribeLocalEvent<PersonalBunkerEntranceComponent, ActivateInWorldEvent>(OnActivate);
-        SubscribeLocalEvent<PersonalBunkerEntranceComponent, InteractHandEvent>(OnInteract);
-        SubscribeLocalEvent<PersonalBunkerEntranceComponent, ContainerIsInsertingAttemptEvent>(OnInsert);
+        // #Cythisiax Changed - the hatch works like a normal cryo pod again, so you can drag people in to cryo them.
+        // Your bunker is behind right click > Interact > Bunker UI now instead of every click and drag
+        SubscribeLocalEvent<PersonalBunkerEntranceComponent, GetVerbsEvent<AlternativeVerb>>(OnGetVerbs);
         SubscribeLocalEvent<PersonalBunkerEntranceComponent, PersonalBunkerChoiceMessage>(OnChoice);
         SubscribeLocalEvent<PersonalBunkerEntranceComponent, ListBunkerVisitorsMessage>(OnListVisits);
         SubscribeLocalEvent<PersonalBunkerEntranceComponent, RequestBunkerVisitMessage>(OnRequestVisit);
@@ -154,23 +155,21 @@ public sealed partial class PersonalBunkerSystem : EntitySystem
         if (CanUse(hatch, user))
             _ui.TryOpenUi(hatch, PersonalBunkerUiKey.Key, user);
     }
-    private void OnActivate(Entity<PersonalBunkerEntranceComponent> ent, ref ActivateInWorldEvent args)
+    // #Cythisiax Added - right click > Interact > Bunker UI opens the bunker menu
+    private void OnGetVerbs(Entity<PersonalBunkerEntranceComponent> ent, ref GetVerbsEvent<AlternativeVerb> args)
     {
-        if (args.Handled) return;
-        Open(ent, args.User);
-        args.Handled = true;
-    }
-    private void OnInteract(Entity<PersonalBunkerEntranceComponent> ent, ref InteractHandEvent args)
-    {
-        if (args.Handled) return;
-        Open(ent, args.User);
-        args.Handled = true;
-    }
-    private void OnInsert(Entity<PersonalBunkerEntranceComponent> ent, ref ContainerIsInsertingAttemptEvent args)
-    {
-        if (_cryoBypass.Contains(args.EntityUid)) return;
-        args.Cancel();
-        Open(ent, args.EntityUid);
+        if (!args.CanAccess || !args.CanInteract || !CanUse(ent, args.User))
+            return;
+
+        var user = args.User;
+        var hatch = ent.Owner;
+        args.Verbs.Add(new AlternativeVerb
+        {
+            Text = Loc.GetString("bunker-hatch-verb"),
+            Act = () => Open(hatch, user),
+            Category = VerbCategory.Interaction,
+            Priority = 2,
+        });
     }
     private void OnChoice(Entity<PersonalBunkerEntranceComponent> ent, ref PersonalBunkerChoiceMessage args)
     {

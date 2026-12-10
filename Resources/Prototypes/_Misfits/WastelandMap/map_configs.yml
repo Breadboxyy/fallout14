@@ -22,6 +22,7 @@
     Tribal: "#D35400"
     Followers: "#00BCD4"
     Eighties: "#FF4FA3"
+    GreatKhans: "#9B1C1C" # #Cythisiax Added
   # #Cythisiax Added - named areas for scout reports and territory, bases go first so they win where boxes overlap
   regions:
   - name: the Brotherhood bunker

@@ -11,6 +11,7 @@
   - FollowerDirector
   - FollowerHead
   - FollowerDoctor
+  - FollowerMrHandy
   - FollowerGuard
   - FollowerVolunteer
   - SuperMutantFollowerDoctor
@@ -216,6 +217,48 @@
 
 - type: playTimeTracker
   id: FollowerDoctor
+
+# ─── Follower Mr. Handy ───────────────────────────────────────────────────────
+# #Misfits Add - Mr. Handy variant of the Follower Doctor. The chassis carries its
+# own medical modules, so the job uses empty gear and only supplies access and faction.
+- type: job
+  id: FollowerMrHandy
+  name: job-name-follower-mr-handy
+  description: job-description-follower-mr-handy
+  playTimeTracker: FollowerMrHandy
+  icon: JobIconBorg
+  supervisors: job-supervisors-follower-doctor
+  overwatchCategory: OverwatchRobotics
+  canBeAntag: false
+  setPreference: true
+  overrideConsoleVisibility: true
+  whitelisted: false
+  hideWithoutWhitelist: false
+  startingGear: SyntheticGear # empty gear still triggers EquipIdCard so Followers access lands on the nav card
+  accessGroups:
+  - FollowersApocalypse
+  - FotADoctor
+  - FotA
+  spawnLoadout: false
+  applyTraits: true # robot accent perks
+  requirements:
+  - !type:CharacterSpeciesRequirement
+    species:
+    - RobotMrHandy
+  - !type:CharacterPlaytimeRequirement
+    tracker: SyntheticMrHandy
+    min: 7200 # 2 hours as a Mr. Handy
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: NpcFactionMember
+      factions:
+      - PlayerRobot
+      - Wastelander
+      - Followers
+
+- type: playTimeTracker
+  id: FollowerMrHandy
 
 # --- Follower Guard ----------------------------------------------------------
 - type: job
