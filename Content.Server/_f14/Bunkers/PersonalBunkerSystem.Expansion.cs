@@ -12,6 +12,8 @@ using Content.Shared.Interaction;
 using Content.Shared.Light.Components;
 using Content.Shared.Movement.Components;
 using Content.Shared.Movement.Systems;
+using Content.Shared.Stacks; // #Cythisiax Added - caps you carry
+using Robust.Shared.Containers;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Server.GameObjects;
@@ -26,6 +28,7 @@ public sealed partial class PersonalBunkerSystem
     [Dependency] private readonly SharedMoverController _mover = default!;
     [Dependency] private readonly SharedTransformSystem _xforms = default!;
     [Dependency] private readonly ViewSubscriberSystem _viewSubscriber = default!;
+    [Dependency] private readonly SharedStackSystem _stacks = default!; // #Cythisiax Added
 
     private const string TerminalPrototype = "N14ComputerTerminalPlayerBunker";
     private const string PlannerEyePrototype = "F14BunkerPlannerEye";
@@ -71,12 +74,39 @@ public sealed partial class PersonalBunkerSystem
     // ---------------------------------------------------------------- caps
 
     /// <summary>Takes caps from the character's wallet and saves it, false if they're short or it isn't loaded yet.</summary>
+    // #Cythisiax Changed - caps you're carrying count too. They get spent first and the saved wallet covers the rest.
+    // People had 5000 caps in hand and got told they had 0
     private bool TryChargeCaps(EntityUid user, int amount)
     {
-        if (!TryComp<PersistentCurrencyComponent>(user, out var wallet) || !wallet.Loaded || wallet.Bottlecaps < amount)
+        if (!TryComp<PersistentCurrencyComponent>(user, out var wallet) || !wallet.Loaded)
             return false;
 
-        wallet.Bottlecaps -= amount;
+        var carried = CarriedCaps(user);
+        var carriedTotal = 0;
+        foreach (var stack in carried)
+            carriedTotal += stack.Comp.Count;
+
+        if (carriedTotal + wallet.Bottlecaps < amount)
+            return false;
+
+        var left = amount;
+        foreach (var stack in carried)
+        {
+            if (left <= 0)
+                break;
+
+            var take = Math.Min(left, stack.Comp.Count);
+            left -= take;
+            if (take == stack.Comp.Count)
+                QueueDel(stack);
+            else
+                _stacks.SetCount(stack, stack.Comp.Count - take, stack.Comp);
+        }
+
+        if (left <= 0)
+            return true;
+
+        wallet.Bottlecaps -= left;
         Dirty(user, wallet);
         if (wallet.UserId != null && wallet.CharacterName != null && Guid.TryParse(wallet.UserId, out var player))
         {
@@ -104,8 +134,45 @@ public sealed partial class PersonalBunkerSystem
         return true;
     }
 
-    private int CapsOf(EntityUid user) =>
-        TryComp<PersistentCurrencyComponent>(user, out var wallet) ? wallet.Bottlecaps : 0;
+    // #Cythisiax Changed - the saved wallet plus every cap you're carrying
+    private int CapsOf(EntityUid user)
+    {
+        var total = TryComp<PersistentCurrencyComponent>(user, out var wallet) ? wallet.Bottlecaps : 0;
+        foreach (var stack in CarriedCaps(user))
+            total += stack.Comp.Count;
+        return total;
+    }
+
+    // #Cythisiax Added - cap stacks in your hands, pockets, belt and bags, a few layers deep
+    private List<Entity<StackComponent>> CarriedCaps(EntityUid user)
+    {
+        var found = new List<Entity<StackComponent>>();
+        FindCaps(user, found, 0);
+        return found;
+    }
+
+    private void FindCaps(EntityUid holder, List<Entity<StackComponent>> found, int depth)
+    {
+        if (depth > 4 || !TryComp<ContainerManagerComponent>(holder, out var manager))
+            return;
+
+        foreach (var container in manager.Containers.Values)
+        {
+            foreach (var item in container.ContainedEntities)
+            {
+                if (TryComp<ConsumableCurrencyComponent>(item, out var currency)
+                    && currency.CurrencyType == CurrencyType.Bottlecaps
+                    && currency.ValuePerUnit == 1
+                    && TryComp<StackComponent>(item, out var stack))
+                {
+                    found.Add((item, stack));
+                    continue;
+                }
+
+                FindCaps(item, found, depth + 1);
+            }
+        }
+    }
 
     // ---------------------------------------------------------------- rooms
 
