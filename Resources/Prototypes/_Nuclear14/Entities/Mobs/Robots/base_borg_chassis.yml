@@ -106,7 +106,8 @@
   - type: ZombieImmune
   - type: Repairable
     doAfterDelay: 10
-    allowSelfRepair: false
+    allowSelfRepair: true # #Misfits Change - robots can weld their own chassis
+    selfRepairPenalty: 4 # #Misfits Add - 40 second self weld, four times the assisted repair time
   - type: ItemToggle
     onUse: false
     onActivate: false # #Misfits Change: prevent clicking self in non-combat mode from toggling chassis

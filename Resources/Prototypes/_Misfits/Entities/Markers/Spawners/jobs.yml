@@ -1026,6 +1026,15 @@
   - type: SpawnPoint
     job_id: FollowerDoctor
 
+# #Misfits Add - Follower Mr. Handy spawn marker, placed with the clinic staff.
+- type: entity
+  parent: N14SpawnPointFollowers
+  id: MisfitsSpawnPointFollowerMrHandy
+  name: follower mr. handy
+  components:
+  - type: SpawnPoint
+    job_id: FollowerMrHandy
+
 - type: entity
   parent: N14SpawnPointFollowers
   id: MisfitsSpawnPointFollowerGuard
