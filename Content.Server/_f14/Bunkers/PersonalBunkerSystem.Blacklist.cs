@@ -6,6 +6,15 @@ using System.Linq;
 using Content.Server.Botany;
 using Content.Server.Botany.Components;
 using Content.Server.Botany.Systems;
+using Content.Server.Nutrition.Components;
+using Content.Server.Storage.Components;
+using Content.Shared._Misfits.Crafting;
+using Content.Shared.Implants.Components;
+using Content.Shared.Mobs;
+using Content.Shared.Mobs.Components;
+using Content.Shared.Paper;
+using Content.Shared.Weapons.Melee;
+using Content.Shared.Weapons.Ranged.Components;
 using Content.Shared._f14.Bunkers;
 using Content.Shared._Misfits.Genetics.Tools;
 using Content.Shared.Access.Components;
@@ -58,7 +67,63 @@ public sealed partial class PersonalBunkerSystem
             || HasComp<ImpactGrenadeComponent>(uid) || HasComp<EnsnaringComponent>(uid)))
             return true;
         // gene injectors keep their gene, so they could be printed in bulk and stored
-        return HasComp<MutatorComponent>(uid);
+        if (HasComp<MutatorComponent>(uid))
+            return true;
+        // #Cythisiax Added - pt3. loose bullets, magazines, ammo boxes and speed loaders. Guns keep their own
+        // ammo part until they turn into displays, so those are left alone. Coconuts count as ammo too, so food is skipped
+        if ((HasComp<CartridgeAmmoComponent>(uid) && !HasComp<FoodComponent>(uid))
+            || (HasComp<BallisticAmmoProviderComponent>(uid) && HasComp<ItemComponent>(uid) && !HasComp<GunComponent>(uid)))
+            return true;
+        // implanters for combat upgrades, crafting blueprints and stamps that could forge papers
+        if (HasComp<ImplanterComponent>(uid) || HasComp<BlueprintComponent>(uid) || HasComp<StampComponent>(uid))
+            return true;
+        // sealed kits that open into weapons or armor, which would skip the display rule
+        if (TryComp<SpawnItemsOnUseComponent>(uid, out var kit) && KitHoldsGear(kit))
+            return true;
+        return IsCombatMob(uid);
+    }
+
+    // #Cythisiax Added - pt3. how hard a living mob is. Pets like faction dogs, brahmin and cats stay, anything
+    // past a dog's bite or health like deathclaws, yao guai, super mutants or gun robots is left out. Bodies still save
+    private const float CombatMobBite = 20f;
+    private const float CombatMobHealth = 150f;
+
+    private bool IsCombatMob(EntityUid uid)
+    {
+        if (!TryComp<MobStateComponent>(uid, out var state) || state.CurrentState == MobState.Dead)
+            return false;
+        if (HasComp<GunComponent>(uid))
+            return true;
+        if (TryComp<MeleeWeaponComponent>(uid, out var bite) && bite.Damage.GetTotal() > CombatMobBite)
+            return true;
+        if (TryComp<MobThresholdsComponent>(uid, out var thresholds))
+            foreach (var (health, at) in thresholds.Thresholds)
+                if (at == MobState.Critical && health > CombatMobHealth)
+                    return true;
+        return false;
+    }
+
+    // which kit types hand out real weapons or armor, worked out once per kit
+    private readonly Dictionary<string, bool> _kitHoldsGear = new();
+    private static readonly string[] GearParts = { "Gun", "Armor", "PowerArmorIntegrity" };
+
+    private bool KitHoldsGear(SpawnItemsOnUseComponent kit)
+    {
+        foreach (var entry in kit.Items)
+        {
+            if (entry.PrototypeId is not { } id)
+                continue;
+            if (!_kitHoldsGear.TryGetValue(id, out var gear))
+            {
+                gear = _bunkerProto.TryIndex<EntityPrototype>(id, out var proto)
+                    && (GearParts.Any(proto.Components.ContainsKey)
+                        || (proto.Components.ContainsKey("MeleeWeapon") && !proto.Components.ContainsKey("Tool")));
+                _kitHoldsGear[id] = gear;
+            }
+            if (gear)
+                return true;
+        }
+        return false;
     }
 
     // true if the thing or anything it sits inside is banned, so a headset in a backpack is left out too
