@@ -875,7 +875,7 @@
         maxVol: 10
         reagents:
         - ReagentId: Berserkermix
-          Quantity: 10 # 10 units, so you cannot OD from accidentally ingesting a full 25u pouch.
+          Quantity: 25
 
 - type: entity
   parent: N14HealingPowder

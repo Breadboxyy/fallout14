@@ -366,7 +366,7 @@
     preventFiring: true
   - type: GunWieldBonus
     minAngle: -21
-    maxAngle: -40
+    maxAngle: -45
   - type: Gun
     minAngle: 22
     maxAngle: 50

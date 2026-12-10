@@ -71,13 +71,11 @@
       - !type:HealthChange #Misfits Change /Add:/ Overdose — suffocates the player when stacking too much Berserker mix
         conditions:
         - !type:ReagentThreshold
-          min: 11 # Returned the OD down to 11, since the insta inject issue is now fixed.
+          min: 26 # the od was for packets in the first place, stop nerfing our chems bro theyre shit enough as it is
         - !type:MobStateCondition #Misfits Tweak: OD can push to crit but never kill
         damage:
           types:
             Asphyxiation: 6
-      - !type:SpecialStatBoostEffect
-        strengthBoost: 1
-        agilityBoost: 3
-        charismaBoost: -3
-        intelligenceBoost: -3
+      - !type:MovespeedModifier
+        walkSpeedModifier: 1.05
+        sprintSpeedModifier: 1.05

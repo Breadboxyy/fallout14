@@ -82,10 +82,10 @@
     ears: N14ClothingHeadsetLegion
     neck: MisfitsOptioScarf
     back: N14ClothingBackpackMilitary
-    shoes: MisfitsOptioShoes
-    head: MisfitsOptioHelmet
-    outerClothing: MisfitsOptioArmor
-    gloves: MisfitsOptioGauntlets
+    shoes: N14ClothingBootsCombatFilled
+    head: N14ClothingHeadHatLegionHood
+    outerClothing: N14ClothingOuterLegionnaireOptioArmor #gave the optio his old drip back because the new outfit just doesnt match legion aesthetic
+    gloves: N14ClothingHandsGlovesTribal                 #the newer optio drip can still be picked in loadouts for those who want it.
     belt: N14Gladius
     suitstorage: N14PilumSpear
     pocket1: LegionOptioloadoutkits

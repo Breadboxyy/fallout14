@@ -234,7 +234,7 @@
       effects:
       - !type:SpecialStatBoostEffect
         enduranceBoost: 2
-        agilityBoost: -2
+        agilityBoost: -1
       - !type:AmbientDrugFlavorText
         cooldownId: BarkskinPowderAmbient
         cooldown: 80

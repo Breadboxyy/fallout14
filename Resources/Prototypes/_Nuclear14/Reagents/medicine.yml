@@ -598,8 +598,8 @@
       - !type:HealthChange
         damage:
           types:
-            Radiation: -0.5
-            Poison: -1
+            Radiation: -1
+            Poison: -1.5 #our meds are trash, no one uses cleansing powder its a meme, please just let us have ONE half decent anti poison chem.
       - !type:Emote
         emote: Cough
         showInChat: true

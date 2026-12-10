@@ -84,13 +84,12 @@
   reactants:
     ExtractDatura:
       amount: 2
-    N14FireAntNectar:
+    ExtractStarlightBerries: #bro who changed the recipe of my OC chem do not steal, making it ask for fire ant nectar is just telling us to never make it.
       amount: 2
     ExtractFungus:
       amount: 2
   products:
     BarkskinPowder: 4
-
 # Laboratory shortcut for the field-crafted tourniquet.
 # Field crafting below is closer to canon: buffalo gourd + binding material.
 - type: reaction
