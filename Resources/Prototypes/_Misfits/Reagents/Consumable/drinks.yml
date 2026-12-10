@@ -39,3 +39,74 @@
         visualType: Small
         messages: [ "misfits-water-dirty-placebo-taste" ]
         probability: 0.05
+
+- type: reagent
+  id: Mayojito
+  name: reagent-name-mayojito
+  parent: BaseAlcohol
+  desc: reagent-desc-mayojito
+  physicalDesc: reagent-physical-desc-strong-smelling
+  flavor: mayojito
+  color: "#6FBE44"
+  metamorphicSprite:
+    sprite: _Misfits/Objects/Consumable/Drinks/mayojito.rsi
+    state: icon_empty
+  metamorphicMaxFillLevels: 5
+  metamorphicFillBaseName: fill-
+  metamorphicChangeColor: false
+  metabolisms:
+    Drink:
+      effects:
+      - !type:SatiateThirst
+        factor: 1
+      - !type:AdjustReagent
+        reagent: Ethanol
+        amount: 0.15
+      - !type:ChemVomit
+        probability: 0.5
+        conditions:
+        - !type:ReagentThreshold
+          reagent: Mayojito
+          min: 5
+      - !type:HealthChange
+        damage:
+          types:
+            Poison: 0.5
+
+- type: reagent
+  id: MisfitsClamato
+  name: reagent-name-misfits-clamato
+  parent: BaseJuice
+  desc: reagent-desc-misfits-clamato
+  physicalDesc: reagent-physical-desc-salty
+  flavor: clamato
+  color: "#b8372a"
+  recognizable: true
+  metabolisms:
+    Drink:
+      effects:
+      - !type:SatiateThirst
+        factor: 2
+
+- type: reagent
+  id: MisfitsCaesar
+  name: reagent-name-misfits-caesar
+  parent: BaseAlcohol
+  desc: reagent-desc-misfits-caesar
+  physicalDesc: reagent-physical-desc-strong-smelling
+  flavor: caesar
+  color: "#c4412c"
+  metamorphicSprite:
+    sprite: _Misfits/Objects/Consumable/Drinks/caesar.rsi
+    state: icon_empty
+  metamorphicMaxFillLevels: 5
+  metamorphicFillBaseName: fill-
+  metamorphicChangeColor: false
+  metabolisms:
+    Drink:
+      effects:
+      - !type:SatiateThirst
+        factor: 2
+      - !type:AdjustReagent
+        reagent: Ethanol
+        amount: 0.13

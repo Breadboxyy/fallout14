@@ -97,3 +97,29 @@
   effects:
     - !type:CreateEntityReactionEffect
       entity: MisfitsFoodChocolateBar
+
+- type: reaction
+  id: MisfitsMapleSyrup
+  impact: Low
+  minTemp: 374
+  reactants:
+    ExtractHoneyMesquitePod:
+      amount: 2
+    Sugar:
+      amount: 2
+  products:
+    MapleSyrup: 3
+
+- type: reaction
+  id: MisfitsGravy
+  impact: Low
+  minTemp: 340
+  reactants:
+    N14UncookedAnimalProteinsRad:
+      amount: 5
+    ExtractRazorgrainFlour:
+      amount: 5
+    TableSalt:
+      amount: 5
+  products:
+    MisfitsGravy: 15

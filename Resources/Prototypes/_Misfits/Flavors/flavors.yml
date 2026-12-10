@@ -24,3 +24,73 @@
   id: powder
   flavorType: Complex
   description: flavor-complex-powder
+
+- type: flavor
+  id: poutine
+  flavorType: Complex
+  description: flavor-complex-poutine
+
+- type: flavor
+  id: gravy
+  flavorType: Complex
+  description: flavor-complex-gravy
+
+- type: flavor
+  id: tourtiere
+  flavorType: Complex
+  description: flavor-complex-tourtiere
+
+- type: flavor
+  id: gingerbeef
+  flavorType: Complex
+  description: flavor-complex-gingerbeef
+
+- type: flavor
+  id: buttertart
+  flavorType: Complex
+  description: flavor-complex-buttertart
+
+- type: flavor
+  id: beavertail
+  flavorType: Complex
+  description: flavor-complex-beavertail
+
+- type: flavor
+  id: nanaimobar
+  flavorType: Complex
+  description: flavor-complex-nanaimobar
+
+- type: flavor
+  id: mayojito
+  flavorType: Complex
+  description: flavor-complex-mayojito
+
+- type: flavor
+  id: windsorpizza
+  flavorType: Complex
+  description: flavor-complex-windsorpizza
+
+- type: flavor
+  id: californiaroll
+  flavorType: Complex
+  description: flavor-complex-californiaroll
+
+- type: flavor
+  id: cinnamonbun
+  flavorType: Complex
+  description: flavor-complex-cinnamonbun
+
+- type: flavor
+  id: peameal
+  flavorType: Complex
+  description: flavor-complex-peameal
+
+- type: flavor
+  id: clamato
+  flavorType: Complex
+  description: flavor-complex-clamato
+
+- type: flavor
+  id: caesar
+  flavorType: Complex
+  description: flavor-complex-caesar

@@ -254,6 +254,33 @@
               Quantity: 6
             - ReagentId: Hotsauce
               Quantity: 2
+
+- type: entity
+  parent: MisfitsFoodSmallBase
+  id: MisfitsFoodCaliforniaRoll
+  name: California roll
+  description: Rice, crab and greens rolled up nicely. Dont ask where theyre from.
+  components:
+  - type: Food
+    transferAmount: 10
+  - type: Sprite
+    sprite: _Misfits/Objects/Consumable/Food/canadian.rsi
+    state: californiaroll
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 10
+        - ReagentId: Protein
+          Quantity: 4
+        - ReagentId: Vitamin
+          Quantity: 4
+  - type: FlavorProfile
+    flavors:
+    - californiaroll
+    - rice
               
 # unused till RTB gets updated to allow for prototype varititization
 #- type: construction
