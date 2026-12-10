@@ -13646,3 +13646,66 @@ Entries:
   id: 6619
   time: '2026-12-10T00:14:36.0000000+00:00'
   url: https://github.com/fallout14/fallout14/pull/20
+- author: cythisiax
+  changes:
+    - type: Tweak
+      message: >-
+        80s bikes are faster, 10.5 up from 7, so they beat any ridden brahmin or
+        brahdoh
+    - type: Fix
+      message: >-
+        Bunker hatches work like cryo pods again, so you can drag people in to
+        cryo them
+    - type: Add
+      message: >-
+        The Willowers banner and the Great Khans banner can now claim territory.
+        The Khans have no base, so their first banner anchors them like the
+        Enclave
+    - type: Tweak
+      message: Rangers count as NCR for territory and help NCR banners
+    - type: Add
+      message: Chief Khan, a new one slot leader for the Great Khans with Khanbat armor
+    - type: Tweak
+      message: Great Khan slots go from 5 to 8
+    - type: Add
+      message: Follower Mr. Handy, a one slot robot doctor for the Followers clinic
+    - type: Add
+      message: >-
+        Khan armored jacket, armored vest, red battlecoat and Khanbat armor are
+        back in the loadout menu with paint colors
+    - type: Tweak
+      message: >-
+        Robots no longer heal on their own over time. They can weld their own
+        chassis instead, slower than someone else doing it
+    - type: Fix
+      message: >-
+        Only one banner counts per area. A spare banner planted where one
+        already stands does nothing and says so
+    - type: Tweak
+      message: >-
+        Contested areas on war maps are darker with diagonal stripes so you can
+        actually see them
+    - type: Fix
+      message: >-
+        Bunkers take the caps you carry, in your hands or bags or wallet, and
+        then your bank. You no longer need to deposit them first
+    - type: Tweak
+      message: >-
+        The bunker menu is under right click, Interact, Bunker UI on cryo
+        bunkers now
+    - type: Add
+      message: >-
+        Placing a faction banner draws a big circle in your faction colour with
+        a capture bar. Keep 3 of your faction inside for 5 minutes to take the
+        area. Drop below 3 and it starts over
+    - type: Add
+      message: >-
+        Enemies matching your numbers in the circle pause the capture and turn
+        it grey, same as contested areas on the map
+    - type: Add
+      message: >-
+        A banner that cannot claim an area now tells you why, and your faction
+        gets a message when a capture starts, finishes or falls
+  id: 6620
+  time: '2026-12-10T02:13:53.0000000+00:00'
+  url: https://github.com/fallout14/fallout14/pull/36
