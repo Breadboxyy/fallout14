@@ -13623,3 +13623,26 @@ Entries:
   id: 6618
   time: '2026-12-10T00:11:27.0000000+00:00'
   url: https://github.com/fallout14/fallout14/pull/22
+- author: Tytos
+  changes:
+    - type: Tweak
+      message: >-
+        ncr basic troopers cant start with grenade launchers, combat medkits,
+        c4, and defibs now.
+    - type: Tweak
+      message: Centurion cant spawn with 2 thermic lances anymore
+    - type: Tweak
+      message: legion trader now sells the acolyte drip
+    - type: Tweak
+      message: tweaked stats of m60 and m240b
+    - type: Tweak
+      message: restored old optio drip
+    - type: Tweak
+      message: adjusted bitterdrink healing
+    - type: Tweak
+      message: adjusted berserker effects
+    - type: Tweak
+      message: adjusted barkskin recipe
+  id: 6619
+  time: '2026-12-10T00:14:36.0000000+00:00'
+  url: https://github.com/fallout14/fallout14/pull/20
